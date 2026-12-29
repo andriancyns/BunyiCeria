@@ -96,4 +96,4 @@ Untuk `correct.mp3`, `wrong_soft.mp3`, `round_complete.mp3`, dan `ui_tap.mp3`, p
    ```bash
    pnpm run validate:catalog
    ```
-6. Bila ada 1–2 suara yang terdengar sedikit terlalu keras/pelan dibanding yang lain, cukup setel nilai `gain` (`0.0 – 1.5`) di [public/catalog.json](file:///Users/andriancyns/Project/BunyiCeria/public/catalog.json) tanpa perlu *re-export* MP3.
+6. Bila ada 1–2 suara yang terdengar sedikit terlalu keras/pelan dibanding yang lain, cukup setel nilai `gain` (`0.0 – 1.5`) di [public/catalog.json](public/catalog.json) tanpa perlu *re-export* MP3.
