@@ -4,6 +4,9 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": false
+  },
   "rewrites": [
     {
       "source": "/((?!assets/|icons/|catalog\\.json$|sw\\.js$|workbox-.*\\.js$|manifest\\.webmanifest$).*)",
