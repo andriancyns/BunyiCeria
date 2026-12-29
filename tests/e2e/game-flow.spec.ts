@@ -165,24 +165,113 @@ test.describe('BunyiCeria E2E', () => {
     await expect(page.getByTestId('toggle-vo')).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('handles portrait mobile and landscape tablet layouts without horizontal overflow', async ({
+  test('handles small, medium, and large phones without overflow across screens', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
-    await page.getByTestId('btn-category-animals').click();
-    await expect(page.locator('[data-testid^="card-option-"]')).toHaveCount(2);
+    test.setTimeout(90_000);
+    const phoneViewports = [
+      { label: 'small-320', width: 320, height: 568 },
+      { label: 'small-360', width: 360, height: 640 },
+      { label: 'small-375', width: 375, height: 667 },
+      { label: 'medium-390', width: 390, height: 844 },
+      { label: 'medium-393', width: 393, height: 852 },
+      { label: 'large-412', width: 412, height: 915 },
+      { label: 'large-430', width: 430, height: 932 },
+    ];
 
-    const portraitOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(portraitOverflow).toBe(false);
+    const assertNoHorizontalOverflow = async (context: string) => {
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow, `${context}: horizontal overflow detected`).toBe(false);
+    };
 
-    await page.setViewportSize({ width: 1024, height: 768 });
-    const landscapeOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(landscapeOverflow).toBe(false);
+    const assertInsideX = async (
+      locator: import('@playwright/test').Locator,
+      viewportWidth: number,
+      context: string,
+    ) => {
+      const box = await locator.boundingBox();
+      expect(box, `${context}: missing boundingBox`).not.toBeNull();
+      expect(box!.x, `${context}: clipped left`).toBeGreaterThanOrEqual(-1);
+      expect(
+        box!.x + box!.width,
+        `${context}: clipped right`,
+      ).toBeLessThanOrEqual(viewportWidth + 1);
+    };
+
+    for (const vp of phoneViewports) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto('/');
+      await expect(page.getByTestId('btn-play-mix')).toBeVisible();
+      await assertNoHorizontalOverflow(`${vp.label} home`);
+      await assertInsideX(page.getByTestId('btn-play-mix'), vp.width, `${vp.label} btn-play-mix`);
+
+      // Playing (2 cards) — both cards must fit inside viewport height without scrolling
+      await page.getByTestId('btn-category-animals').click();
+      const options2 = page.locator('[data-testid^="card-option-"]');
+      await expect(options2).toHaveCount(2);
+      await assertNoHorizontalOverflow(`${vp.label} playing-2`);
+      await assertInsideX(page.getByTestId('btn-home'), vp.width, `${vp.label} btn-home`);
+      await assertInsideX(page.getByTestId('btn-speaker'), vp.width, `${vp.label} btn-speaker`);
+      for (let i = 0; i < 2; i += 1) {
+        const card = options2.nth(i);
+        await assertInsideX(card, vp.width, `${vp.label} card-${i}`);
+        const cardBox = await card.boundingBox();
+        expect(
+          cardBox!.y + cardBox!.height,
+          `${vp.label} card-${i} should fit above the fold`,
+        ).toBeLessThanOrEqual(vp.height + 1);
+      }
+      await page.getByTestId('btn-home').click();
+
+      // Soundboard
+      await page.getByTestId('btn-soundboard').click();
+      await expect(page.getByTestId('screen-soundboard')).toBeVisible();
+      await assertNoHorizontalOverflow(`${vp.label} soundboard`);
+      await page.getByTestId('btn-soundboard-home').click();
+
+      // Sequence Mode (3 cards)
+      await page.getByTestId('btn-sequence-mode').click();
+      await expect(page.getByTestId('screen-sequence-mode')).toBeVisible();
+      await assertNoHorizontalOverflow(`${vp.label} sequence`);
+      await assertInsideX(page.getByTestId('btn-sequence-speaker'), vp.width, `${vp.label} sequence-speaker`);
+      await page.getByTestId('btn-sequence-home').click();
+
+      // Sticker Book (unlocked all badge check on smallest screens)
+      await page.getByTestId('btn-sticker-book').click();
+      await expect(page.getByTestId('screen-sticker-book')).toBeVisible();
+      await assertNoHorizontalOverflow(`${vp.label} stickers`);
+      await page.getByTestId('btn-sticker-home').click();
+    }
+
+    // Verify 3-card Playing mode with choiceMode='3' on representative phone sizes
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'bunyiceria.prefs',
+        JSON.stringify({
+          prefsVersion: 1,
+          language: 'id',
+          feedbackSfxEnabled: true,
+          voEnabled: true,
+          autoReplayEnabled: true,
+          autoReplayDelayMs: 9000,
+          choiceMode: '3',
+        }),
+      );
+    });
+    for (const vp of [
+      { label: 'small-320', width: 320, height: 568 },
+      { label: 'medium-390', width: 390, height: 844 },
+      { label: 'large-430', width: 430, height: 932 },
+      { label: 'tablet-landscape', width: 1024, height: 768 },
+    ]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto('/');
+      await page.getByTestId('btn-category-animals').click();
+      await expect(page.locator('[data-testid^="card-option-"]')).toHaveCount(3);
+      await assertNoHorizontalOverflow(`${vp.label} playing-3`);
+    }
   });
 
   test('opens soundboard and sticker book from home and returns cleanly', async ({ page }) => {

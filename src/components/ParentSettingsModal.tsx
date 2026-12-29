@@ -142,14 +142,14 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A2416]/45 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A2416]/45 p-3 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={t.title}
     >
       <div
         data-testid="panel-parent-settings"
-        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-[2.25rem] border-[5px] border-white bg-[#FFFDF8] p-6 shadow-[0_24px_60px_-12px_rgba(58,36,22,0.4)]"
+        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-[1.75rem] border-[4px] border-white bg-[#FFFDF8] p-4 shadow-[0_24px_60px_-12px_rgba(58,36,22,0.4)] sm:rounded-[2.25rem] sm:border-[5px] sm:p-6"
       >
         <div className="mb-6 flex items-center justify-between gap-4">
           <h2 className="text-2xl font-extrabold tracking-tight text-[#4A2E1B]">
@@ -170,13 +170,13 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
           {/* Language segmented pills */}
           <div>
             <p className="mb-2.5 text-sm font-bold text-[#7C5840]">{t.language}</p>
-            <div className="grid grid-cols-2 gap-2.5 rounded-2xl bg-[#F5ECE0] p-1.5">
+            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#F5ECE0] p-1.5 sm:gap-2.5">
               <button
                 type="button"
                 data-testid="toggle-lang-id"
                 aria-pressed={prefs.language === 'id'}
                 onClick={() => onUpdatePrefs({ language: 'id' })}
-                className={`rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
+                className={`rounded-xl px-2 py-2.5 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
                   prefs.language === 'id'
                     ? 'bg-white text-[#0369A1] shadow-sm'
                     : 'text-[#7C5840] hover:text-[#4A2E1B]'
@@ -189,7 +189,7 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
                 data-testid="toggle-lang-en"
                 aria-pressed={prefs.language === 'en'}
                 onClick={() => onUpdatePrefs({ language: 'en' })}
-                className={`rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
+                className={`rounded-xl px-2 py-2.5 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
                   prefs.language === 'en'
                     ? 'bg-white text-[#0369A1] shadow-sm'
                     : 'text-[#7C5840] hover:text-[#4A2E1B]'
@@ -324,7 +324,7 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
           {/* Choice mode cards */}
           <div>
             <p className="mb-2.5 text-sm font-bold text-[#7C5840]">{t.choiceMode}</p>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
               {choiceOptions.map((opt) => {
                 const selected = prefs.choiceMode === opt.value;
                 return (
@@ -334,14 +334,14 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
                     data-testid={opt.testId}
                     aria-pressed={selected}
                     onClick={() => onUpdatePrefs({ choiceMode: opt.value })}
-                    className={`flex flex-col items-center gap-2 rounded-2xl border-2 px-2 py-3 text-center transition ${
+                    className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 px-1.5 py-2.5 text-center transition sm:gap-2 sm:px-2 sm:py-3 ${
                       selected
                         ? 'border-amber-500 bg-amber-50 text-[#92400E] shadow-sm'
                         : 'border-[#EFE4D6] bg-white text-[#7C5840] hover:border-[#DFCBB6]'
                     }`}
                   >
                     {opt.icon}
-                    <span className="text-xs font-extrabold sm:text-sm">
+                    <span className="text-[11px] font-extrabold leading-tight sm:text-sm">
                       {opt.label}
                       {opt.sub ? ` (${opt.sub})` : ''}
                     </span>

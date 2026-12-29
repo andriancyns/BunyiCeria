@@ -85,9 +85,9 @@ export const ParentGateButton: React.FC<ParentGateButtonProps> = ({
       onPointerCancel={handleCancel}
       onPointerLeave={handleCancel}
       onContextMenu={(e) => e.preventDefault()}
-      className="game-surface relative flex h-24 w-24 items-center justify-center rounded-full"
+      className="game-surface relative flex h-16 w-16 items-center justify-center rounded-full sm:h-24 sm:w-24"
     >
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full border-4 border-white/95 bg-[#FFFDF8]/88 shadow-[0_5px_0_rgba(214,195,173,0.75),0_10px_18px_-6px_rgba(74,46,27,0.18)] backdrop-blur-xs transition-transform active:scale-95">
+      <span className="relative flex h-14 w-14 items-center justify-center rounded-full border-4 border-white/95 bg-[#FFFDF8]/88 shadow-[0_5px_0_rgba(214,195,173,0.75),0_10px_18px_-6px_rgba(74,46,27,0.18)] backdrop-blur-xs transition-transform active:scale-95 sm:h-16 sm:w-16">
         <svg
           viewBox="0 0 68 68"
           className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"

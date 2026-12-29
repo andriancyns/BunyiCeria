@@ -48,34 +48,34 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
   return (
     <main
       data-testid="screen-sticker-book"
-      className="game-surface relative flex min-h-dvh w-full flex-col items-center px-4 pb-8 pt-3 sm:px-6 sm:pb-10"
+      className="game-surface safe-screen relative flex min-h-dvh w-full flex-col items-center sm:px-6 sm:pb-10 sm:pt-3"
     >
       <StorybookBackdrop variant="celebrate" />
       {allComplete && <ConfettiLayer />}
 
-      <header className="relative z-10 mb-5 flex w-full max-w-5xl items-center justify-between gap-3">
+      <header className="relative z-10 mb-4 flex w-full max-w-5xl items-center justify-between gap-2 sm:mb-5 sm:gap-3">
         <button
           type="button"
           data-testid="btn-sticker-home"
           aria-label={language === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
           onClick={handleHome}
-          className="toy-pill-nav flex h-20 w-20 shrink-0 items-center justify-center rounded-[1.75rem] sm:h-24 sm:w-24"
+          className="toy-pill-nav flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.5rem] sm:h-24 sm:w-24 sm:rounded-[1.75rem]"
         >
-          <HomeIcon className="h-10 w-10 sm:h-12 sm:w-12" />
+          <HomeIcon className="h-9 w-9 sm:h-12 sm:w-12" />
         </button>
 
         <div
           data-testid="sticker-book-counter"
-          className="star-tray flex items-center gap-2 rounded-full px-5 py-2.5 text-xl font-extrabold text-[#92400E]"
+          className="star-tray flex items-center gap-1.5 rounded-full px-3.5 py-2 text-base font-extrabold text-[#92400E] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-xl"
         >
-          <StarIcon filled className="h-8 w-8" />
+          <StarIcon filled className="h-6 w-6 sm:h-8 sm:w-8" />
           <span>
             {unlockedSet.size} / {catalog.items.length}
           </span>
           {allComplete && (
             <span
               data-testid="sticker-complete-badge"
-              className="ml-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-xs"
+              className="ml-0.5 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-xs sm:ml-1 sm:px-2.5 sm:text-xs"
             >
               {language === 'id' ? 'Lengkap!' : 'Complete!'}
             </span>
@@ -85,7 +85,7 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
         <div className="hidden h-24 w-24 shrink-0 sm:block" aria-hidden="true" />
       </header>
 
-      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6">
+      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6">
         {catalog.items.map((item) => {
           const unlocked = unlockedSet.has(item.id);
           const popping = popId === item.id;
@@ -96,8 +96,8 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
               disabled={!unlocked}
               aria-label={unlocked ? item.label[language] : '?'}
               onClick={() => handleTapUnlocked(item.id)}
-              className={`relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[2rem] border-[5px] border-white transition ${
-                unlocked && item.image.endsWith('.webp') ? 'p-0' : 'p-3 sm:p-4'
+              className={`relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[1.35rem] border-[4px] border-white transition sm:rounded-[2rem] sm:border-[5px] ${
+                unlocked && item.image.endsWith('.webp') ? 'p-0' : 'p-2.5 sm:p-4'
               } ${
                 unlocked
                   ? `bg-[#FFFDF8] shadow-[0_8px_0_#E6C57A,0_14px_26px_-8px_rgba(74,46,27,0.2)] hover:scale-105 active:translate-y-1 ${

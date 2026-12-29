@@ -74,7 +74,7 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
   const gridClass = question.optionIds.length === 3 ? 'cards-grid-3' : 'cards-grid-2';
 
   return (
-    <main className="game-surface relative flex min-h-dvh w-full flex-col items-center px-4 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-4">
+    <main className="game-surface safe-screen relative flex min-h-dvh w-full flex-col items-center sm:px-6 sm:pb-10 sm:pt-4">
       <StorybookBackdrop variant="play" />
 
       {/* Header: Home pill, sculpted Star Tray, balanced spacer */}
@@ -84,21 +84,21 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
           data-testid="btn-home"
           aria-label={language === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
           onClick={onHome}
-          className="toy-pill-nav flex h-24 w-24 shrink-0 items-center justify-center rounded-[2rem]"
+          className="toy-pill-nav flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.5rem] sm:h-24 sm:w-24 sm:rounded-[2rem]"
         >
-          <HomeIcon className="h-12 w-12" />
+          <HomeIcon className="h-9 w-9 sm:h-12 sm:w-12" />
         </button>
 
         <div
           data-testid="progress-stars"
           aria-label={`${completedStars} / ${GAME_CONFIG.ROUND_LENGTH}`}
-          className="star-tray flex items-center justify-center gap-1 rounded-full px-3.5 py-2.5 sm:gap-2.5 sm:px-6"
+          className="star-tray flex items-center justify-center gap-1 rounded-full px-3 py-2 sm:gap-2.5 sm:px-6 sm:py-2.5"
         >
           {Array.from({ length: GAME_CONFIG.ROUND_LENGTH }, (_, idx) => (
             <StarIcon
               key={idx}
               filled={idx < completedStars}
-              className="h-7 w-7 sm:h-10 sm:w-10"
+              className="h-6 w-6 sm:h-10 sm:w-10"
             />
           ))}
         </div>
@@ -107,12 +107,12 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
       </header>
 
       {/* Big Living Speaker Orb with sound ripple rings */}
-      <section className="relative z-10 flex w-full flex-col items-center justify-center py-4 sm:py-5 landscape:py-2">
+      <section className="relative z-10 flex w-full flex-col items-center justify-center py-2.5 sm:py-5 landscape:py-2">
         <div className="relative flex items-center justify-center">
           {(isPlayingAudio || isWaiting) && (
             <>
               <span
-                className={`pointer-events-none absolute h-28 w-28 rounded-full border-4 sm:h-32 sm:w-32 ${
+                className={`pointer-events-none absolute h-24 w-24 rounded-full border-4 sm:h-32 sm:w-32 ${
                   isPlayingAudio
                     ? 'anim-ripple border-amber-400/70'
                     : 'anim-ripple border-amber-300/45'
@@ -121,7 +121,7 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
               />
               {isPlayingAudio && (
                 <span
-                  className="anim-ripple pointer-events-none absolute h-28 w-28 rounded-full border-4 border-orange-300/60 sm:h-32 sm:w-32"
+                  className="anim-ripple pointer-events-none absolute h-24 w-24 rounded-full border-4 border-orange-300/60 sm:h-32 sm:w-32"
                   style={{ animationDelay: '0.55s' }}
                   aria-hidden="true"
                 />
@@ -134,11 +134,11 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
             data-testid="btn-speaker"
             aria-label={language === 'id' ? 'Putar ulang suara' : 'Replay sound'}
             onClick={handleSpeakerClick}
-            className={`toy-speaker relative z-10 flex h-28 w-28 items-center justify-center rounded-full sm:h-32 sm:w-32 ${
+            className={`toy-speaker relative z-10 flex h-24 w-24 items-center justify-center rounded-full sm:h-32 sm:w-32 ${
               isWaiting ? 'anim-speaker-breathe' : ''
             }`}
           >
-            <SpeakerIcon className="h-16 w-16 translate-x-0.5 sm:h-20 sm:w-20" playing={isPlayingAudio} />
+            <SpeakerIcon className="h-14 w-14 translate-x-0.5 sm:h-20 sm:w-20" playing={isPlayingAudio} />
           </button>
         </div>
       </section>
@@ -195,8 +195,8 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                   transform: isDimmed ? `scale(${GAME_CONFIG.DIMMED_SCALE})` : undefined,
                   animationDelay: !isCorrect && !isWiggling ? `${idx * 65}ms` : undefined,
                 }}
-                className={`relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[2.25rem] ${
-                  item.image.endsWith('.webp') ? 'p-0' : 'p-4 sm:p-6'
+                className={`relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[1.5rem] sm:rounded-[2.25rem] ${
+                  item.image.endsWith('.webp') ? 'p-0' : 'p-3 sm:p-6'
                 } ${bgClass} ${stateClass} ${
                   !isCorrect && !isWiggling && !isDimmed ? 'anim-card-enter' : ''
                 } ${disabled ? 'cursor-default' : 'cursor-pointer'}`}
@@ -211,8 +211,8 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
 
                 {isCorrect && <SparkleBurst />}
                 {isCorrect && (
-                  <span className="absolute right-3.5 top-3.5 z-20 drop-shadow-md">
-                    <CheckBadgeIcon className="h-10 w-10 sm:h-11 sm:w-11" />
+                  <span className="absolute right-2.5 top-2.5 z-20 drop-shadow-md sm:right-3.5 sm:top-3.5">
+                    <CheckBadgeIcon className="h-8 w-8 sm:h-11 sm:w-11" />
                   </span>
                 )}
 
@@ -243,8 +243,8 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                   <span
                     data-testid="correct-card-label"
                     className={`${
-                      item.image.endsWith('.webp') ? 'absolute bottom-3.5' : 'relative mt-2'
-                    } z-20 rounded-full border-2 border-emerald-200 bg-white/95 px-4 py-0.5 text-base font-extrabold text-emerald-900 shadow-sm sm:text-lg`}
+                      item.image.endsWith('.webp') ? 'absolute bottom-2 sm:bottom-3.5' : 'relative mt-2'
+                    } z-20 max-w-[calc(100%-1rem)] truncate rounded-full border-2 border-emerald-200 bg-white/95 px-2.5 py-0.5 text-xs font-extrabold text-emerald-900 shadow-sm sm:px-4 sm:text-lg`}
                   >
                     {item.label[language]}
                   </span>
