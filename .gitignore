@@ -20,6 +20,9 @@ coverage/
 # Local raw audio downloads (normalized output goes to public/assets/audio/)
 raw-audio/
 
+# Vercel
+.vercel/
+
 # OS / Editor
 .DS_Store
 *.log
