@@ -3,6 +3,7 @@ import { useRegisterSW } from 'virtual:pwa-register/react';
 import { GAME_CONFIG } from './config/constants.ts';
 import {
   CatalogSchema,
+  pickItemSfx,
   validateCatalogIntegrity,
   type AudioClip,
   type Catalog,
@@ -23,6 +24,7 @@ import { LoadingScreen } from './components/LoadingScreen.tsx';
 import { ParentSettingsModal } from './components/ParentSettingsModal.tsx';
 import { PlayingScreen } from './components/PlayingScreen.tsx';
 import { RoundCompleteScreen } from './components/RoundCompleteScreen.tsx';
+import { SequenceModeScreen } from './components/SequenceModeScreen.tsx';
 import { SoundboardScreen } from './components/SoundboardScreen.tsx';
 import { StickerBookScreen } from './components/StickerBookScreen.tsx';
 
@@ -31,7 +33,7 @@ export const App: React.FC = () => {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(() => prefsStore.loadPrefs());
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const [subView, setSubView] = useState<'none' | 'soundboard' | 'stickers'>('none');
+  const [subView, setSubView] = useState<'none' | 'soundboard' | 'sequence' | 'stickers'>('none');
   const [unlockedStickers, setUnlockedStickers] = useState<string[]>(() =>
     stickerStore.loadUnlocked(),
   );
@@ -138,7 +140,7 @@ export const App: React.FC = () => {
       if (isFirstIntro && activePrefs.voEnabled) {
         clips.push(catalog.systemAudio.promptGuess[activePrefs.language]);
       }
-      clips.push(target.sfx);
+      clips.push(pickItemSfx(target));
 
       void (async () => {
         await audioController.playSequence(clips, seqId);
@@ -150,12 +152,15 @@ export const App: React.FC = () => {
     }
 
     if (state.screen === 'WaitingTap') {
-      if (state.autoReplayCount < GAME_CONFIG.MAX_AUTO_REPLAYS_PER_QUESTION) {
+      if (
+        activePrefs.autoReplayEnabled &&
+        state.autoReplayCount < GAME_CONFIG.MAX_AUTO_REPLAYS_PER_QUESTION
+      ) {
         autoReplayTimerRef.current = setTimeout(() => {
           if (currentSeqIdRef.current === seqId) {
             dispatch({ type: 'AUTO_REPLAY_TRIGGERED', seqId });
           }
-        }, GAME_CONFIG.AUTO_REPLAY_DELAY_MS);
+        }, activePrefs.autoReplayDelayMs);
       }
       return;
     }
@@ -262,10 +267,15 @@ export const App: React.FC = () => {
     });
   };
 
+  const handleResetStickers = () => {
+    const resetIds = stickerStore.reset();
+    setUnlockedStickers(resetIds);
+    setNewStickerId(null);
+  };
+
   const handleHome = () => {
     clearAutoReplayTimer();
-    const nextSeqId = currentSeqIdRef.current + 1;
-    audioController.setActiveSeqId(nextSeqId);
+    const nextSeqId = audioController.nextSeqId();
     promptPlayedForQuestionRef.current = null;
     dispatch({ type: 'HOME_PRESSED' });
     if (catalog && prefsRef.current.feedbackSfxEnabled) {
@@ -301,6 +311,16 @@ export const App: React.FC = () => {
         />
       );
     }
+    if (subView === 'sequence') {
+      return (
+        <SequenceModeScreen
+          catalog={catalog}
+          language={prefs.language}
+          feedbackSfxEnabled={prefs.feedbackSfxEnabled}
+          onBackHome={() => setSubView('none')}
+        />
+      );
+    }
     if (subView === 'stickers') {
       return (
         <StickerBookScreen
@@ -326,6 +346,10 @@ export const App: React.FC = () => {
             audioController.unlock();
             setSubView('soundboard');
           }}
+          onOpenSequenceMode={() => {
+            audioController.unlock();
+            setSubView('sequence');
+          }}
           onOpenStickerBook={() => {
             audioController.unlock();
             setSubView('stickers');
@@ -338,7 +362,10 @@ export const App: React.FC = () => {
         {state.screen === 'ParentSettings' && (
           <ParentSettingsModal
             prefs={prefs}
+            stickerCount={unlockedStickers.length}
+            totalStickers={catalog.items.length}
             onUpdatePrefs={handleUpdatePrefs}
+            onResetStickers={handleResetStickers}
             onClose={() => dispatch({ type: 'PARENT_SETTINGS_CLOSE' })}
           />
         )}
@@ -354,6 +381,7 @@ export const App: React.FC = () => {
       <RoundCompleteScreen
         language={prefs.language}
         newSticker={newStickerItem}
+        allStickersComplete={unlockedStickers.length >= catalog.items.length}
         onPlayAgain={handlePlayAgain}
         onBackHome={handleHome}
       />

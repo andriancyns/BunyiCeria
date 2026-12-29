@@ -7,6 +7,7 @@ import { StorybookBackdrop } from './StorybookBackdrop.tsx';
 interface RoundCompleteScreenProps {
   language: Language;
   newSticker?: CatalogItem | null;
+  allStickersComplete?: boolean;
   onPlayAgain: () => void;
   onBackHome: () => void;
 }
@@ -14,6 +15,7 @@ interface RoundCompleteScreenProps {
 export const RoundCompleteScreen: React.FC<RoundCompleteScreenProps> = ({
   language,
   newSticker = null,
+  allStickersComplete = false,
   onPlayAgain,
   onBackHome,
 }) => {
@@ -52,10 +54,37 @@ export const RoundCompleteScreen: React.FC<RoundCompleteScreenProps> = ({
           {newSticker && (
             <div
               data-testid="new-sticker-reward"
-              className="anim-star-pop flex h-28 w-28 flex-col items-center justify-center rounded-[2rem] border-[5px] border-white bg-[#FFFDF8] p-2.5 shadow-[0_8px_0_#F59E0B,0_16px_28px_-8px_rgba(217,119,6,0.4)] sm:h-32 sm:w-32"
+              className={`anim-star-pop relative flex h-28 w-28 flex-col items-center justify-center overflow-hidden rounded-[2rem] border-[5px] border-white bg-[#FFFDF8] shadow-[0_8px_0_#F59E0B,0_16px_28px_-8px_rgba(217,119,6,0.4)] sm:h-32 sm:w-32 ${
+                newSticker.image.endsWith('.webp') ? 'p-0' : 'p-2.5'
+              }`}
             >
-              <img src={newSticker.image} alt={newSticker.label[language]} className="h-4/5 w-4/5 object-contain" />
-              <span className="text-[11px] font-extrabold text-amber-700">+1 ★</span>
+              <img
+                src={newSticker.image}
+                alt={newSticker.label[language]}
+                className={
+                  newSticker.image.endsWith('.webp')
+                    ? 'h-full w-full object-cover'
+                    : 'h-4/5 w-4/5 object-contain'
+                }
+              />
+              <span
+                className={`${
+                  newSticker.image.endsWith('.webp') ? 'absolute bottom-1.5 rounded-full bg-white/95 px-2 py-0.5 shadow-xs' : ''
+                } text-[11px] font-extrabold text-amber-700`}
+              >
+                {allStickersComplete ? '15/15 ★' : '+1 ★'}
+              </span>
+            </div>
+          )}
+          {!newSticker && allStickersComplete && (
+            <div
+              data-testid="all-stickers-complete-badge"
+              className="anim-star-pop flex h-24 items-center gap-2 rounded-[2rem] border-[5px] border-white bg-gradient-to-b from-amber-300 to-amber-500 px-5 text-white shadow-[0_8px_0_#B45309,0_16px_28px_-8px_rgba(217,119,6,0.4)]"
+            >
+              <StarIcon filled className="h-9 w-9" />
+              <span className="text-xl font-extrabold">
+                {language === 'id' ? 'Lengkap!' : 'Complete!'}
+              </span>
             </div>
           )}
         </div>

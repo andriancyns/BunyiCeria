@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { ChoiceMode } from '../core/catalogSchema.ts';
-import type { Prefs } from '../core/prefsSchema.ts';
+import type { AutoReplayDelayMs, Prefs } from '../core/prefsSchema.ts';
 import { CloseIcon, ShieldIcon } from './Icons.tsx';
 
 interface ParentSettingsModalProps {
   prefs: Prefs;
+  stickerCount: number;
+  totalStickers: number;
   onUpdatePrefs: (partial: Partial<Omit<Prefs, 'prefsVersion'>>) => void;
+  onResetStickers: () => void;
   onClose: () => void;
 }
 
@@ -17,11 +20,17 @@ const COPY = {
     feedbackSfxNote:
       'Suara soal tetap selalu aktif agar permainan tebak suara berjalan normal. Gunakan tombol volume perangkat untuk membisukan seluruh suara.',
     vo: 'Suara Pengucapan (VO)',
+    autoReplay: 'Ulang Otomatis Suara Soal',
+    autoReplayDelay: 'Jeda Ulang Otomatis',
     choiceMode: 'Jumlah Pilihan Kartu',
     choiceAuto: 'Otomatis',
     choiceAutoSub: '2 → 3',
     choice2: '2 Kartu',
     choice3: '3 Kartu',
+    stickersTitle: 'Buku Stiker',
+    resetStickers: 'Reset Stiker',
+    resetConfirm: 'Yakin Reset?',
+    resetCancel: 'Batal',
     privacy: '100% offline setelah muat pertama. Tanpa akun, tanpa iklan, dan tanpa pelacakan pihak ketiga.',
     close: 'Tutup',
   },
@@ -32,11 +41,17 @@ const COPY = {
     feedbackSfxNote:
       'Question sounds always remain enabled so the guessing game works properly. Use your device volume buttons to mute all audio.',
     vo: 'Voice Prompts & Labels (VO)',
+    autoReplay: 'Auto-Replay Question Sound',
+    autoReplayDelay: 'Auto-Replay Delay',
     choiceMode: 'Card Choices',
     choiceAuto: 'Auto',
     choiceAutoSub: '2 → 3',
     choice2: '2 Cards',
     choice3: '3 Cards',
+    stickersTitle: 'Sticker Book',
+    resetStickers: 'Reset Stickers',
+    resetConfirm: 'Confirm Reset?',
+    resetCancel: 'Cancel',
     privacy: '100% offline after first load. No accounts, no ads, and no third-party tracking.',
     close: 'Close',
   },
@@ -81,10 +96,15 @@ const MiniCardsIcon: React.FC<{ count: 2 | 3 }> = ({ count }) => (
 
 export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
   prefs,
+  stickerCount,
+  totalStickers,
   onUpdatePrefs,
+  onResetStickers,
   onClose,
 }) => {
   const t = COPY[prefs.language];
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const delayOptions: AutoReplayDelayMs[] = [6000, 9000, 12000];
 
   const choiceOptions: {
     value: ChoiceMode;
@@ -210,6 +230,95 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({
                 onToggle={() => onUpdatePrefs({ voEnabled: !prefs.voEnabled })}
               />
             </div>
+
+            <div className="h-px bg-[#EFE4D6]" />
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-base font-extrabold text-[#4A2E1B]">{t.autoReplay}</p>
+                <SwitchPill
+                  testId="toggle-auto-replay"
+                  checked={prefs.autoReplayEnabled}
+                  label={t.autoReplay}
+                  onToggle={() =>
+                    onUpdatePrefs({ autoReplayEnabled: !prefs.autoReplayEnabled })
+                  }
+                />
+              </div>
+
+              {prefs.autoReplayEnabled && (
+                <div>
+                  <p className="mb-1.5 text-xs font-bold text-[#7C5840]">
+                    {t.autoReplayDelay}
+                  </p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {delayOptions.map((ms) => {
+                      const selected = prefs.autoReplayDelayMs === ms;
+                      const seconds = ms / 1000;
+                      return (
+                        <button
+                          key={ms}
+                          type="button"
+                          data-testid={`select-auto-replay-${seconds}s`}
+                          aria-pressed={selected}
+                          onClick={() => onUpdatePrefs({ autoReplayDelayMs: ms })}
+                          className={`rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition ${
+                            selected
+                              ? 'border-sky-500 bg-sky-50 text-[#0369A1]'
+                              : 'border-[#EFE4D6] bg-white text-[#7C5840] hover:border-[#DFCBB6]'
+                          }`}
+                        >
+                          {seconds} {prefs.language === 'id' ? 'dtk' : 's'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Sticker Book Reset (2-step confirmation) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#FBF6EE] p-4">
+            <div>
+              <p className="text-base font-extrabold text-[#4A2E1B]">{t.stickersTitle}</p>
+              <p className="text-xs font-bold text-[#7C5840]">
+                {stickerCount} / {totalStickers}
+              </p>
+            </div>
+            {confirmingReset ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="btn-cancel-reset-stickers"
+                  onClick={() => setConfirmingReset(false)}
+                  className="rounded-xl border-2 border-[#DFCBB6] bg-white px-3 py-2 text-xs font-extrabold text-[#7C5840] transition hover:bg-[#F5ECE0]"
+                >
+                  {t.resetCancel}
+                </button>
+                <button
+                  type="button"
+                  data-testid="btn-confirm-reset-stickers"
+                  onClick={() => {
+                    onResetStickers();
+                    setConfirmingReset(false);
+                  }}
+                  className="rounded-xl border-2 border-rose-500 bg-rose-500 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-rose-600"
+                >
+                  {t.resetConfirm}
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                data-testid="btn-reset-stickers"
+                disabled={stickerCount === 0}
+                onClick={() => setConfirmingReset(true)}
+                className="rounded-xl border-2 border-rose-200 bg-white px-3.5 py-2 text-xs font-extrabold text-rose-700 transition hover:bg-rose-50 disabled:cursor-default disabled:opacity-45"
+              >
+                {t.resetStickers}
+              </button>
+            )}
           </div>
 
           {/* Choice mode cards */}

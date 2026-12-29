@@ -53,4 +53,36 @@ describe('prefsStore', () => {
     );
     expect(createPrefsStore(storage).loadPrefs()).toEqual(DEFAULT_PREFS);
   });
+
+  it('migrates legacy v1 prefs missing auto-replay fields using safe defaults', () => {
+    const storage = makeMemoryStorage();
+    storage.setItem(
+      'bunyiceria.prefs',
+      JSON.stringify({
+        prefsVersion: 1,
+        language: 'en',
+        feedbackSfxEnabled: true,
+        voEnabled: false,
+        choiceMode: '2',
+      }),
+    );
+    const loaded = createPrefsStore(storage).loadPrefs();
+    expect(loaded).toEqual({
+      prefsVersion: 1,
+      language: 'en',
+      feedbackSfxEnabled: true,
+      voEnabled: false,
+      choiceMode: '2',
+      autoReplayEnabled: true,
+      autoReplayDelayMs: 9000,
+    });
+  });
+
+  it('persists auto-replay toggle and delay options', () => {
+    const store = createPrefsStore(makeMemoryStorage());
+    const saved = store.savePrefs({ autoReplayEnabled: false, autoReplayDelayMs: 12000 });
+    expect(saved.autoReplayEnabled).toBe(false);
+    expect(saved.autoReplayDelayMs).toBe(12000);
+    expect(store.loadPrefs().autoReplayDelayMs).toBe(12000);
+  });
 });
