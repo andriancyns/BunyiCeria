@@ -16,18 +16,27 @@ import type { Prefs } from './core/prefsSchema.ts';
 import type { CategorySelection } from './core/roundGenerator.ts';
 import { audioController } from './services/audioController.ts';
 import { prefsStore } from './services/prefsStore.ts';
+import { stickerStore } from './services/stickerStore.ts';
 import { ErrorFallback } from './components/ErrorFallback.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { LoadingScreen } from './components/LoadingScreen.tsx';
 import { ParentSettingsModal } from './components/ParentSettingsModal.tsx';
 import { PlayingScreen } from './components/PlayingScreen.tsx';
 import { RoundCompleteScreen } from './components/RoundCompleteScreen.tsx';
+import { SoundboardScreen } from './components/SoundboardScreen.tsx';
+import { StickerBookScreen } from './components/StickerBookScreen.tsx';
 
 export const App: React.FC = () => {
   const [state, dispatch] = useReducer(gameReducer, INITIAL_GAME_STATE);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(() => prefsStore.loadPrefs());
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [subView, setSubView] = useState<'none' | 'soundboard' | 'stickers'>('none');
+  const [unlockedStickers, setUnlockedStickers] = useState<string[]>(() =>
+    stickerStore.loadUnlocked(),
+  );
+  const [newStickerId, setNewStickerId] = useState<string | null>(null);
+  const stickerAwardedForSeqRef = useRef<number | null>(null);
 
   const {
     needRefresh: [needRefresh],
@@ -206,6 +215,12 @@ export const App: React.FC = () => {
 
     if (state.screen === 'RoundComplete') {
       promptPlayedForQuestionRef.current = null;
+      if (stickerAwardedForSeqRef.current !== seqId) {
+        stickerAwardedForSeqRef.current = seqId;
+        const awarded = stickerStore.unlockNext(catalog.items.map((i) => i.id));
+        setUnlockedStickers(awarded.unlockedIds);
+        setNewStickerId(awarded.newlyUnlockedId);
+      }
       const clips: AudioClip[] = [];
       if (activePrefs.feedbackSfxEnabled) {
         clips.push(catalog.systemAudio.roundCompleteSfx);
@@ -276,14 +291,45 @@ export const App: React.FC = () => {
     state.screen === 'ParentGateHold' ||
     state.screen === 'ParentSettings'
   ) {
+    if (subView === 'soundboard') {
+      return (
+        <SoundboardScreen
+          catalog={catalog}
+          language={prefs.language}
+          voEnabled={prefs.voEnabled}
+          onBackHome={() => setSubView('none')}
+        />
+      );
+    }
+    if (subView === 'stickers') {
+      return (
+        <StickerBookScreen
+          catalog={catalog}
+          unlockedIds={unlockedStickers}
+          language={prefs.language}
+          voEnabled={prefs.voEnabled}
+          onBackHome={() => setSubView('none')}
+        />
+      );
+    }
     return (
       <>
         <HomeScreen
           categories={catalog.categories}
           language={prefs.language}
           updateAvailable={needRefresh}
+          stickerCount={unlockedStickers.length}
+          totalStickers={catalog.items.length}
           onApplyUpdate={() => void updateServiceWorker(true)}
           onSelectCategory={handleSelectCategory}
+          onOpenSoundboard={() => {
+            audioController.unlock();
+            setSubView('soundboard');
+          }}
+          onOpenStickerBook={() => {
+            audioController.unlock();
+            setSubView('stickers');
+          }}
           onParentGateStart={() => dispatch({ type: 'PARENT_GATE_START' })}
           onParentGateCancel={() => dispatch({ type: 'PARENT_GATE_CANCEL' })}
           onParentGateComplete={() => dispatch({ type: 'PARENT_GATE_COMPLETE' })}
@@ -301,9 +347,13 @@ export const App: React.FC = () => {
   }
 
   if (state.screen === 'RoundComplete') {
+    const newStickerItem = newStickerId
+      ? catalog.items.find((i) => i.id === newStickerId) ?? null
+      : null;
     return (
       <RoundCompleteScreen
         language={prefs.language}
+        newSticker={newStickerItem}
         onPlayAgain={handlePlayAgain}
         onBackHome={handleHome}
       />

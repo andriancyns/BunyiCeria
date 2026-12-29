@@ -10,6 +10,10 @@
   </p>
 
   <p>
+    <a href="https://bunyiceria.vercel.app"><strong>🚀 Coba Live Demo → bunyiceria.vercel.app</strong></a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React 19" />
     <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" />
     <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
@@ -54,7 +58,8 @@ Dirancang tanpa elemen yang membingungkan atau membuat anak frustrasi:
 
 - Mode **Campur Semua (`mix`)** memilih 5 soal unik dari seluruh 15 item dengan menghindari pengulangan item dari ronde sebelumnya bila memungkinkan.
 - Relasi `confusableWith` memastikan pengecoh (*distractors*) tetap adil bagi balita, dilengkapi *fallback* aman lintas kategori.
-- **15 SFX item + 4 SFX sistem** sudah menggunakan rekaman asli ternormalisasi **`-16 LUFS`** (`96 kbps`, mono, `44100 Hz`). Seluruh **36 slot VO** (`id`/`en`) saat ini masih berupa *chime* placeholder dan siap diganti rekaman suara manusia / neural TTS (lihat [AUDIO-SOURCING.md](AUDIO-SOURCING.md)).
+- **15 SFX item + 4 SFX sistem** sudah menggunakan rekaman asli ternormalisasi **`-16 LUFS`** (`96 kbps`, mono, `44100 Hz`), dilengkapi **36 file VO bilingual (`id`/`en`)** hasil *offline neural TTS* (`edge-tts`: `id-ID-GadisNeural` & `en-US-AnaNeural`) yang dibundel statis lokal agar 100% offline.
+- **Mode Tambahan (v1.1):** **Papan Suara Bebas (*Soundboard / Explore*)** untuk mengetuk 15 suara secara bebas, serta **Buku Stiker** yang membuka 1 stiker baru tiap selesai 1 ronde (tersimpan lokal di `localStorage`).
 
 ---
 
@@ -149,10 +154,10 @@ Panduan sumber audio & daftar lengkap slot tersedia di [AUDIO-SOURCING.md](AUDIO
 
 - **Spesifikasi lengkap (PRD & Mini GDD):** [BunyiCeria-PRD.md](BunyiCeria-PRD.md)
 - **Pengadaan & normalisasi audio:** [AUDIO-SOURCING.md](AUDIO-SOURCING.md)
-- **Berikutnya (M5 → v1.1):**
-  - Mengganti 36 slot placeholder VO dengan rekaman suara manusia Bahasa Indonesia & Inggris yang hangat.
+- **Berikutnya:**
   - Uji matriks perangkat fisik (Safari iOS *silent switch*, *Add to Home Screen*, Android Chrome *multi-touch*, rotasi layar, mode *airplane*).
-  - Kandidat v1.1: mode *Papan Suara Bebas* (*Soundboard*), buku stiker sederhana, dan paket kategori tambahan.
+  - Peningkatan ilustrasi ke gambar buku cerita WebP (`≤ 60 KB`/file) bila diperlukan.
+  - Paket kategori tambahan (*Alat Musik*, *Burung & Serangga*, *Aktivitas Sehari-hari*).
 
 ---
 

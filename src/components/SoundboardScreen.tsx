@@ -1,0 +1,149 @@
+import React, { useRef, useState } from 'react';
+import type { AudioClip, Catalog, Language } from '../core/catalogSchema.ts';
+import { audioController } from '../services/audioController.ts';
+import { FallbackItemIcon, HomeIcon } from './Icons.tsx';
+import { StorybookBackdrop } from './StorybookBackdrop.tsx';
+
+interface SoundboardScreenProps {
+  catalog: Catalog;
+  language: Language;
+  voEnabled: boolean;
+  onBackHome: () => void;
+}
+
+const CAT_BG_CLASS: Record<string, string> = {
+  animals: 'cat-bg-animals',
+  vehicles: 'cat-bg-vehicles',
+  home_nature: 'cat-bg-home_nature',
+};
+
+export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
+  catalog,
+  language,
+  voEnabled,
+  onBackHome,
+}) => {
+  const [filterCat, setFilterCat] = useState<string>('all');
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const seqRef = useRef(1000);
+
+  const items =
+    filterCat === 'all'
+      ? catalog.items
+      : catalog.items.filter((i) => i.categoryId === filterCat);
+
+  const handleTapItem = (itemId: string) => {
+    const item = catalog.items.find((i) => i.id === itemId);
+    if (!item) return;
+    audioController.unlock();
+    const seq = ++seqRef.current;
+    audioController.setActiveSeqId(seq);
+    setActiveId(itemId);
+
+    const clips: AudioClip[] = [item.sfx];
+    if (voEnabled) clips.push(item.vo[language]);
+
+    void audioController.playSequence(clips, seq).then(() => {
+      if (seqRef.current === seq) setActiveId(null);
+    });
+  };
+
+  const handleHome = () => {
+    seqRef.current += 1;
+    audioController.stopAll();
+    onBackHome();
+  };
+
+  return (
+    <main
+      data-testid="screen-soundboard"
+      className="game-surface relative flex min-h-dvh w-full flex-col items-center px-4 pb-8 pt-3 sm:px-6 sm:pb-10"
+    >
+      <StorybookBackdrop variant="play" />
+
+      <header className="relative z-10 mb-5 flex w-full max-w-5xl items-center justify-between gap-3">
+        <button
+          type="button"
+          data-testid="btn-soundboard-home"
+          aria-label={language === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
+          onClick={handleHome}
+          className="toy-pill-nav flex h-20 w-20 shrink-0 items-center justify-center rounded-[1.75rem] sm:h-24 sm:w-24"
+        >
+          <HomeIcon className="h-10 w-10 sm:h-12 sm:w-12" />
+        </button>
+
+        {/* Category icon filter pills */}
+        <div className="star-tray flex items-center gap-1.5 rounded-full p-1.5 sm:gap-2.5 sm:p-2">
+          <button
+            type="button"
+            aria-label={language === 'id' ? 'Semua' : 'All'}
+            aria-pressed={filterCat === 'all'}
+            onClick={() => setFilterCat('all')}
+            className={`flex h-12 w-12 items-center justify-center rounded-full border-2 text-lg font-extrabold transition sm:h-14 sm:w-14 ${
+              filterCat === 'all'
+                ? 'border-amber-500 bg-amber-100 text-[#92400E] shadow-xs'
+                : 'border-transparent bg-transparent text-[#7C5840]'
+            }`}
+          >
+            ★
+          </button>
+          {catalog.categories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              aria-label={cat.label[language]}
+              aria-pressed={filterCat === cat.id}
+              onClick={() => setFilterCat(cat.id)}
+              className={`flex h-12 w-12 items-center justify-center rounded-full border-2 p-1.5 transition sm:h-14 sm:w-14 ${
+                filterCat === cat.id
+                  ? 'border-sky-500 bg-white shadow-xs scale-105'
+                  : 'border-transparent opacity-75 hover:opacity-100'
+              }`}
+            >
+              <img src={cat.icon} alt="" className="h-full w-full object-contain" draggable={false} />
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-5">
+        {items.map((item) => {
+          const isActive = activeId === item.id;
+          const bgClass = CAT_BG_CLASS[item.categoryId] ?? 'cat-bg-default';
+          return (
+            <button
+              key={item.id}
+              type="button"
+              data-testid={`soundboard-item-${item.id}`}
+              aria-label={item.label[language]}
+              onClick={() => handleTapItem(item.id)}
+              className={`relative flex aspect-square flex-col items-center justify-center rounded-[1.75rem] p-3 sm:rounded-[2rem] sm:p-4 ${bgClass} ${
+                isActive ? 'toy-card-correct anim-bounce-celebrate z-10' : 'toy-card'
+              }`}
+            >
+              {failedImages[item.image] ? (
+                <FallbackItemIcon className="h-4/5 w-4/5" />
+              ) : (
+                <img
+                  src={item.image}
+                  alt=""
+                  draggable={false}
+                  onError={() =>
+                    setFailedImages((prev) => ({ ...prev, [item.image]: true }))
+                  }
+                  className="h-4/5 w-4/5 object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.14)]"
+                />
+              )}
+              {isActive && (
+                <span className="mt-1 truncate rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-extrabold text-emerald-900 shadow-xs sm:text-xs">
+                  {item.label[language]}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </section>
+    </main>
+  );
+};

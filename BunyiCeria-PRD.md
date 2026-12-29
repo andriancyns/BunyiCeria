@@ -33,7 +33,7 @@
 
 ### Masalah yang Diselesaikan
 - Banyak game edukasi anak dipenuhi teks, iklan, timer, atau efek hukuman yang membingungkan dan membuat balita frustrasi.
-- Aplikasi pengenalan suara sering bergantung pada koneksi internet stabil atau kualitas suara sintetik (*robotic TTS*) yang kurang ramah anak, terutama untuk Bahasa Indonesia.
+- Aplikasi pengenalan suara sering bergantung pada koneksi internet stabil atau request audio *real-time*. Di BunyiCeria, seluruh audio (SFX dan VO *neural TTS* / rekaman suara yang di-*generate* secara *offline* saat build) **dibundel statis lokal** agar konsisten dan 100% offline.
 
 ### Tujuan MVP
 1. Pengalaman bermain **bebas teks (*zero-text UI*)** yang dapat dipahami langsung oleh balita 2–4 tahun.

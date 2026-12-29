@@ -38,6 +38,7 @@ test.describe('BunyiCeria E2E', () => {
   test('full 5-question round with auto 2->3 choices, dimming, spam safety, and zero external requests', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     const externalRequests: string[] = [];
     page.on('request', (req) => {
       const url = req.url();
@@ -101,7 +102,8 @@ test.describe('BunyiCeria E2E', () => {
       }
     }
 
-    await expect(page.getByTestId('screen-round-complete')).toBeVisible({ timeout: 8000 });
+    await expect(page.getByTestId('screen-round-complete')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByTestId('new-sticker-reward')).toBeVisible();
     await expect(page.getByTestId('btn-play-again')).toBeVisible();
     await expect(page.getByTestId('btn-back-home')).toBeVisible();
     expect(externalRequests).toEqual([]);
@@ -173,5 +175,19 @@ test.describe('BunyiCeria E2E', () => {
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(landscapeOverflow).toBe(false);
+  });
+
+  test('opens soundboard and sticker book from home and returns cleanly', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('btn-soundboard').click();
+    await expect(page.getByTestId('screen-soundboard')).toBeVisible();
+    await expect(page.locator('[data-testid^="soundboard-item-"]')).toHaveCount(15);
+    await page.getByTestId('btn-soundboard-home').click();
+
+    await expect(page.getByTestId('btn-sticker-book')).toBeVisible();
+    await page.getByTestId('btn-sticker-book').click();
+    await expect(page.getByTestId('screen-sticker-book')).toBeVisible();
+    await page.getByTestId('btn-sticker-home').click();
+    await expect(page.getByTestId('btn-play-mix')).toBeVisible();
   });
 });

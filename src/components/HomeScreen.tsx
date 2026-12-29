@@ -9,8 +9,12 @@ interface HomeScreenProps {
   categories: readonly Category[];
   language: Language;
   updateAvailable: boolean;
+  stickerCount: number;
+  totalStickers: number;
   onApplyUpdate: () => void;
   onSelectCategory: (categoryId: CategorySelection) => void;
+  onOpenSoundboard: () => void;
+  onOpenStickerBook: () => void;
   onParentGateStart: () => void;
   onParentGateCancel: () => void;
   onParentGateComplete: () => void;
@@ -27,8 +31,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   categories,
   language,
   updateAvailable,
+  stickerCount,
+  totalStickers,
   onApplyUpdate,
   onSelectCategory,
+  onOpenSoundboard,
+  onOpenStickerBook,
   onParentGateStart,
   onParentGateCancel,
   onParentGateComplete,
@@ -130,6 +138,33 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               />
             </button>
           ))}
+        </div>
+
+        {/* v1.1 Secondary Mode Pills: Soundboard & Sticker Book */}
+        <div className="mt-2 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            data-testid="btn-soundboard"
+            aria-label={language === 'id' ? 'Papan Suara Bebas' : 'Free Soundboard'}
+            onClick={onOpenSoundboard}
+            className="toy-pill-nav flex items-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold text-[#4A2E1B] sm:text-base"
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6 text-sky-500" fill="currentColor" aria-hidden="true">
+              <path d="M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm11-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM9 15V5l11-2v10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+            <span>{language === 'id' ? 'Suara Bebas' : 'Explore'}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="btn-sticker-book"
+            aria-label={language === 'id' ? 'Buku Stiker' : 'Sticker Book'}
+            onClick={onOpenStickerBook}
+            className="toy-pill-nav flex items-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold text-[#4A2E1B] sm:text-base"
+          >
+            <span className="text-lg text-amber-500" aria-hidden="true">★</span>
+            <span>{stickerCount}/{totalStickers}</span>
+          </button>
         </div>
       </section>
 

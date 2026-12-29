@@ -1,17 +1,19 @@
 import React from 'react';
 import { GAME_CONFIG } from '../config/constants.ts';
-import type { Language } from '../core/catalogSchema.ts';
+import type { CatalogItem, Language } from '../core/catalogSchema.ts';
 import { ConfettiLayer, HomeIcon, ReplayIcon, SoundBuddyMascot, StarIcon } from './Icons.tsx';
 import { StorybookBackdrop } from './StorybookBackdrop.tsx';
 
 interface RoundCompleteScreenProps {
   language: Language;
+  newSticker?: CatalogItem | null;
   onPlayAgain: () => void;
   onBackHome: () => void;
 }
 
 export const RoundCompleteScreen: React.FC<RoundCompleteScreenProps> = ({
   language,
+  newSticker = null,
   onPlayAgain,
   onBackHome,
 }) => {
@@ -41,11 +43,22 @@ export const RoundCompleteScreen: React.FC<RoundCompleteScreenProps> = ({
           ))}
         </div>
 
-        {/* Happy mascot cheering */}
-        <SoundBuddyMascot
-          happy
-          className="anim-mascot-bob h-40 w-44 drop-shadow-[0_14px_22px_rgba(217,119,6,0.28)] sm:h-48 sm:w-52"
-        />
+        {/* Happy mascot cheering + newly unlocked sticker badge */}
+        <div className="flex items-center justify-center gap-5">
+          <SoundBuddyMascot
+            happy
+            className="anim-mascot-bob h-36 w-40 drop-shadow-[0_14px_22px_rgba(217,119,6,0.28)] sm:h-44 sm:w-48"
+          />
+          {newSticker && (
+            <div
+              data-testid="new-sticker-reward"
+              className="anim-star-pop flex h-28 w-28 flex-col items-center justify-center rounded-[2rem] border-[5px] border-white bg-[#FFFDF8] p-2.5 shadow-[0_8px_0_#F59E0B,0_16px_28px_-8px_rgba(217,119,6,0.4)] sm:h-32 sm:w-32"
+            >
+              <img src={newSticker.image} alt={newSticker.label[language]} className="h-4/5 w-4/5 object-contain" />
+              <span className="text-[11px] font-extrabold text-amber-700">+1 ★</span>
+            </div>
+          )}
+        </div>
 
         {/* Big tactile action buttons */}
         <div className="mt-2 flex items-center justify-center gap-7">

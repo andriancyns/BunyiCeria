@@ -68,7 +68,7 @@
       "categoryId": "animals",
       "label": { "id": "Ayam", "en": "Rooster" },
       "image": "/assets/items/rooster.svg",
-      "sfx": { "src": "/assets/audio/sfx/rooster.mp3", "gain": 1.0 },
+      "sfx": { "src": "/assets/audio/sfx/rooster.mp3", "gain": 0.88 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/rooster.mp3", "gain": 1.0 },
         "en": { "src": "/assets/audio/vo/en/rooster.mp3", "gain": 1.0 }
@@ -104,7 +104,7 @@
       "categoryId": "vehicles",
       "label": { "id": "Mobil", "en": "Car" },
       "image": "/assets/items/car.svg",
-      "sfx": { "src": "/assets/audio/sfx/car.mp3", "gain": 1.0 },
+      "sfx": { "src": "/assets/audio/sfx/car.mp3", "gain": 0.85 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/car.mp3", "gain": 1.0 },
         "en": { "src": "/assets/audio/vo/en/car.mp3", "gain": 1.0 }
@@ -152,7 +152,7 @@
       "categoryId": "vehicles",
       "label": { "id": "Ambulans", "en": "Ambulance" },
       "image": "/assets/items/ambulance.svg",
-      "sfx": { "src": "/assets/audio/sfx/ambulance.mp3", "gain": 0.9 },
+      "sfx": { "src": "/assets/audio/sfx/ambulance.mp3", "gain": 0.72 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/ambulance.mp3", "gain": 1.0 },
         "en": { "src": "/assets/audio/vo/en/ambulance.mp3", "gain": 1.0 }
@@ -188,7 +188,7 @@
       "categoryId": "home_nature",
       "label": { "id": "Jam Beker", "en": "Alarm Clock" },
       "image": "/assets/items/alarm_clock.svg",
-      "sfx": { "src": "/assets/audio/sfx/alarm_clock.mp3", "gain": 0.9 },
+      "sfx": { "src": "/assets/audio/sfx/alarm_clock.mp3", "gain": 0.75 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/alarm_clock.mp3", "gain": 1.0 },
         "en": { "src": "/assets/audio/vo/en/alarm_clock.mp3", "gain": 1.0 }
@@ -200,7 +200,7 @@
       "categoryId": "home_nature",
       "label": { "id": "Telepon", "en": "Telephone" },
       "image": "/assets/items/telephone.svg",
-      "sfx": { "src": "/assets/audio/sfx/telephone.mp3", "gain": 0.9 },
+      "sfx": { "src": "/assets/audio/sfx/telephone.mp3", "gain": 0.8 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/telephone.mp3", "gain": 1.0 },
         "en": { "src": "/assets/audio/vo/en/telephone.mp3", "gain": 1.0 }
