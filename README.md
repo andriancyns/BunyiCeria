@@ -10,7 +10,7 @@
   </p>
 
   <p>
-    <a href="https://bunyiceria.vercel.app"><strong>🚀 Coba Live Demo → bunyiceria.vercel.app</strong></a>
+    <a href="https://bunyiceria.rvang.space/"><strong>🚀 Coba Live Demo → bunyiceria.rvang.space</strong></a>
   </p>
 
   <p>
