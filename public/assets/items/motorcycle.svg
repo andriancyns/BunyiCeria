@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Motor">
+  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Wheels -->
+        <circle cx="68" cy="168" r="32" fill="#334155"/>
+        <circle cx="68" cy="168" r="14" fill="#E2E8F0" stroke="none"/>
+        <circle cx="188" cy="168" r="32" fill="#334155"/>
+        <circle cx="188" cy="168" r="14" fill="#E2E8F0" stroke="none"/>
+        <!-- Frame -->
+        <path d="M68 168 L112 126 L160 126 L188 168" fill="none" stroke="#334155" stroke-width="10"/>
+        <!-- Body tank -->
+        <path d="M98 112 Q128 96 158 112 L152 136 L104 136 Z" fill="#10B981"/>
+        <!-- Seat -->
+        <rect x="64" y="108" width="54" height="16" rx="8" fill="#1E293B"/>
+        <!-- Handlebar -->
+        <path d="M158 124 L172 82 L198 82" fill="none" stroke-width="10"/>
+        <!-- Headlight -->
+        <circle cx="184" cy="108" r="12" fill="#FDE047"/>
+        
+  </g>
+</svg>

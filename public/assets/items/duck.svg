@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Bebek">
+  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Body -->
+        <path d="M46 154 C48 118 88 122 116 122 L176 126 C204 128 212 162 192 186 C168 212 82 212 58 186 C48 176 46 164 46 154 Z" fill="#FDE047"/>
+        <!-- Head -->
+        <circle cx="148" cy="92" r="46" fill="#FDE047"/>
+        <!-- Beak -->
+        <path d="M188 86 Q226 88 222 104 Q218 118 184 110 Z" fill="#F97316"/>
+        <!-- Eye -->
+        <circle cx="160" cy="84" r="8" fill="#1E293B" stroke="none"/>
+        <circle cx="158" cy="81" r="2.8" fill="#FFFFFF" stroke="none"/>
+        <!-- Wing -->
+        <path d="M84 148 Q128 192 160 156 Q128 138 84 148 Z" fill="#FACC15"/>
+        <!-- Water ripple -->
+        <path d="M36 206 Q72 194 108 206 T180 206 T220 206" fill="none" stroke="#38BDF8" stroke-width="8"/>
+        
+  </g>
+</svg>

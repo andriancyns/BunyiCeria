@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Jam Beker">
+  <circle cx="128" cy="128" r="110" fill="#D1FAE5"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Legs -->
+        <line x1="84" y1="186" x2="68" y2="212" stroke-width="10"/>
+        <line x1="172" y1="186" x2="188" y2="212" stroke-width="10"/>
+        <!-- Bells -->
+        <path d="M54 96 A30 30 0 0 1 102 62 Z" fill="#FBBF24"/>
+        <path d="M202 96 A30 30 0 0 0 154 62 Z" fill="#FBBF24"/>
+        <!-- Hammer -->
+        <line x1="128" y1="54" x2="128" y2="76" stroke-width="8"/>
+        <circle cx="128" cy="50" r="8" fill="#EF4444"/>
+        <!-- Clock body -->
+        <circle cx="128" cy="136" r="68" fill="#F87171"/>
+        <circle cx="128" cy="136" r="52" fill="#FFFFFF"/>
+        <!-- Hands -->
+        <line x1="128" y1="136" x2="128" y2="98" stroke-width="8"/>
+        <line x1="128" y1="136" x2="156" y2="148" stroke-width="8"/>
+        <circle cx="128" cy="136" r="7" fill="#1E293B" stroke="none"/>
+        
+  </g>
+</svg>

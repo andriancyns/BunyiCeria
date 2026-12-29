@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Kendaraan">
+  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Cheerful car icon -->
+        <path d="M52 142 L68 92 Q74 78 92 78 L164 78 Q182 78 188 92 L204 142 Z" fill="#38BDF8"/>
+        <rect x="38" y="128" width="180" height="50" rx="20" fill="#0EA5E9"/>
+        <path d="M76 126 L86 96 Q90 90 100 90 L156 90 Q166 90 170 96 L180 126 Z" fill="#E0F2FE"/>
+        <circle cx="84" cy="178" r="24" fill="#334155"/>
+        <circle cx="84" cy="178" r="10" fill="#F8FAFC" stroke="none"/>
+        <circle cx="172" cy="178" r="24" fill="#334155"/>
+        <circle cx="172" cy="178" r="10" fill="#F8FAFC" stroke="none"/>
+        <circle cx="58" cy="148" r="8" fill="#FDE047" stroke="none"/>
+        <circle cx="198" cy="148" r="8" fill="#FDE047" stroke="none"/>
+        
+  </g>
+</svg>

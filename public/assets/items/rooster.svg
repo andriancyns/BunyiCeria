@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ayam">
+  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Comb -->
+        <path d="M100 76 C92 42 122 36 128 58 C134 32 166 40 158 76 Z" fill="#EF4444"/>
+        <!-- Body -->
+        <path d="M58 174 C44 134 72 108 106 112 C110 78 154 70 172 96 C192 124 202 184 152 200 C102 214 68 200 58 174 Z" fill="#FEF9C3"/>
+        <!-- Tail -->
+        <path d="M62 152 C28 134 26 94 52 90 C44 114 58 134 76 136" fill="#F97316"/>
+        <!-- Wing -->
+        <path d="M102 148 Q128 192 160 154 Q134 132 102 148 Z" fill="#F59E0B"/>
+        <!-- Eye -->
+        <circle cx="152" cy="100" r="8" fill="#1E293B" stroke="none"/>
+        <circle cx="150" cy="97" r="2.8" fill="#FFFFFF" stroke="none"/>
+        <!-- Beak & Wattle -->
+        <path d="M174 102 L208 114 L174 126 Z" fill="#F97316"/>
+        <ellipse cx="176" cy="138" rx="9" ry="13" fill="#EF4444" stroke-width="5"/>
+        <!-- Feet -->
+        <path d="M116 202 L116 222 M104 222 L128 222 M148 202 L148 222 M136 222 L160 222" fill="none" stroke="#F97316" stroke-width="8"/>
+        
+  </g>
+</svg>

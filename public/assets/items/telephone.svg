@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Telepon">
+  <circle cx="128" cy="128" r="110" fill="#D1FAE5"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Base -->
+        <path d="M52 178 Q58 118 128 118 Q198 118 204 178 Q206 198 184 198 L72 198 Q50 198 52 178 Z" fill="#34D399"/>
+        <!-- Dial circle -->
+        <circle cx="128" cy="158" r="28" fill="#FFFFFF"/>
+        <circle cx="128" cy="144" r="4" fill="#1E293B" stroke="none"/>
+        <circle cx="142" cy="158" r="4" fill="#1E293B" stroke="none"/>
+        <circle cx="128" cy="172" r="4" fill="#1E293B" stroke="none"/>
+        <circle cx="114" cy="158" r="4" fill="#1E293B" stroke="none"/>
+        <!-- Handset -->
+        <path d="M40 94 C40 60 216 60 216 94 L208 114 L172 110 L170 92 Q128 84 86 92 L84 110 L48 114 Z" fill="#10B981"/>
+        <!-- Ring arcs -->
+        <path d="M68 48 Q128 24 188 48" fill="none" stroke="#F59E0B" stroke-width="8"/>
+        
+  </g>
+</svg>

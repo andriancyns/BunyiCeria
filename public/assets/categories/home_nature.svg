@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Rumah dan Alam">
+  <circle cx="128" cy="128" r="110" fill="#D1FAE5"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Cozy house with sun -->
+        <circle cx="182" cy="70" r="24" fill="#FDE047"/>
+        <path d="M44 128 L128 62 L212 128 Z" fill="#F97316"/>
+        <rect x="64" y="126" width="128" height="78" rx="10" fill="#A7F3D0"/>
+        <rect x="108" y="150" width="40" height="54" rx="8" fill="#F59E0B"/>
+        <circle cx="138" cy="178" r="4" fill="#1E293B" stroke="none"/>
+        <rect x="76" y="142" width="22" height="22" rx="4" fill="#E0F2FE"/>
+        <rect x="158" y="142" width="22" height="22" rx="4" fill="#E0F2FE"/>
+        
+  </g>
+</svg>

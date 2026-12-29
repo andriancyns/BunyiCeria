@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Hujan">
+  <circle cx="128" cy="128" r="110" fill="#D1FAE5"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Cloud -->
+        <path d="M68 136 C42 136 38 96 68 92 C74 58 124 48 146 72 C174 60 206 82 198 108 C222 114 216 136 188 136 Z" fill="#BAE6FD"/>
+        <!-- Raindrops -->
+        <path d="M84 156 Q68 184 84 196 Q100 184 84 156 Z" fill="#38BDF8"/>
+        <path d="M128 168 Q112 196 128 208 Q144 196 128 168 Z" fill="#0EA5E9"/>
+        <path d="M172 154 Q156 182 172 194 Q188 182 172 154 Z" fill="#38BDF8"/>
+        
+  </g>
+</svg>

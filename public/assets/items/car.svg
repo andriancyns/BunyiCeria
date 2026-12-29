@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mobil">
+  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <path d="M52 134 L72 80 Q78 66 96 66 L160 66 Q178 66 184 80 L204 134 Z" fill="#F87171"/>
+        <rect x="34" y="122" width="188" height="58" rx="22" fill="#EF4444"/>
+        <path d="M76 120 L88 86 Q92 80 102 80 L154 80 Q164 80 168 86 L180 120 Z" fill="#DBEAFE"/>
+        <line x1="128" y1="80" x2="128" y2="120" stroke-width="6"/>
+        <circle cx="82" cy="180" r="26" fill="#334155"/>
+        <circle cx="82" cy="180" r="11" fill="#F8FAFC" stroke="none"/>
+        <circle cx="174" cy="180" r="26" fill="#334155"/>
+        <circle cx="174" cy="180" r="11" fill="#F8FAFC" stroke="none"/>
+        <circle cx="52" cy="148" r="10" fill="#FDE047" stroke-width="5"/>
+        <circle cx="204" cy="148" r="10" fill="#FDE047" stroke-width="5"/>
+        
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Kereta Api">
+  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Smoke puffs -->
+        <circle cx="86" cy="54" r="16" fill="#FFFFFF"/>
+        <circle cx="114" cy="40" r="14" fill="#FFFFFF"/>
+        <!-- Funnel -->
+        <rect x="66" y="76" width="28" height="44" rx="6" fill="#334155"/>
+        <!-- Cabin -->
+        <rect x="132" y="76" width="76" height="92" rx="14" fill="#3B82F6"/>
+        <rect x="148" y="92" width="44" height="34" rx="6" fill="#E0F2FE"/>
+        <!-- Boiler -->
+        <rect x="44" y="114" width="118" height="58" rx="16" fill="#EF4444"/>
+        <!-- Wheels -->
+        <circle cx="72" cy="180" r="20" fill="#334155"/>
+        <circle cx="72" cy="180" r="8" fill="#FDE047" stroke="none"/>
+        <circle cx="122" cy="180" r="20" fill="#334155"/>
+        <circle cx="122" cy="180" r="8" fill="#FDE047" stroke="none"/>
+        <circle cx="176" cy="180" r="24" fill="#334155"/>
+        <circle cx="176" cy="180" r="10" fill="#FDE047" stroke="none"/>
+        <!-- Rail -->
+        <line x1="28" y1="206" x2="228" y2="206" stroke="#64748B" stroke-width="8"/>
+        
+  </g>
+</svg>

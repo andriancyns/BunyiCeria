@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Sapi">
+  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Horns -->
+        <path d="M78 76 Q64 46 88 58 Z" fill="#FDE68A"/>
+        <path d="M178 76 Q192 46 168 58 Z" fill="#FDE68A"/>
+        <!-- Ears -->
+        <ellipse cx="52" cy="112" rx="28" ry="16" transform="rotate(-15 52 112)" fill="#FFFFFF"/>
+        <ellipse cx="204" cy="112" rx="28" ry="16" transform="rotate(15 204 112)" fill="#FFFFFF"/>
+        <!-- Head -->
+        <rect x="64" y="68" width="128" height="128" rx="52" fill="#FFFFFF"/>
+        <!-- Black spots -->
+        <ellipse cx="92" cy="98" rx="26" ry="22" fill="#334155" stroke="none"/>
+        <ellipse cx="166" cy="106" rx="18" ry="20" fill="#334155" stroke="none"/>
+        <!-- Eyes -->
+        <circle cx="98" cy="126" r="9" fill="#1E293B" stroke="none"/>
+        <circle cx="95" cy="123" r="3" fill="#FFFFFF" stroke="none"/>
+        <circle cx="158" cy="126" r="9" fill="#1E293B" stroke="none"/>
+        <circle cx="155" cy="123" r="3" fill="#FFFFFF" stroke="none"/>
+        <!-- Pink snout -->
+        <ellipse cx="128" cy="168" rx="54" ry="34" fill="#FBCFE8"/>
+        <ellipse cx="106" cy="164" rx="7" ry="10" fill="#9D174D" stroke="none"/>
+        <ellipse cx="150" cy="164" rx="7" ry="10" fill="#9D174D" stroke="none"/>
+        
+  </g>
+</svg>

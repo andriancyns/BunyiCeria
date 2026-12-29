@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ombak Pantai">
+  <circle cx="128" cy="128" r="110" fill="#D1FAE5"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Warm sun -->
+        <circle cx="176" cy="76" r="26" fill="#FDE047"/>
+        <!-- Back wave -->
+        <path d="M28 144 Q64 112 100 144 T172 144 T228 144 L228 200 L28 200 Z" fill="#38BDF8"/>
+        <!-- Front wave -->
+        <path d="M28 172 Q72 140 116 172 T204 172 L228 164 L228 204 Q128 228 28 204 Z" fill="#0284C7"/>
+        <!-- Foam highlights -->
+        <path d="M52 142 Q76 128 100 142 M138 142 Q162 128 186 142" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+        <path d="M48 174 Q80 158 112 174" fill="none" stroke="#E0F2FE" stroke-width="7"/>
+        
+  </g>
+</svg>

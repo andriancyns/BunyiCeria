@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Hewan">
+  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
+  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+        <!-- Cute paw print -->
+        <ellipse cx="128" cy="154" rx="52" ry="42" fill="#FBBF24"/>
+        <ellipse cx="74" cy="106" rx="20" ry="25" transform="rotate(-18 74 106)" fill="#FBBF24"/>
+        <ellipse cx="110" cy="76" rx="19" ry="25" transform="rotate(-6 110 76)" fill="#FBBF24"/>
+        <ellipse cx="148" cy="76" rx="19" ry="25" transform="rotate(6 148 76)" fill="#FBBF24"/>
+        <ellipse cx="184" cy="106" rx="20" ry="25" transform="rotate(18 184 106)" fill="#FBBF24"/>
+        <ellipse cx="128" cy="156" rx="24" ry="18" fill="#FEF3C7" stroke="none"/>
+        
+  </g>
+</svg>

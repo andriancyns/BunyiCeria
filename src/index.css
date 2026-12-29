@@ -1,0 +1,240 @@
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+@import "tailwindcss";
+
+:root {
+  --font-rounded: "Nunito", ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, Manjari, "Arial Rounded MT", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-rounded);
+  background: radial-gradient(circle at 20% 10%, #fef3c7 0%, #fff7ed 48%, #ffedd5 100%);
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+.game-surface {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsive card grid: Portrait (2 cols, or 2 top + 1 centered bottom) vs Landscape (single horizontal row) */
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.cards-grid-3 > *:nth-child(3) {
+  grid-column: 1 / -1;
+  width: calc(50% - 0.575rem);
+  justify-self: center;
+}
+
+@media (orientation: landscape) {
+  .cards-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    max-width: 48rem;
+  }
+
+  .cards-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 64rem;
+  }
+
+  .cards-grid-3 > *:nth-child(3) {
+    grid-column: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) and (orientation: portrait) {
+  .cards-grid-2 {
+    grid-template-columns: 1fr;
+    max-width: 18rem;
+  }
+}
+
+@keyframes gentle-wiggle {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-8px) rotate(-2.5deg);
+  }
+  40% {
+    transform: translateX(8px) rotate(2.5deg);
+  }
+  60% {
+    transform: translateX(-6px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(1deg);
+  }
+}
+
+@keyframes reduced-wiggle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes bounce-celebrate {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.1) translateY(-10px);
+  }
+  55% {
+    transform: scale(0.98) translateY(0);
+  }
+  75% {
+    transform: scale(1.06) translateY(-4px);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes speaker-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 8px 0 #d97706, 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 0 #d97706, 0 0 0 18px rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes sound-wave {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes star-pop {
+  0% {
+    transform: scale(0.6) rotate(-15deg);
+  }
+  60% {
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.anim-wiggle {
+  animation: gentle-wiggle 450ms ease-in-out;
+}
+
+.anim-bounce-celebrate {
+  animation: bounce-celebrate 680ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.anim-speaker-pulse {
+  animation: speaker-pulse 2s ease-in-out infinite;
+}
+
+.anim-sound-wave {
+  animation: sound-wave 900ms ease-in-out infinite;
+}
+
+.anim-star-pop {
+  animation: star-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anim-confetti {
+  animation: confetti-fall var(--confetti-dur, 2.8s) linear var(--confetti-delay, 0s) infinite;
+}
+
+.anim-progress-shimmer {
+  background-size: 200% 100%;
+  animation: progress-shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wiggle {
+    animation: reduced-wiggle 260ms ease-in-out;
+  }
+
+  .anim-bounce-celebrate {
+    animation: none;
+    transform: scale(1.03);
+  }
+
+  .anim-speaker-pulse,
+  .anim-sound-wave,
+  .anim-star-pop,
+  .anim-progress-shimmer {
+    animation: none;
+  }
+
+  .confetti-layer {
+    display: none;
+  }
+}
+
+/* Focus visibility for keyboard & E2E accessibility */
+button:focus-visible {
+  outline: 4px solid #0284c7;
+  outline-offset: 4px;
+}

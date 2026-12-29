@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0",
+  "systemAudio": {
+    "promptGuess": {
+      "id": { "src": "/assets/audio/system/id/prompt_guess.mp3", "gain": 0.9 },
+      "en": { "src": "/assets/audio/system/en/prompt_guess.mp3", "gain": 0.9 }
+    },
+    "feedbackTryAgain": {
+      "id": { "src": "/assets/audio/system/id/try_again.mp3", "gain": 0.85 },
+      "en": { "src": "/assets/audio/system/en/try_again.mp3", "gain": 0.85 }
+    },
+    "feedbackCorrectSfx": { "src": "/assets/audio/system/correct.mp3", "gain": 0.9 },
+    "feedbackWrongSfx": { "src": "/assets/audio/system/wrong_soft.mp3", "gain": 0.75 },
+    "roundCompleteSfx": { "src": "/assets/audio/system/round_complete.mp3", "gain": 0.95 },
+    "roundCompleteVo": {
+      "id": { "src": "/assets/audio/system/id/round_complete.mp3", "gain": 0.95 },
+      "en": { "src": "/assets/audio/system/en/round_complete.mp3", "gain": 0.95 }
+    },
+    "uiTapSfx": { "src": "/assets/audio/system/ui_tap.mp3", "gain": 0.55 }
+  },
+  "categories": [
+    {
+      "id": "animals",
+      "label": { "id": "Hewan", "en": "Animals" },
+      "icon": "/assets/categories/animals.svg",
+      "accentColor": "#F59E0B"
+    },
+    {
+      "id": "vehicles",
+      "label": { "id": "Kendaraan", "en": "Vehicles" },
+      "icon": "/assets/categories/vehicles.svg",
+      "accentColor": "#0EA5E9"
+    },
+    {
+      "id": "home_nature",
+      "label": { "id": "Rumah & Alam", "en": "Home & Nature" },
+      "icon": "/assets/categories/home_nature.svg",
+      "accentColor": "#10B981"
+    }
+  ],
+  "items": [
+    {
+      "id": "cat",
+      "categoryId": "animals",
+      "label": { "id": "Kucing", "en": "Cat" },
+      "image": "/assets/items/cat.svg",
+      "sfx": { "src": "/assets/audio/sfx/cat.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/cat.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/cat.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "dog",
+      "categoryId": "animals",
+      "label": { "id": "Anjing", "en": "Dog" },
+      "image": "/assets/items/dog.svg",
+      "sfx": { "src": "/assets/audio/sfx/dog.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/dog.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/dog.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "rooster",
+      "categoryId": "animals",
+      "label": { "id": "Ayam", "en": "Rooster" },
+      "image": "/assets/items/rooster.svg",
+      "sfx": { "src": "/assets/audio/sfx/rooster.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/rooster.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/rooster.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "cow",
+      "categoryId": "animals",
+      "label": { "id": "Sapi", "en": "Cow" },
+      "image": "/assets/items/cow.svg",
+      "sfx": { "src": "/assets/audio/sfx/cow.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/cow.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/cow.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "duck",
+      "categoryId": "animals",
+      "label": { "id": "Bebek", "en": "Duck" },
+      "image": "/assets/items/duck.svg",
+      "sfx": { "src": "/assets/audio/sfx/duck.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/duck.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/duck.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "car",
+      "categoryId": "vehicles",
+      "label": { "id": "Mobil", "en": "Car" },
+      "image": "/assets/items/car.svg",
+      "sfx": { "src": "/assets/audio/sfx/car.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/car.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/car.mp3", "gain": 1.0 }
+      },
+      "confusableWith": ["motorcycle"]
+    },
+    {
+      "id": "train",
+      "categoryId": "vehicles",
+      "label": { "id": "Kereta Api", "en": "Train" },
+      "image": "/assets/items/train.svg",
+      "sfx": { "src": "/assets/audio/sfx/train.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/train.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/train.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "airplane",
+      "categoryId": "vehicles",
+      "label": { "id": "Pesawat", "en": "Airplane" },
+      "image": "/assets/items/airplane.svg",
+      "sfx": { "src": "/assets/audio/sfx/airplane.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/airplane.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/airplane.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "motorcycle",
+      "categoryId": "vehicles",
+      "label": { "id": "Motor", "en": "Motorcycle" },
+      "image": "/assets/items/motorcycle.svg",
+      "sfx": { "src": "/assets/audio/sfx/motorcycle.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/motorcycle.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/motorcycle.mp3", "gain": 1.0 }
+      },
+      "confusableWith": ["car"]
+    },
+    {
+      "id": "ambulance",
+      "categoryId": "vehicles",
+      "label": { "id": "Ambulans", "en": "Ambulance" },
+      "image": "/assets/items/ambulance.svg",
+      "sfx": { "src": "/assets/audio/sfx/ambulance.mp3", "gain": 0.9 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/ambulance.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/ambulance.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "rain",
+      "categoryId": "home_nature",
+      "label": { "id": "Hujan", "en": "Rain" },
+      "image": "/assets/items/rain.svg",
+      "sfx": { "src": "/assets/audio/sfx/rain.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/rain.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/rain.mp3", "gain": 1.0 }
+      },
+      "confusableWith": ["ocean_waves"]
+    },
+    {
+      "id": "doorbell",
+      "categoryId": "home_nature",
+      "label": { "id": "Bel Pintu", "en": "Doorbell" },
+      "image": "/assets/items/doorbell.svg",
+      "sfx": { "src": "/assets/audio/sfx/doorbell.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/doorbell.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/doorbell.mp3", "gain": 1.0 }
+      },
+      "confusableWith": []
+    },
+    {
+      "id": "alarm_clock",
+      "categoryId": "home_nature",
+      "label": { "id": "Jam Beker", "en": "Alarm Clock" },
+      "image": "/assets/items/alarm_clock.svg",
+      "sfx": { "src": "/assets/audio/sfx/alarm_clock.mp3", "gain": 0.9 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/alarm_clock.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/alarm_clock.mp3", "gain": 1.0 }
+      },
+      "confusableWith": ["telephone"]
+    },
+    {
+      "id": "telephone",
+      "categoryId": "home_nature",
+      "label": { "id": "Telepon", "en": "Telephone" },
+      "image": "/assets/items/telephone.svg",
+      "sfx": { "src": "/assets/audio/sfx/telephone.mp3", "gain": 0.9 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/telephone.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/telephone.mp3", "gain": 1.0 }
+      },
+      "confusableWith": ["alarm_clock"]
+    },
+    {
+      "id": "ocean_waves",
+      "categoryId": "home_nature",
+      "label": { "id": "Ombak Pantai", "en": "Ocean Waves" },
+      "image": "/assets/items/ocean_waves.svg",
+      "sfx": { "src": "/assets/audio/sfx/ocean_waves.mp3", "gain": 1.0 },
+      "vo": {
+        "id": { "src": "/assets/audio/vo/id/ocean_waves.mp3", "gain": 1.0 },
+        "en": { "src": "/assets/audio/vo/en/ocean_waves.mp3", "gain": 1.0 }
+      },
+      "confusableWith": ["rain"]
+    }
+  ]
+}
