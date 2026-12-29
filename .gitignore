@@ -17,6 +17,9 @@ coverage/
 .env.*
 !.env.example
 
+# Local raw audio downloads (normalized output goes to public/assets/audio/)
+raw-audio/
+
 # OS / Editor
 .DS_Store
 *.log
