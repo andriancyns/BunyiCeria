@@ -59,7 +59,8 @@ Dirancang tanpa elemen yang membingungkan atau membuat anak frustrasi:
 - Mode **Campur Semua (`mix`)** memilih 5 soal unik dari seluruh 15 item dengan menghindari pengulangan item dari ronde sebelumnya bila memungkinkan.
 - Relasi `confusableWith` memastikan pengecoh (*distractors*) tetap adil bagi balita, dilengkapi *fallback* aman lintas kategori.
 - **15 SFX item + 4 SFX sistem** sudah menggunakan rekaman asli ternormalisasi **`-16 LUFS`** (`96 kbps`, mono, `44100 Hz`), dilengkapi **36 file VO bilingual (`id`/`en`)** hasil *offline neural TTS* (`edge-tts`: `id-ID-GadisNeural` & `en-US-AnaNeural`) yang dibundel statis lokal agar 100% offline.
-- **Mode Tambahan (v1.1):** **Papan Suara Bebas (*Soundboard / Explore*)** untuk mengetuk 15 suara secara bebas, serta **Buku Stiker** yang membuka 1 stiker baru tiap selesai 1 ronde (tersimpan lokal di `localStorage`).
+- **Mode Tambahan (v1.1 & v1.2):** **Papan Suara Bebas (*Soundboard / Explore*)** untuk mengetuk 15 suara secara bebas, **Tebak Urutan 2 Suara (*Sequence Mode*)** untuk anak usia 3–4 tahun, serta **Buku Stiker** yang membuka 1 stiker baru tiap selesai 1 ronde (tersimpan lokal di `localStorage`, dilengkapi perayaan saat 15/15 lengkap dan tombol reset 2 langkah di *Parent Area*).
+- **Pengaturan Parent Area:** Bahasa (`ID`/`EN`), efek suara UI, pengucapan (`VO`), jumlah pilihan kartu (`Auto 2 → 3` / `2` / `3`), toggle **Auto-Replay** + pilihan jeda (`6 / 9 / 12 dtk`), dan **Reset Buku Stiker**.
 
 ---
 
@@ -71,7 +72,7 @@ Logika inti dipisahkan tegas dari DOM dan Web Audio API agar mudah diuji dengan 
 public/
   assets/
     categories/        # 3 ilustrasi ikon kategori (SVG)
-    items/             # 15 ilustrasi item gaya storybook (SVG)
+    items/             # 15 ilustrasi item (12 WebP storybook + 3 SVG)
     audio/
       sfx/             # 15 rekaman suara benda (MP3)
       system/          # SFX sistem + prompt/feedback VO (id/en)
@@ -87,12 +88,12 @@ scripts/
   generate-placeholder-audio.ts
 src/
   config/constants.ts  # Konstanta GAME_CONFIG terpusat
-  core/                # Logika murni (catalogSchema, prefsSchema, roundGenerator, scaffolding, gameMachine)
-  services/            # Efek samping (audioController Web Audio API, prefsStore, inputGuard)
-  components/          # HomeScreen, PlayingScreen, RoundCompleteScreen, ParentGateButton, ParentSettingsModal, StorybookBackdrop, dll.
+  core/                # Logika murni (catalogSchema + sfxVariants, prefsSchema, roundGenerator, sequenceGenerator, scaffolding, gameMachine)
+  services/            # Efek samping (audioController Web Audio API + nextSeqId terpusat, prefsStore, stickerStore, inputGuard)
+  components/          # HomeScreen, PlayingScreen, SequenceModeScreen, SoundboardScreen, StickerBookScreen, RoundCompleteScreen, ParentGateButton, ParentSettingsModal, StorybookBackdrop, dll.
 tests/
-  unit/                # 24 unit test (Vitest)
-  e2e/                 # 3 skenario E2E (Playwright)
+  unit/                # Unit test (Vitest)
+  e2e/                 # 5 skenario E2E (Playwright)
 ```
 
 ---
@@ -150,13 +151,27 @@ Panduan sumber audio & daftar lengkap slot tersedia di [AUDIO-SOURCING.md](AUDIO
 
 ---
 
+## Alur Kontribusi & Rilis
+
+- **Semua perubahan ke `main` wajib melalui Pull Request (PR)** dengan status check CI `verify` hijau (direct push & force push diblokir).
+- **Deploy Production ke Vercel hanya berjalan melalui Tag Release (`v*.*.*`)** lewat GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)), yang juga otomatis membuat GitHub Release:
+  ```bash
+  git checkout main && git pull origin main
+  git tag -a v1.0.0 -m "Release v1.0.0"
+  git push origin v1.0.0
+  ```
+
+---
+
 ## Dokumentasi & Roadmap
 
 - **Spesifikasi lengkap (PRD & Mini GDD):** [BunyiCeria-PRD.md](BunyiCeria-PRD.md)
 - **Pengadaan & normalisasi audio:** [AUDIO-SOURCING.md](AUDIO-SOURCING.md)
+- **Checklist Uji Matriks Perangkat Fisik:**
+  - Safari iOS: *silent switch*, *Add to Home Screen*, pemulihan `AudioContext` setelah layar terkunci/telepon.
+  - Android Chrome: *multi-touch*, rotasi portrait ↔ landscape, mode *airplane* setelah precache SW.
 - **Berikutnya:**
-  - Uji matriks perangkat fisik (Safari iOS *silent switch*, *Add to Home Screen*, Android Chrome *multi-touch*, rotasi layar, mode *airplane*).
-  - Peningkatan ilustrasi ke gambar buku cerita WebP (`≤ 60 KB`/file) bila diperlukan.
+  - Peningkatan 3 ilustrasi tersisa (`airplane`, `ambulance`, `motorcycle`) ke WebP.
   - Paket kategori tambahan (*Alat Musik*, *Burung & Serangga*, *Aktivitas Sehari-hari*).
 
 ---
