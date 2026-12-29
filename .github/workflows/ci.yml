@@ -1,8 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
@@ -31,14 +29,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate catalog & asset budget
-        run: pnpm run validate:catalog
-
-      - name: Typecheck
-        run: pnpm run typecheck
-
       - name: Unit tests (Vitest)
         run: pnpm run test:unit
 
-      - name: Production build (PWA)
+      # Runs validate:catalog && typecheck && vite build in one pass
+      - name: Validate, typecheck & build (PWA)
         run: pnpm run build
