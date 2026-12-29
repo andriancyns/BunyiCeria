@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { pickItemSfx, type AudioClip, type Catalog, type Language } from '../core/catalogSchema.ts';
+import { pickItemSfx, type Catalog, type Language } from '../core/catalogSchema.ts';
 import { getCategoryBgClass } from '../config/categoryTheme.ts';
 import { audioController } from '../services/audioController.ts';
 import { FallbackItemIcon, HomeIcon } from './Icons.tsx';
@@ -8,14 +8,12 @@ import { StorybookBackdrop } from './StorybookBackdrop.tsx';
 interface SoundboardScreenProps {
   catalog: Catalog;
   language: Language;
-  voEnabled: boolean;
   onBackHome: () => void;
 }
 
 export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
   catalog,
   language,
-  voEnabled,
   onBackHome,
 }) => {
   const [filterCat, setFilterCat] = useState<string>('all');
@@ -36,10 +34,7 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
     seqRef.current = seq;
     setActiveId(itemId);
 
-    const clips: AudioClip[] = [pickItemSfx(item)];
-    if (voEnabled) clips.push(item.vo[language]);
-
-    void audioController.playSequence(clips, seq).then(() => {
+    void audioController.playClip(pickItemSfx(item), seq).then(() => {
       if (seqRef.current === seq) setActiveId(null);
     });
   };

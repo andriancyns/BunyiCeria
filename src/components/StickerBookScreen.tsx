@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { pickItemSfx, type AudioClip, type Catalog, type Language } from '../core/catalogSchema.ts';
+import { pickItemSfx, type Catalog, type Language } from '../core/catalogSchema.ts';
 import { audioController } from '../services/audioController.ts';
 import { ConfettiLayer, FallbackItemIcon, HomeIcon, StarIcon } from './Icons.tsx';
 import { StorybookBackdrop } from './StorybookBackdrop.tsx';
@@ -8,7 +8,6 @@ interface StickerBookScreenProps {
   catalog: Catalog;
   unlockedIds: readonly string[];
   language: Language;
-  voEnabled: boolean;
   onBackHome: () => void;
 }
 
@@ -16,7 +15,6 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
   catalog,
   unlockedIds,
   language,
-  voEnabled,
   onBackHome,
 }) => {
   const unlockedSet = new Set(unlockedIds);
@@ -33,9 +31,7 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
     const seq = audioController.nextSeqId();
     seqRef.current = seq;
     setPopId(itemId);
-    const clips: AudioClip[] = [pickItemSfx(item)];
-    if (voEnabled) clips.push(item.vo[language]);
-    void audioController.playSequence(clips, seq).then(() => {
+    void audioController.playClip(pickItemSfx(item), seq).then(() => {
       if (seqRef.current === seq) setPopId(null);
     });
   };

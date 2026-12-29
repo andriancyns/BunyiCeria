@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { validateCatalogOnDisk } from '../../scripts/validate-catalog.ts';
-import { pickItemSfx, type CatalogItem } from '../../src/core/catalogSchema.ts';
+import { pickItemSfx, pickRandomClip, type CatalogItem } from '../../src/core/catalogSchema.ts';
 
 const tempDirs: string[] = [];
 
@@ -19,8 +19,6 @@ function makeTempCatalogFixture(catalogOverride: unknown, createFiles = true): s
       'assets/categories/animals.svg',
       'assets/items/cat.svg',
       'assets/audio/sfx/cat.mp3',
-      'assets/audio/vo/id/cat.mp3',
-      'assets/audio/vo/en/cat.mp3',
       'assets/audio/sys.mp3',
     ];
     for (const f of files) {
@@ -39,6 +37,10 @@ function baseCatalog() {
       promptGuess: {
         id: { src: '/assets/audio/sys.mp3', gain: 1 },
         en: { src: '/assets/audio/sys.mp3', gain: 1 },
+      },
+      feedbackCorrectVo: {
+        id: [{ src: '/assets/audio/sys.mp3', gain: 1 }],
+        en: [{ src: '/assets/audio/sys.mp3', gain: 1 }],
       },
       feedbackTryAgain: {
         id: { src: '/assets/audio/sys.mp3', gain: 1 },
@@ -68,10 +70,6 @@ function baseCatalog() {
         label: { id: 'Kucing', en: 'Cat' },
         image: '/assets/items/cat.svg',
         sfx: { src: '/assets/audio/sfx/cat.mp3', gain: 1 },
-        vo: {
-          id: { src: '/assets/audio/vo/id/cat.mp3', gain: 1 },
-          en: { src: '/assets/audio/vo/en/cat.mp3', gain: 1 },
-        },
         confusableWith: [] as string[],
       },
     ],
@@ -131,13 +129,18 @@ describe('catalogValidator', () => {
       sfxVariants: [
         { src: '/assets/audio/sfx/dog_2.mp3', gain: 0.9 },
       ],
-      vo: {
-        id: { src: '/assets/audio/vo/id/dog.mp3', gain: 1 },
-        en: { src: '/assets/audio/vo/en/dog.mp3', gain: 1 },
-      },
       confusableWith: [],
     };
     expect(pickItemSfx(item, () => 0.1).src).toBe('/assets/audio/sfx/dog.mp3');
     expect(pickItemSfx(item, () => 0.9).src).toBe('/assets/audio/sfx/dog_2.mp3');
+  });
+
+  it('picks a clip deterministically via pickRandomClip', () => {
+    const clips = [
+      { src: '/assets/audio/system/id/correct_1.mp3', gain: 1 },
+      { src: '/assets/audio/system/id/correct_2.mp3', gain: 1 },
+    ];
+    expect(pickRandomClip(clips, () => 0.0).src).toBe('/assets/audio/system/id/correct_1.mp3');
+    expect(pickRandomClip(clips, () => 0.75).src).toBe('/assets/audio/system/id/correct_2.mp3');
   });
 });

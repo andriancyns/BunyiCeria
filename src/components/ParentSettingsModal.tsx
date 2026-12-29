@@ -19,7 +19,7 @@ const COPY = {
     feedbackSfx: 'Efek Suara UI & Perayaan',
     feedbackSfxNote:
       'Suara soal tetap selalu aktif agar permainan tebak suara berjalan normal. Gunakan tombol volume perangkat untuk membisukan seluruh suara.',
-    vo: 'Suara Pengucapan (VO)',
+    vo: 'Suara Pemandu (VO)',
     autoReplay: 'Ulang Otomatis Suara Soal',
     autoReplayDelay: 'Jeda Ulang Otomatis',
     choiceMode: 'Jumlah Pilihan Kartu',
@@ -40,7 +40,7 @@ const COPY = {
     feedbackSfx: 'UI & Celebration Effects',
     feedbackSfxNote:
       'Question sounds always remain enabled so the guessing game works properly. Use your device volume buttons to mute all audio.',
-    vo: 'Voice Prompts & Labels (VO)',
+    vo: 'Voice Prompts (VO)',
     autoReplay: 'Auto-Replay Question Sound',
     autoReplayDelay: 'Auto-Replay Delay',
     choiceMode: 'Card Choices',
