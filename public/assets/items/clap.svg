@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Tepuk Tangan">
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="72" ry="12" fill="#E11D48" fill-opacity="0.16" stroke="none"/>
+        <!-- Sparkle bursts -->
+        <path d="M128 26 L128 46 M72 48 L88 62 M184 48 L168 62" stroke="#F59E0B" stroke-width="7"/>
+        <!-- Left hand -->
+        <path d="M64 190 L46 122 Q44 106 60 106 Q74 106 76 124 L82 90 Q84 74 100 76 Q112 78 112 96 L114 146 L108 196 Z" fill="#FDE68A"/>
+        <!-- Right hand -->
+        <path d="M192 190 L210 122 Q212 106 196 106 Q182 106 180 124 L174 90 Q172 74 156 76 Q144 78 144 96 L142 146 L148 196 Z" fill="#FCD34D"/>
+        <!-- Impact star -->
+        <circle cx="128" cy="112" r="10" fill="#FB7185" stroke="none"/>
+        
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Kapal Laut">
+  <defs>
+    <linearGradient id="shipHull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Puff of cloud -->
+        <circle cx="116" cy="48" r="16" fill="#FFFFFF" stroke-width="5"/>
+        <circle cx="136" cy="36" r="14" fill="#FFFFFF" stroke-width="5"/>
+        <!-- Funnel -->
+        <rect x="108" y="68" width="34" height="46" rx="8" fill="#EF4444"/>
+        <rect x="108" y="82" width="34" height="12" fill="#FEF08A" stroke="none"/>
+        <!-- Cabin -->
+        <rect x="66" y="106" width="124" height="48" rx="14" fill="#FFFDF8"/>
+        <circle cx="96" cy="130" r="10" fill="#BAE6FD" stroke-width="5"/>
+        <circle cx="128" cy="130" r="10" fill="#BAE6FD" stroke-width="5"/>
+        <circle cx="160" cy="130" r="10" fill="#BAE6FD" stroke-width="5"/>
+        <!-- Hull -->
+        <path d="M30 144 L226 144 L204 202 L52 202 Z" fill="url(#shipHull)"/>
+        <path d="M40 166 L216 166" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="7"/>
+        <!-- Ocean Waves -->
+        <path d="M18 206 Q54 190 90 206 T162 206 T238 206" fill="none" stroke="#0EA5E9" stroke-width="11"/>
+        <path d="M28 224 Q68 210 108 224 T188 224 T230 224" fill="none" stroke="#7DD3FC" stroke-width="8"/>
+        
+  </g>
+</svg>

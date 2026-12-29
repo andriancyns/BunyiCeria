@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { GAME_CONFIG } from '../config/constants.ts';
+import { getCategoryBgClass } from '../config/categoryTheme.ts';
 import type { Catalog, Language } from '../core/catalogSchema.ts';
 import type { RoundQuestion } from '../core/roundGenerator.ts';
 import type { ScreenState } from '../core/gameMachine.ts';
@@ -25,12 +26,6 @@ interface PlayingScreenProps {
   onReplaySpeaker: () => void;
   onTapCard: (cardId: string) => void;
 }
-
-const CAT_BG_CLASS: Record<string, string> = {
-  animals: 'cat-bg-animals',
-  vehicles: 'cat-bg-vehicles',
-  home_nature: 'cat-bg-home_nature',
-};
 
 export const PlayingScreen: React.FC<PlayingScreenProps> = ({
   catalog,
@@ -168,7 +163,7 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                   : 'active';
 
             const disabled = isDimmed || inputLocked;
-            const bgClass = CAT_BG_CLASS[item.categoryId] ?? 'cat-bg-default';
+            const bgClass = getCategoryBgClass(item.categoryId);
 
             const stateClass = isCorrect
               ? 'toy-card-correct anim-bounce-celebrate z-10 bg-gradient-to-b from-emerald-50 to-emerald-100'

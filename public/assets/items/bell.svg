@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Lonceng">
+  <defs>
+    <linearGradient id="bellGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="64" ry="12" fill="#7E22CE" fill-opacity="0.16" stroke="none"/>
+        <!-- Motion lines -->
+        <path d="M40 96 Q24 128 40 160 M216 96 Q232 128 216 160" fill="none" stroke="#F59E0B" stroke-width="7"/>
+        <!-- Wooden handle -->
+        <rect x="114" y="28" width="28" height="48" rx="14" fill="#92400E"/>
+        <!-- Clapper -->
+        <circle cx="128" cy="196" r="18" fill="#D97706"/>
+        <!-- Bell dome -->
+        <path d="M56 184 Q58 84 128 74 Q198 84 200 184 Q206 196 190 196 L66 196 Q50 196 56 184 Z" fill="url(#bellGold)"/>
+        <!-- Shine -->
+        <path d="M90 106 Q84 134 86 164" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="8"/>
+        
+  </g>
+</svg>

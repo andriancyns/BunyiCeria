@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Drum">
+  <defs>
+    <linearGradient id="drumBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="214" rx="80" ry="13" fill="#7E22CE" fill-opacity="0.18" stroke="none"/>
+        <!-- Drumsticks -->
+        <line x1="60" y1="42" x2="152" y2="102" stroke="#D97706" stroke-width="10"/>
+        <circle cx="156" cy="104" r="8" fill="#FEF3C7" stroke-width="4"/>
+        <line x1="196" y1="42" x2="104" y2="102" stroke="#D97706" stroke-width="10"/>
+        <circle cx="100" cy="104" r="8" fill="#FEF3C7" stroke-width="4"/>
+        <!-- Drum body -->
+        <path d="M46 114 L46 178 Q128 214 210 178 L210 114 Z" fill="url(#drumBody)"/>
+        <!-- Zigzag lacing -->
+        <path d="M60 128 L86 184 L112 132 L144 186 L170 132 L196 180" fill="none" stroke="#FEF08A" stroke-width="6"/>
+        <!-- Drum rim/top -->
+        <ellipse cx="128" cy="114" rx="82" ry="26" fill="#FFFDF8"/>
+        <ellipse cx="128" cy="114" rx="68" ry="18" fill="#FEF3C7" stroke="none"/>
+        
+  </g>
+</svg>

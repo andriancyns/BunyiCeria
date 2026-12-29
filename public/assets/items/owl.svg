@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Burung Hantu">
+  <defs>
+    <linearGradient id="owlBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="224" rx="64" ry="11" fill="#78350F" fill-opacity="0.2" stroke="none"/>
+        <!-- Ear tufts -->
+        <path d="M72 72 L56 38 L104 60 Z" fill="#B45309"/>
+        <path d="M184 72 L200 38 L152 60 Z" fill="#B45309"/>
+        <!-- Body -->
+        <ellipse cx="128" cy="138" rx="76" ry="82" fill="url(#owlBody)"/>
+        <!-- Belly -->
+        <ellipse cx="128" cy="166" rx="50" ry="44" fill="#FEF3C7" stroke="none"/>
+        <path d="M104 158 Q114 168 124 158 M132 158 Q142 168 152 158 M116 178 Q128 188 140 178" fill="none" stroke="#D97706" stroke-width="5"/>
+        <!-- Wings -->
+        <path d="M56 128 Q34 156 58 192 Q78 176 74 134 Z" fill="#92400E"/>
+        <path d="M200 128 Q222 156 198 192 Q178 176 182 134 Z" fill="#92400E"/>
+        <!-- Big warm eyes -->
+        <circle cx="98" cy="108" r="28" fill="#FFFDF8" stroke-width="6"/>
+        <circle cx="158" cy="108" r="28" fill="#FFFDF8" stroke-width="6"/>
+        <circle cx="98" cy="108" r="13" fill="#3B2314" stroke="none"/>
+        <circle cx="93" cy="103" r="4.5" fill="#FFFFFF" stroke="none"/>
+        <circle cx="158" cy="108" r="13" fill="#3B2314" stroke="none"/>
+        <circle cx="153" cy="103" r="4.5" fill="#FFFFFF" stroke="none"/>
+        <!-- Beak -->
+        <path d="M116 126 L140 126 L128 148 Z" fill="#F59E0B"/>
+        <!-- Feet -->
+        <path d="M102 214 L102 226 M114 214 L118 226 M142 214 L138 226 M154 214 L154 226" fill="none" stroke="#F59E0B" stroke-width="7"/>
+        
+  </g>
+</svg>

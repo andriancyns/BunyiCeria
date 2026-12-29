@@ -15,7 +15,6 @@ async function solveCurrentQuestion(page: import('@playwright/test').Page) {
   const count = await options.count();
 
   for (let i = 0; i < count; i += 1) {
-    // Wait until a card is clickable (WaitingTap)
     const card = options.nth(i);
     const state = await card.getAttribute('data-state');
     if (state === 'dimmed') continue;
@@ -23,14 +22,17 @@ async function solveCurrentQuestion(page: import('@playwright/test').Page) {
     await expect(card).toBeEnabled({ timeout: 6000 });
     await card.click();
 
-    // Check if it became correct or triggered wrong wiggle
+    await expect
+      .poll(async () => card.getAttribute('data-state'), { timeout: 2000 })
+      .toMatch(/correct|wrong|dimmed/);
+
     const afterState = await card.getAttribute('data-state');
     if (afterState === 'correct') {
       return;
     }
 
     // Wrong tap: wait for wiggle/replay to return to WaitingTap
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(700);
   }
 }
 
@@ -93,8 +95,14 @@ test.describe('BunyiCeria E2E', () => {
           `${qIdx + 1} / 5`,
           { timeout: 6000 },
         );
-        // Wait for next question to load
+        // Wait for next question to load (ensure previous question's celebration/dimmed state is gone)
         await expect(options).toHaveCount(expectedCounts[qIdx + 1]!, { timeout: 8000 });
+        await expect(
+          page.locator('[data-testid^="card-option-"][data-state="correct"]'),
+        ).toHaveCount(0, { timeout: 8000 });
+        await expect(
+          page.locator('[data-testid^="card-option-"][data-state="dimmed"]'),
+        ).toHaveCount(0, { timeout: 8000 });
         // Rapid speaker spam must not crash
         await speaker.click();
         await speaker.click();
@@ -178,10 +186,20 @@ test.describe('BunyiCeria E2E', () => {
   });
 
   test('opens soundboard and sticker book from home and returns cleanly', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
+    const homeOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(homeOverflow).toBe(false);
+
     await page.getByTestId('btn-soundboard').click();
     await expect(page.getByTestId('screen-soundboard')).toBeVisible();
-    await expect(page.locator('[data-testid^="soundboard-item-"]')).toHaveCount(15);
+    await expect(page.locator('[data-testid^="soundboard-item-"]')).toHaveCount(36);
+    const sbOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(sbOverflow).toBe(false);
     await page.getByTestId('btn-soundboard-home').click();
 
     await expect(page.getByTestId('btn-sticker-book')).toBeVisible();
@@ -202,7 +220,7 @@ test.describe('BunyiCeria E2E', () => {
       );
     });
     await page.reload();
-    await expect(page.getByTestId('btn-sticker-book')).toContainText('2/15');
+    await expect(page.getByTestId('btn-sticker-book')).toContainText('2/36');
 
     // Open two-sound sequence mode and return home
     await page.getByTestId('btn-sequence-mode').click();
@@ -233,9 +251,9 @@ test.describe('BunyiCeria E2E', () => {
     await page.getByTestId('btn-confirm-reset-stickers').click();
     await page.getByTestId('btn-parent-close').click();
 
-    await expect(page.getByTestId('btn-sticker-book')).toContainText('0/15');
+    await expect(page.getByTestId('btn-sticker-book')).toContainText('0/36');
     await page.reload();
-    await expect(page.getByTestId('btn-sticker-book')).toContainText('0/15');
+    await expect(page.getByTestId('btn-sticker-book')).toContainText('0/36');
 
     // Verify auto-replay setting persisted
     const gate2 = page.getByTestId('btn-parent-gate');

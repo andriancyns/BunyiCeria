@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Guntur">
+  <defs>
+    <linearGradient id="stormCloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Cozy Lightning Bolt -->
+        <path d="M138 118 L104 176 L132 176 L116 226 L166 160 L136 160 Z" fill="url(#boltGrad)"/>
+        <!-- Fluffy Cloud -->
+        <path d="M58 134 C26 134 22 86 58 82 C66 38 128 26 154 58 C188 42 226 72 214 104 C240 112 232 134 198 134 Z" fill="url(#stormCloud)"/>
+        <!-- Friendly smiling face on cloud -->
+        <circle cx="104" cy="94" r="7" fill="#4A2E1B" stroke="none"/>
+        <circle cx="152" cy="94" r="7" fill="#4A2E1B" stroke="none"/>
+        <ellipse cx="88" cy="108" rx="9" ry="5" fill="#FB7185" fill-opacity="0.4" stroke="none"/>
+        <ellipse cx="168" cy="108" rx="9" ry="5" fill="#FB7185" fill-opacity="0.4" stroke="none"/>
+        <path d="M116 106 Q128 118 140 106" fill="none" stroke-width="5"/>
+        
+  </g>
+</svg>

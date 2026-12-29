@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Category, Language } from '../core/catalogSchema.ts';
 import type { CategorySelection } from '../core/roundGenerator.ts';
+import { getCategoryBgClass } from '../config/categoryTheme.ts';
 import { PlayIcon, SoundBuddyMascot } from './Icons.tsx';
 import { ParentGateButton } from './ParentGateButton.tsx';
 import { StorybookBackdrop } from './StorybookBackdrop.tsx';
@@ -21,12 +22,6 @@ interface HomeScreenProps {
   onParentGateComplete: () => void;
   onUserUnlock: () => void;
 }
-
-const CAT_BG_CLASS: Record<string, string> = {
-  animals: 'cat-bg-animals',
-  vehicles: 'cat-bg-vehicles',
-  home_nature: 'cat-bg-home_nature',
-};
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   categories,
@@ -104,13 +99,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="toy-btn-hero flex min-h-[108px] items-center justify-center gap-5 rounded-full px-10 py-4 sm:min-h-[118px] sm:px-12"
         >
           <PlayIcon className="h-14 w-14 translate-x-0.5 sm:h-16 sm:w-16" />
-          <span className="flex -space-x-3" aria-hidden="true">
-            {categories.map((cat) => (
+          <span className="flex -space-x-3.5 sm:-space-x-3" aria-hidden="true">
+            {categories.slice(0, 6).map((cat) => (
               <span
                 key={cat.id}
-                className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-[3px] border-white shadow-sm sm:h-14 sm:w-14 ${
+                className={`flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-[3px] border-white shadow-sm sm:h-12 sm:w-12 ${
                   cat.icon.endsWith('.webp') ? 'p-0' : 'p-1'
-                } ${CAT_BG_CLASS[cat.id] ?? 'cat-bg-default'}`}
+                } ${getCategoryBgClass(cat.id)}`}
               >
                 <img
                   src={cat.icon}
@@ -123,8 +118,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </span>
         </button>
 
-        {/* 3 Tactile Die-Cut Category Cards */}
-        <div className="mt-2 grid w-full max-w-2xl grid-cols-3 gap-4 sm:gap-7">
+        {/* Tactile Die-Cut Category Cards (3x2 grid for 6 categories) */}
+        <div className="mt-2 grid w-full max-w-2xl grid-cols-3 gap-3.5 sm:gap-6">
           {categories.map((cat, idx) => (
             <button
               key={cat.id}
@@ -132,10 +127,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               data-testid={`btn-category-${cat.id}`}
               aria-label={cat.label[language]}
               onClick={() => onSelectCategory(cat.id)}
-              style={{ animationDelay: `${idx * 70}ms` }}
-              className={`toy-card anim-card-enter flex aspect-square min-h-[100px] w-full items-center justify-center overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] ${
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className={`toy-card anim-card-enter flex aspect-square min-h-[96px] w-full items-center justify-center overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] ${
                 cat.icon.endsWith('.webp') ? 'p-0' : 'p-3 sm:p-5'
-              } ${CAT_BG_CLASS[cat.id] ?? 'cat-bg-default'}`}
+              } ${getCategoryBgClass(cat.id)}`}
             >
               <img
                 src={cat.icon}
