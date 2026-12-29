@@ -4,6 +4,7 @@ import { GAME_CONFIG } from './config/constants.ts';
 import {
   CatalogSchema,
   pickItemSfx,
+  pickRandomClip,
   validateCatalogIntegrity,
   type AudioClip,
   type Catalog,
@@ -187,7 +188,6 @@ export const App: React.FC = () => {
     }
 
     if (state.screen === 'CorrectCelebration' && currentQuestion) {
-      const target = catalog.items.find((i) => i.id === currentQuestion.targetId);
       const startedAt = performance.now();
 
       void (async () => {
@@ -195,11 +195,11 @@ export const App: React.FC = () => {
           await audioController.playClip(catalog.systemAudio.feedbackCorrectSfx, seqId);
         }
         let voDurationMs = 0;
-        if (activePrefs.voEnabled && target && currentSeqIdRef.current === seqId) {
-          const voRes = await audioController.playClip(
-            target.vo[activePrefs.language],
-            seqId,
+        if (activePrefs.voEnabled && currentSeqIdRef.current === seqId) {
+          const correctVo = pickRandomClip(
+            catalog.systemAudio.feedbackCorrectVo[activePrefs.language],
           );
+          const voRes = await audioController.playClip(correctVo, seqId);
           voDurationMs = voRes.durationMs;
         }
         const elapsed = performance.now() - startedAt;
@@ -306,7 +306,6 @@ export const App: React.FC = () => {
         <SoundboardScreen
           catalog={catalog}
           language={prefs.language}
-          voEnabled={prefs.voEnabled}
           onBackHome={() => setSubView('none')}
         />
       );
@@ -327,7 +326,6 @@ export const App: React.FC = () => {
           catalog={catalog}
           unlockedIds={unlockedStickers}
           language={prefs.language}
-          voEnabled={prefs.voEnabled}
           onBackHome={() => setSubView('none')}
         />
       );

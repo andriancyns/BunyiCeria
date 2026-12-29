@@ -3,7 +3,7 @@
 > [!TIP]
 > **Status Saat Ini:** **Seluruh 36 SFX item + 4 SFX sistem (`correct`, `wrong_soft`, `round_complete`, `ui_tap`) sudah diganti dengan rekaman asli** (`64–96 kbps`, mono, `-16 LUFS`) menggunakan `pnpm run process:audio`.
 >
-> **78 slot VO** (`vo/id/*`, `vo/en/*`, `system/{id,en}/*`) sudah digenerate menggunakan neural TTS (`edge-tts`: `id-ID-GadisNeural` & `en-US-AnaNeural`).
+> **10 slot VO sistem** (`system/{id,en}/{prompt_guess,correct_1,correct_2,try_again,round_complete}.mp3`) digenerate menggunakan **Gemini TTS** (`gemini-2.5-flash-preview-tts`, default voice `Aoede`) lewat `pnpm run generate:vo -- --force`. Soundboard & Sticker Book memutar SFX saja tanpa VO per-item.
 
 ### Sumber SFX yang Terpasang (40/40)
 - **35 SFX item + 4 SFX sistem** dari [Mixkit](https://mixkit.co/free-sound-effects/) — *Mixkit Sound Effects Free License* (diizinkan gratis untuk aplikasi & game komersial/non-komersial tanpa atribusi wajib; tidak didistribusikan ulang sebagai pack mentah):

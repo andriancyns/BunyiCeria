@@ -31,8 +31,15 @@ export const LocalizedTextSchema = z.object({
 });
 export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
 
+export const LocalizedAudioListSchema = z.object({
+  id: z.array(AudioClipSchema).min(1),
+  en: z.array(AudioClipSchema).min(1),
+});
+export type LocalizedAudioList = z.infer<typeof LocalizedAudioListSchema>;
+
 export const SystemAudioSchema = z.object({
   promptGuess: LocalizedAudioSchema,
+  feedbackCorrectVo: LocalizedAudioListSchema,
   feedbackTryAgain: LocalizedAudioSchema,
   feedbackCorrectSfx: AudioClipSchema,
   feedbackWrongSfx: AudioClipSchema,
@@ -57,10 +64,20 @@ export const CatalogItemSchema = z.object({
   image: z.string().min(1).startsWith('/'),
   sfx: AudioClipSchema,
   sfxVariants: z.array(AudioClipSchema).optional().default([]),
-  vo: LocalizedAudioSchema,
   confusableWith: z.array(z.string().min(1)),
 });
 export type CatalogItem = z.infer<typeof CatalogItemSchema>;
+
+export function pickRandomClip(
+  clips: readonly AudioClip[],
+  rng: () => number = Math.random,
+): AudioClip {
+  if (clips.length === 0) {
+    throw new Error('pickRandomClip requires at least one clip');
+  }
+  const idx = Math.floor(rng() * clips.length);
+  return clips[Math.min(Math.max(idx, 0), clips.length - 1)]!;
+}
 
 export function pickItemSfx(
   item: CatalogItem,
@@ -68,9 +85,7 @@ export function pickItemSfx(
 ): AudioClip {
   const variants = item.sfxVariants;
   if (!variants || variants.length === 0) return item.sfx;
-  const pool = [item.sfx, ...variants];
-  const idx = Math.floor(rng() * pool.length);
-  return pool[Math.min(Math.max(idx, 0), pool.length - 1)]!;
+  return pickRandomClip([item.sfx, ...variants], rng);
 }
 
 export const CatalogSchema = z.object({
@@ -134,11 +149,12 @@ export function collectCatalogAssetPaths(catalog: Catalog): {
     i.sfx.src,
     ...(i.sfxVariants?.map((v) => v.src) ?? []),
   ]);
-  const vo = catalog.items.flatMap((i) => [i.vo.id.src, i.vo.en.src]);
   const sys = catalog.systemAudio;
   const system = [
     sys.promptGuess.id.src,
     sys.promptGuess.en.src,
+    ...sys.feedbackCorrectVo.id.map((c) => c.src),
+    ...sys.feedbackCorrectVo.en.map((c) => c.src),
     sys.feedbackTryAgain.id.src,
     sys.feedbackTryAgain.en.src,
     sys.feedbackCorrectSfx.src,
@@ -148,5 +164,5 @@ export function collectCatalogAssetPaths(catalog: Catalog): {
     sys.roundCompleteVo.en.src,
     sys.uiTapSfx.src,
   ];
-  return { categories, items, sfx, vo, system };
+  return { categories, items, sfx, vo: [], system };
 }

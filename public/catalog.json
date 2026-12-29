@@ -2,56 +2,126 @@
   "schemaVersion": "1.0",
   "systemAudio": {
     "promptGuess": {
-      "id": { "src": "/assets/audio/system/id/prompt_guess.mp3", "gain": 0.9 },
-      "en": { "src": "/assets/audio/system/en/prompt_guess.mp3", "gain": 0.9 }
+      "id": {
+        "src": "/assets/audio/system/id/prompt_guess.mp3",
+        "gain": 0.9
+      },
+      "en": {
+        "src": "/assets/audio/system/en/prompt_guess.mp3",
+        "gain": 0.9
+      }
+    },
+    "feedbackCorrectVo": {
+      "id": [
+        {
+          "src": "/assets/audio/system/id/correct_1.mp3",
+          "gain": 0.95
+        },
+        {
+          "src": "/assets/audio/system/id/correct_2.mp3",
+          "gain": 0.95
+        }
+      ],
+      "en": [
+        {
+          "src": "/assets/audio/system/en/correct_1.mp3",
+          "gain": 0.95
+        },
+        {
+          "src": "/assets/audio/system/en/correct_2.mp3",
+          "gain": 0.95
+        }
+      ]
     },
     "feedbackTryAgain": {
-      "id": { "src": "/assets/audio/system/id/try_again.mp3", "gain": 0.85 },
-      "en": { "src": "/assets/audio/system/en/try_again.mp3", "gain": 0.85 }
+      "id": {
+        "src": "/assets/audio/system/id/try_again.mp3",
+        "gain": 0.85
+      },
+      "en": {
+        "src": "/assets/audio/system/en/try_again.mp3",
+        "gain": 0.85
+      }
     },
-    "feedbackCorrectSfx": { "src": "/assets/audio/system/correct.mp3", "gain": 0.9 },
-    "feedbackWrongSfx": { "src": "/assets/audio/system/wrong_soft.mp3", "gain": 0.75 },
-    "roundCompleteSfx": { "src": "/assets/audio/system/round_complete.mp3", "gain": 0.95 },
+    "feedbackCorrectSfx": {
+      "src": "/assets/audio/system/correct.mp3",
+      "gain": 0.9
+    },
+    "feedbackWrongSfx": {
+      "src": "/assets/audio/system/wrong_soft.mp3",
+      "gain": 0.75
+    },
+    "roundCompleteSfx": {
+      "src": "/assets/audio/system/round_complete.mp3",
+      "gain": 0.95
+    },
     "roundCompleteVo": {
-      "id": { "src": "/assets/audio/system/id/round_complete.mp3", "gain": 0.95 },
-      "en": { "src": "/assets/audio/system/en/round_complete.mp3", "gain": 0.95 }
+      "id": {
+        "src": "/assets/audio/system/id/round_complete.mp3",
+        "gain": 0.95
+      },
+      "en": {
+        "src": "/assets/audio/system/en/round_complete.mp3",
+        "gain": 0.95
+      }
     },
-    "uiTapSfx": { "src": "/assets/audio/system/ui_tap.mp3", "gain": 0.55 }
+    "uiTapSfx": {
+      "src": "/assets/audio/system/ui_tap.mp3",
+      "gain": 0.55
+    }
   },
   "categories": [
     {
       "id": "animals",
-      "label": { "id": "Hewan", "en": "Animals" },
+      "label": {
+        "id": "Hewan",
+        "en": "Animals"
+      },
       "icon": "/assets/items/cat.webp",
       "accentColor": "#F59E0B"
     },
     {
       "id": "wild_animals",
-      "label": { "id": "Hewan Liar", "en": "Wild Animals" },
+      "label": {
+        "id": "Hewan Liar",
+        "en": "Wild Animals"
+      },
       "icon": "/assets/items/lion.svg",
       "accentColor": "#84CC16"
     },
     {
       "id": "vehicles",
-      "label": { "id": "Kendaraan", "en": "Vehicles" },
+      "label": {
+        "id": "Kendaraan",
+        "en": "Vehicles"
+      },
       "icon": "/assets/items/car.webp",
       "accentColor": "#0EA5E9"
     },
     {
       "id": "home_nature",
-      "label": { "id": "Rumah & Alam", "en": "Home & Nature" },
+      "label": {
+        "id": "Rumah & Alam",
+        "en": "Home & Nature"
+      },
       "icon": "/assets/items/rain.webp",
       "accentColor": "#10B981"
     },
     {
       "id": "instruments",
-      "label": { "id": "Alat Musik", "en": "Instruments" },
+      "label": {
+        "id": "Alat Musik",
+        "en": "Instruments"
+      },
       "icon": "/assets/items/drum.svg",
       "accentColor": "#A855F7"
     },
     {
       "id": "body_actions",
-      "label": { "id": "Tubuh & Ekspresi", "en": "Body & Fun" },
+      "label": {
+        "id": "Tubuh & Ekspresi",
+        "en": "Body & Fun"
+      },
       "icon": "/assets/items/laugh.svg",
       "accentColor": "#F43F5E"
     }
@@ -60,434 +130,545 @@
     {
       "id": "cat",
       "categoryId": "animals",
-      "label": { "id": "Kucing", "en": "Cat" },
+      "label": {
+        "id": "Kucing",
+        "en": "Cat"
+      },
       "image": "/assets/items/cat.webp",
-      "sfx": { "src": "/assets/audio/sfx/cat.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/cat.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/cat.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/cat.mp3",
+        "gain": 1
       },
       "confusableWith": []
     },
     {
       "id": "dog",
       "categoryId": "animals",
-      "label": { "id": "Anjing", "en": "Dog" },
+      "label": {
+        "id": "Anjing",
+        "en": "Dog"
+      },
       "image": "/assets/items/dog.webp",
-      "sfx": { "src": "/assets/audio/sfx/dog.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/dog.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/dog.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/dog.mp3",
+        "gain": 1
       },
       "confusableWith": []
     },
     {
       "id": "rooster",
       "categoryId": "animals",
-      "label": { "id": "Ayam", "en": "Rooster" },
+      "label": {
+        "id": "Ayam",
+        "en": "Rooster"
+      },
       "image": "/assets/items/rooster.webp",
-      "sfx": { "src": "/assets/audio/sfx/rooster.mp3", "gain": 0.88 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/rooster.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/rooster.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/rooster.mp3",
+        "gain": 0.88
       },
       "confusableWith": []
     },
     {
       "id": "cow",
       "categoryId": "animals",
-      "label": { "id": "Sapi", "en": "Cow" },
-      "image": "/assets/items/cow.webp",
-      "sfx": { "src": "/assets/audio/sfx/cow.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/cow.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/cow.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Sapi",
+        "en": "Cow"
       },
-      "confusableWith": ["goat"]
+      "image": "/assets/items/cow.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/cow.mp3",
+        "gain": 1
+      },
+      "confusableWith": [
+        "goat"
+      ]
     },
     {
       "id": "duck",
       "categoryId": "animals",
-      "label": { "id": "Bebek", "en": "Duck" },
+      "label": {
+        "id": "Bebek",
+        "en": "Duck"
+      },
       "image": "/assets/items/duck.webp",
-      "sfx": { "src": "/assets/audio/sfx/duck.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/duck.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/duck.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/duck.mp3",
+        "gain": 1
       },
       "confusableWith": []
     },
     {
       "id": "goat",
       "categoryId": "animals",
-      "label": { "id": "Kambing", "en": "Goat" },
-      "image": "/assets/items/goat.svg",
-      "sfx": { "src": "/assets/audio/sfx/goat.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/goat.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/goat.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Kambing",
+        "en": "Goat"
       },
-      "confusableWith": ["cow"]
+      "image": "/assets/items/goat.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/goat.mp3",
+        "gain": 0.95
+      },
+      "confusableWith": [
+        "cow"
+      ]
     },
     {
       "id": "lion",
       "categoryId": "wild_animals",
-      "label": { "id": "Singa", "en": "Lion" },
+      "label": {
+        "id": "Singa",
+        "en": "Lion"
+      },
       "image": "/assets/items/lion.svg",
-      "sfx": { "src": "/assets/audio/sfx/lion.mp3", "gain": 0.78 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/lion.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/lion.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/lion.mp3",
+        "gain": 0.78
       },
       "confusableWith": []
     },
     {
       "id": "elephant",
       "categoryId": "wild_animals",
-      "label": { "id": "Gajah", "en": "Elephant" },
+      "label": {
+        "id": "Gajah",
+        "en": "Elephant"
+      },
       "image": "/assets/items/elephant.svg",
-      "sfx": { "src": "/assets/audio/sfx/elephant.mp3", "gain": 0.85 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/elephant.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/elephant.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/elephant.mp3",
+        "gain": 0.85
       },
       "confusableWith": []
     },
     {
       "id": "frog",
       "categoryId": "wild_animals",
-      "label": { "id": "Katak", "en": "Frog" },
+      "label": {
+        "id": "Katak",
+        "en": "Frog"
+      },
       "image": "/assets/items/frog.svg",
-      "sfx": { "src": "/assets/audio/sfx/frog.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/frog.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/frog.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/frog.mp3",
+        "gain": 0.95
       },
       "confusableWith": []
     },
     {
       "id": "monkey",
       "categoryId": "wild_animals",
-      "label": { "id": "Monyet", "en": "Monkey" },
+      "label": {
+        "id": "Monyet",
+        "en": "Monkey"
+      },
       "image": "/assets/items/monkey.svg",
-      "sfx": { "src": "/assets/audio/sfx/monkey.mp3", "gain": 0.9 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/monkey.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/monkey.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/monkey.mp3",
+        "gain": 0.9
       },
       "confusableWith": []
     },
     {
       "id": "owl",
       "categoryId": "wild_animals",
-      "label": { "id": "Burung Hantu", "en": "Owl" },
-      "image": "/assets/items/owl.svg",
-      "sfx": { "src": "/assets/audio/sfx/owl.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/owl.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/owl.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Burung Hantu",
+        "en": "Owl"
       },
-      "confusableWith": ["bird"]
+      "image": "/assets/items/owl.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/owl.mp3",
+        "gain": 0.95
+      },
+      "confusableWith": [
+        "bird"
+      ]
     },
     {
       "id": "bird",
       "categoryId": "wild_animals",
-      "label": { "id": "Burung", "en": "Bird" },
-      "image": "/assets/items/bird.svg",
-      "sfx": { "src": "/assets/audio/sfx/bird.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/bird.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/bird.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Burung",
+        "en": "Bird"
       },
-      "confusableWith": ["owl"]
+      "image": "/assets/items/bird.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/bird.mp3",
+        "gain": 0.95
+      },
+      "confusableWith": [
+        "owl"
+      ]
     },
     {
       "id": "car",
       "categoryId": "vehicles",
-      "label": { "id": "Mobil", "en": "Car" },
-      "image": "/assets/items/car.webp",
-      "sfx": { "src": "/assets/audio/sfx/car.mp3", "gain": 0.85 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/car.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/car.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Mobil",
+        "en": "Car"
       },
-      "confusableWith": ["motorcycle"]
+      "image": "/assets/items/car.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/car.mp3",
+        "gain": 0.85
+      },
+      "confusableWith": [
+        "motorcycle"
+      ]
     },
     {
       "id": "train",
       "categoryId": "vehicles",
-      "label": { "id": "Kereta Api", "en": "Train" },
-      "image": "/assets/items/train.webp",
-      "sfx": { "src": "/assets/audio/sfx/train.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/train.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/train.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Kereta Api",
+        "en": "Train"
       },
-      "confusableWith": ["ship"]
+      "image": "/assets/items/train.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/train.mp3",
+        "gain": 1
+      },
+      "confusableWith": [
+        "ship"
+      ]
     },
     {
       "id": "airplane",
       "categoryId": "vehicles",
-      "label": { "id": "Pesawat", "en": "Airplane" },
+      "label": {
+        "id": "Pesawat",
+        "en": "Airplane"
+      },
       "image": "/assets/items/airplane.svg",
-      "sfx": { "src": "/assets/audio/sfx/airplane.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/airplane.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/airplane.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/airplane.mp3",
+        "gain": 1
       },
       "confusableWith": []
     },
     {
       "id": "motorcycle",
       "categoryId": "vehicles",
-      "label": { "id": "Motor", "en": "Motorcycle" },
-      "image": "/assets/items/motorcycle.svg",
-      "sfx": { "src": "/assets/audio/sfx/motorcycle.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/motorcycle.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/motorcycle.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Motor",
+        "en": "Motorcycle"
       },
-      "confusableWith": ["car"]
+      "image": "/assets/items/motorcycle.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/motorcycle.mp3",
+        "gain": 1
+      },
+      "confusableWith": [
+        "car"
+      ]
     },
     {
       "id": "ambulance",
       "categoryId": "vehicles",
-      "label": { "id": "Ambulans", "en": "Ambulance" },
+      "label": {
+        "id": "Ambulans",
+        "en": "Ambulance"
+      },
       "image": "/assets/items/ambulance.svg",
-      "sfx": { "src": "/assets/audio/sfx/ambulance.mp3", "gain": 0.72 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/ambulance.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/ambulance.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/ambulance.mp3",
+        "gain": 0.72
       },
       "confusableWith": []
     },
     {
       "id": "ship",
       "categoryId": "vehicles",
-      "label": { "id": "Kapal Laut", "en": "Ship" },
-      "image": "/assets/items/ship.svg",
-      "sfx": { "src": "/assets/audio/sfx/ship.mp3", "gain": 0.85 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/ship.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/ship.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Kapal Laut",
+        "en": "Ship"
       },
-      "confusableWith": ["train"]
+      "image": "/assets/items/ship.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/ship.mp3",
+        "gain": 0.85
+      },
+      "confusableWith": [
+        "train"
+      ]
     },
     {
       "id": "rain",
       "categoryId": "home_nature",
-      "label": { "id": "Hujan", "en": "Rain" },
-      "image": "/assets/items/rain.webp",
-      "sfx": { "src": "/assets/audio/sfx/rain.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/rain.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/rain.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Hujan",
+        "en": "Rain"
       },
-      "confusableWith": ["ocean_waves", "thunder"]
+      "image": "/assets/items/rain.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/rain.mp3",
+        "gain": 1
+      },
+      "confusableWith": [
+        "ocean_waves",
+        "thunder"
+      ]
     },
     {
       "id": "doorbell",
       "categoryId": "home_nature",
-      "label": { "id": "Bel Pintu", "en": "Doorbell" },
-      "image": "/assets/items/doorbell.webp",
-      "sfx": { "src": "/assets/audio/sfx/doorbell.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/doorbell.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/doorbell.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Bel Pintu",
+        "en": "Doorbell"
       },
-      "confusableWith": ["bell"]
+      "image": "/assets/items/doorbell.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/doorbell.mp3",
+        "gain": 1
+      },
+      "confusableWith": [
+        "bell"
+      ]
     },
     {
       "id": "alarm_clock",
       "categoryId": "home_nature",
-      "label": { "id": "Jam Beker", "en": "Alarm Clock" },
-      "image": "/assets/items/alarm_clock.webp",
-      "sfx": { "src": "/assets/audio/sfx/alarm_clock.mp3", "gain": 0.75 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/alarm_clock.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/alarm_clock.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Jam Beker",
+        "en": "Alarm Clock"
       },
-      "confusableWith": ["telephone", "bell"]
+      "image": "/assets/items/alarm_clock.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/alarm_clock.mp3",
+        "gain": 0.75
+      },
+      "confusableWith": [
+        "telephone",
+        "bell"
+      ]
     },
     {
       "id": "telephone",
       "categoryId": "home_nature",
-      "label": { "id": "Telepon", "en": "Telephone" },
-      "image": "/assets/items/telephone.webp",
-      "sfx": { "src": "/assets/audio/sfx/telephone.mp3", "gain": 0.8 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/telephone.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/telephone.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Telepon",
+        "en": "Telephone"
       },
-      "confusableWith": ["alarm_clock"]
+      "image": "/assets/items/telephone.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/telephone.mp3",
+        "gain": 0.8
+      },
+      "confusableWith": [
+        "alarm_clock"
+      ]
     },
     {
       "id": "ocean_waves",
       "categoryId": "home_nature",
-      "label": { "id": "Ombak Pantai", "en": "Ocean Waves" },
-      "image": "/assets/items/ocean_waves.webp",
-      "sfx": { "src": "/assets/audio/sfx/ocean_waves.mp3", "gain": 1.0 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/ocean_waves.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/ocean_waves.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Ombak Pantai",
+        "en": "Ocean Waves"
       },
-      "confusableWith": ["rain", "thunder"]
+      "image": "/assets/items/ocean_waves.webp",
+      "sfx": {
+        "src": "/assets/audio/sfx/ocean_waves.mp3",
+        "gain": 1
+      },
+      "confusableWith": [
+        "rain",
+        "thunder"
+      ]
     },
     {
       "id": "thunder",
       "categoryId": "home_nature",
-      "label": { "id": "Guntur", "en": "Thunder" },
-      "image": "/assets/items/thunder.svg",
-      "sfx": { "src": "/assets/audio/sfx/thunder.mp3", "gain": 0.72 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/thunder.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/thunder.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Guntur",
+        "en": "Thunder"
       },
-      "confusableWith": ["rain", "ocean_waves"]
+      "image": "/assets/items/thunder.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/thunder.mp3",
+        "gain": 0.72
+      },
+      "confusableWith": [
+        "rain",
+        "ocean_waves"
+      ]
     },
     {
       "id": "drum",
       "categoryId": "instruments",
-      "label": { "id": "Drum", "en": "Drum" },
+      "label": {
+        "id": "Drum",
+        "en": "Drum"
+      },
       "image": "/assets/items/drum.svg",
-      "sfx": { "src": "/assets/audio/sfx/drum.mp3", "gain": 0.9 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/drum.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/drum.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/drum.mp3",
+        "gain": 0.9
       },
       "confusableWith": []
     },
     {
       "id": "guitar",
       "categoryId": "instruments",
-      "label": { "id": "Gitar", "en": "Guitar" },
+      "label": {
+        "id": "Gitar",
+        "en": "Guitar"
+      },
       "image": "/assets/items/guitar.svg",
-      "sfx": { "src": "/assets/audio/sfx/guitar.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/guitar.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/guitar.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/guitar.mp3",
+        "gain": 0.95
       },
       "confusableWith": []
     },
     {
       "id": "piano",
       "categoryId": "instruments",
-      "label": { "id": "Piano", "en": "Piano" },
+      "label": {
+        "id": "Piano",
+        "en": "Piano"
+      },
       "image": "/assets/items/piano.svg",
-      "sfx": { "src": "/assets/audio/sfx/piano.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/piano.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/piano.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/piano.mp3",
+        "gain": 0.95
       },
       "confusableWith": []
     },
     {
       "id": "trumpet",
       "categoryId": "instruments",
-      "label": { "id": "Terompet", "en": "Trumpet" },
+      "label": {
+        "id": "Terompet",
+        "en": "Trumpet"
+      },
       "image": "/assets/items/trumpet.svg",
-      "sfx": { "src": "/assets/audio/sfx/trumpet.mp3", "gain": 0.78 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/trumpet.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/trumpet.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/trumpet.mp3",
+        "gain": 0.78
       },
       "confusableWith": []
     },
     {
       "id": "bell",
       "categoryId": "instruments",
-      "label": { "id": "Lonceng", "en": "Bell" },
-      "image": "/assets/items/bell.svg",
-      "sfx": { "src": "/assets/audio/sfx/bell.mp3", "gain": 0.85 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/bell.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/bell.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Lonceng",
+        "en": "Bell"
       },
-      "confusableWith": ["doorbell", "alarm_clock"]
+      "image": "/assets/items/bell.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/bell.mp3",
+        "gain": 0.85
+      },
+      "confusableWith": [
+        "doorbell",
+        "alarm_clock"
+      ]
     },
     {
       "id": "maracas",
       "categoryId": "instruments",
-      "label": { "id": "Marakas", "en": "Maracas" },
+      "label": {
+        "id": "Marakas",
+        "en": "Maracas"
+      },
       "image": "/assets/items/maracas.svg",
-      "sfx": { "src": "/assets/audio/sfx/maracas.mp3", "gain": 0.9 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/maracas.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/maracas.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/maracas.mp3",
+        "gain": 0.9
       },
       "confusableWith": []
     },
     {
       "id": "laugh",
       "categoryId": "body_actions",
-      "label": { "id": "Tertawa", "en": "Laugh" },
+      "label": {
+        "id": "Tertawa",
+        "en": "Laugh"
+      },
       "image": "/assets/items/laugh.svg",
-      "sfx": { "src": "/assets/audio/sfx/laugh.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/laugh.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/laugh.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/laugh.mp3",
+        "gain": 0.95
       },
       "confusableWith": []
     },
     {
       "id": "clap",
       "categoryId": "body_actions",
-      "label": { "id": "Tepuk Tangan", "en": "Clap" },
+      "label": {
+        "id": "Tepuk Tangan",
+        "en": "Clap"
+      },
       "image": "/assets/items/clap.svg",
-      "sfx": { "src": "/assets/audio/sfx/clap.mp3", "gain": 0.9 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/clap.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/clap.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/clap.mp3",
+        "gain": 0.9
       },
       "confusableWith": []
     },
     {
       "id": "sneeze",
       "categoryId": "body_actions",
-      "label": { "id": "Bersin", "en": "Sneeze" },
-      "image": "/assets/items/sneeze.svg",
-      "sfx": { "src": "/assets/audio/sfx/sneeze.mp3", "gain": 0.9 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/sneeze.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/sneeze.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Bersin",
+        "en": "Sneeze"
       },
-      "confusableWith": ["yawn"]
+      "image": "/assets/items/sneeze.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/sneeze.mp3",
+        "gain": 0.9
+      },
+      "confusableWith": [
+        "yawn"
+      ]
     },
     {
       "id": "whistle",
       "categoryId": "body_actions",
-      "label": { "id": "Siul", "en": "Whistle" },
+      "label": {
+        "id": "Siul",
+        "en": "Whistle"
+      },
       "image": "/assets/items/whistle.svg",
-      "sfx": { "src": "/assets/audio/sfx/whistle.mp3", "gain": 0.85 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/whistle.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/whistle.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/whistle.mp3",
+        "gain": 0.85
       },
       "confusableWith": []
     },
     {
       "id": "footsteps",
       "categoryId": "body_actions",
-      "label": { "id": "Langkah Kaki", "en": "Footsteps" },
+      "label": {
+        "id": "Langkah Kaki",
+        "en": "Footsteps"
+      },
       "image": "/assets/items/footsteps.svg",
-      "sfx": { "src": "/assets/audio/sfx/footsteps.mp3", "gain": 0.95 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/footsteps.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/footsteps.mp3", "gain": 1.0 }
+      "sfx": {
+        "src": "/assets/audio/sfx/footsteps.mp3",
+        "gain": 0.95
       },
       "confusableWith": []
     },
     {
       "id": "yawn",
       "categoryId": "body_actions",
-      "label": { "id": "Menguap", "en": "Yawn" },
-      "image": "/assets/items/yawn.svg",
-      "sfx": { "src": "/assets/audio/sfx/yawn.mp3", "gain": 0.9 },
-      "vo": {
-        "id": { "src": "/assets/audio/vo/id/yawn.mp3", "gain": 1.0 },
-        "en": { "src": "/assets/audio/vo/en/yawn.mp3", "gain": 1.0 }
+      "label": {
+        "id": "Menguap",
+        "en": "Yawn"
       },
-      "confusableWith": ["sneeze"]
+      "image": "/assets/items/yawn.svg",
+      "sfx": {
+        "src": "/assets/audio/sfx/yawn.mp3",
+        "gain": 0.9
+      },
+      "confusableWith": [
+        "sneeze"
+      ]
     }
   ]
 }

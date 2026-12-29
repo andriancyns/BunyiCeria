@@ -2,112 +2,220 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const RAW_DIR = path.resolve(process.cwd(), 'raw-audio');
+const ROOT = process.cwd();
+const RAW_DIR = path.join(ROOT, 'raw-audio');
 
-const EDGE_TTS_BIN = fs.existsSync('/Users/andriancyns/Library/Python/3.9/bin/edge-tts')
-  ? '/Users/andriancyns/Library/Python/3.9/bin/edge-tts'
-  : 'edge-tts';
+const GEMINI_MODEL = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
+const GEMINI_VOICE = process.env.GEMINI_TTS_VOICE || 'Aoede';
 
-const VOICE_ID = 'id-ID-GadisNeural';
-const VOICE_EN = 'en-US-AnaNeural';
+function loadApiKey(): string | undefined {
+  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
+  const envLocalPath = path.join(ROOT, '.env.local');
+  if (fs.existsSync(envLocalPath)) {
+    const lines = fs.readFileSync(envLocalPath, 'utf-8').split(/\r?\n/);
+    for (const line of lines) {
+      const match = line.match(/^GEMINI_API_KEY\s*=\s*(.+)$/);
+      if (match) {
+        return match[1]!.trim().replace(/^["']|["']$/g, '');
+      }
+    }
+  }
+  return undefined;
+}
 
 interface VoJob {
   relPath: string;
-  voice: string;
+  prompt: string;
   text: string;
-  rate?: string;
 }
 
-const ITEM_SCRIPTS: Array<{ id: string; idText: string; enText: string }> = [
-  { id: 'cat', idText: 'Ini kucing! Meong!', enText: "It's a cat! Meow!" },
-  { id: 'dog', idText: 'Ini anjing! Guk guk!', enText: "It's a dog! Woof woof!" },
-  { id: 'rooster', idText: 'Ini ayam! Kukuruyuk!', enText: "It's a rooster! Cock-a-doodle-doo!" },
-  { id: 'cow', idText: 'Ini sapi! Mooo!', enText: "It's a cow! Moo!" },
-  { id: 'duck', idText: 'Ini bebek! Kwek kwek!', enText: "It's a duck! Quack quack!" },
-  { id: 'goat', idText: 'Ini kambing! Mbeek!', enText: "It's a goat! Baa baa!" },
-  { id: 'lion', idText: 'Ini singa! Roaar!', enText: "It's a lion! Roar!" },
-  { id: 'elephant', idText: 'Ini gajah! Preeet!', enText: "It's an elephant! Trumpet!" },
-  { id: 'frog', idText: 'Ini katak! Krok krok!', enText: "It's a frog! Ribbit ribbit!" },
-  { id: 'monkey', idText: 'Ini monyet! Uu aa aa!', enText: "It's a monkey! Ooh ooh aah!" },
-  { id: 'owl', idText: 'Ini burung hantu! Huu huu!', enText: "It's an owl! Hoot hoot!" },
-  { id: 'bird', idText: 'Ini burung! Cuit cuit!', enText: "It's a bird! Tweet tweet!" },
-  { id: 'car', idText: 'Ini mobil! Tin tin!', enText: "It's a car! Beep beep!" },
-  { id: 'train', idText: 'Ini kereta api! Tut tut!', enText: "It's a train! Choo choo!" },
-  { id: 'airplane', idText: 'Ini pesawat! Wuuush!', enText: "It's an airplane! Zoom!" },
-  { id: 'motorcycle', idText: 'Ini motor! Brmm brmm!', enText: "It's a motorcycle! Vroom vroom!" },
-  { id: 'ambulance', idText: 'Ini ambulans! Ninu ninu!', enText: "It's an ambulance! Wee-woo!" },
-  { id: 'ship', idText: 'Ini kapal laut! Tuut!', enText: "It's a ship! Toot toot!" },
-  { id: 'rain', idText: 'Ini hujan! Tik tik!', enText: "It's rain! Pitter-patter!" },
-  { id: 'doorbell', idText: 'Ini bel pintu! Ding dong!', enText: "It's a doorbell! Ding dong!" },
-  { id: 'alarm_clock', idText: 'Ini jam beker! Kring kring!', enText: "It's an alarm clock! Ring ring!" },
-  { id: 'telephone', idText: 'Ini telepon! Halo!', enText: "It's a telephone! Ring, hello!" },
-  { id: 'ocean_waves', idText: 'Ini ombak pantai! Syuuur!', enText: "It's ocean waves! Whoosh!" },
-  { id: 'thunder', idText: 'Ini guntur! Gledek!', enText: "It's thunder! Rumble!" },
-  { id: 'drum', idText: 'Ini drum! Dum dum!', enText: "It's a drum! Boom boom!" },
-  { id: 'guitar', idText: 'Ini gitar! Jreng jreng!', enText: "It's a guitar! Strum strum!" },
-  { id: 'piano', idText: 'Ini piano! Ting ting!', enText: "It's a piano! Plink plink!" },
-  { id: 'trumpet', idText: 'Ini terompet! Preeet!', enText: "It's a trumpet! Ta-da!" },
-  { id: 'bell', idText: 'Ini lonceng! Teng teng!', enText: "It's a bell! Ding ding!" },
-  { id: 'maracas', idText: 'Ini marakas! Cak cak!', enText: "It's maracas! Shake shake!" },
-  { id: 'laugh', idText: 'Ini tertawa! Hahaha!', enText: "That's laughing! Hahaha!" },
-  { id: 'clap', idText: 'Ini tepuk tangan! Prok prok!', enText: "That's clapping! Clap clap!" },
-  { id: 'sneeze', idText: 'Ini bersin! Hachim!', enText: "That's a sneeze! Achoo!" },
-  { id: 'whistle', idText: 'Ini siulan! Fiuut!', enText: "That's whistling! Tweet!" },
-  { id: 'footsteps', idText: 'Ini langkah kaki! Tap tap!', enText: "Those are footsteps! Tap tap!" },
-  { id: 'yawn', idText: 'Ini menguap! Hoaaam!', enText: "That's a yawn! Big stretch!" },
+const JOBS: VoJob[] = [
+  {
+    relPath: 'system/id/prompt_guess.mp3',
+    text: 'Suara apa ini?',
+    prompt:
+      'Ucapkan dengan suara hangat, ceria, lembut, dan natural seperti ibu/kakak yang sedang bermain tebak suara dengan balita. Jangan kaku atau cepat. Ucapkan saja kalimat ini: "Suara apa ini?"',
+  },
+  {
+    relPath: 'system/en/prompt_guess.mp3',
+    text: 'What sound is this?',
+    prompt:
+      'Say this warmly, cheerfully, gently, and naturally like a kind parent playing a guessing game with a toddler. Do not sound robotic. Only speak this phrase: "What sound is this?"',
+  },
+  {
+    relPath: 'system/id/correct_1.mp3',
+    text: 'Benar!',
+    prompt:
+      'Ucapkan dengan suara hangat, gembira, dan penuh semangat ringan untuk memuji balita yang menjawab benar. Pendek dan natural. Ucapkan saja: "Benar!"',
+  },
+  {
+    relPath: 'system/en/correct_1.mp3',
+    text: 'Correct!',
+    prompt:
+      'Say this warmly, happily, and encouragingly to praise a toddler who guessed right. Short and natural. Only speak: "Correct!"',
+  },
+  {
+    relPath: 'system/id/correct_2.mp3',
+    text: 'Hebat!',
+    prompt:
+      'Ucapkan dengan suara hangat, ceria, dan penuh pujian lembut untuk balita. Pendek dan natural. Ucapkan saja: "Hebat!"',
+  },
+  {
+    relPath: 'system/en/correct_2.mp3',
+    text: 'Great job!',
+    prompt:
+      'Say this warmly, cheerfully, and encouragingly to praise a toddler. Short and natural. Only speak: "Great job!"',
+  },
+  {
+    relPath: 'system/id/try_again.mp3',
+    text: 'Bukan, coba lagi!',
+    prompt:
+      'Ucapkan dengan suara lembut, ramah, sabar, dan tidak memarahi untuk mengajak balita mencoba lagi. Natural dan hangat. Ucapkan saja: "Bukan, coba lagi!"',
+  },
+  {
+    relPath: 'system/en/try_again.mp3',
+    text: 'Not quite, try again!',
+    prompt:
+      'Say this gently, warmly, patiently, and encouragingly to invite a toddler to try again. Natural and friendly. Only speak: "Not quite, try again!"',
+  },
+  {
+    relPath: 'system/id/round_complete.mp3',
+    text: 'Hebat! Semua bintang penuh!',
+    prompt:
+      'Ucapkan dengan suara hangat, senang, dan merayakan pencapaian balita dengan lembut. Natural dan tidak berlebihan. Ucapkan saja: "Hebat! Semua bintang penuh!"',
+  },
+  {
+    relPath: 'system/en/round_complete.mp3',
+    text: 'Yay! All stars complete!',
+    prompt:
+      'Say this warmly, joyfully, and gently celebrating a toddler finishing a round. Natural and friendly. Only speak: "Yay! All stars complete!"',
+  },
 ];
 
-const jobs: VoJob[] = [
-  // System VO (id & en)
-  { relPath: 'system/id/prompt_guess.mp3', voice: VOICE_ID, text: 'Suara apa ini?' },
-  { relPath: 'system/en/prompt_guess.mp3', voice: VOICE_EN, text: 'What sound is this?' },
-  { relPath: 'system/id/try_again.mp3', voice: VOICE_ID, text: 'Yuk coba lagi!' },
-  { relPath: 'system/en/try_again.mp3', voice: VOICE_EN, text: 'Try again!' },
-  { relPath: 'system/id/round_complete.mp3', voice: VOICE_ID, text: 'Hebat! Semua bintang penuh!' },
-  { relPath: 'system/en/round_complete.mp3', voice: VOICE_EN, text: 'Yay! All stars complete!' },
-  // Item VOs (15 x 2 languages = 30)
-  ...ITEM_SCRIPTS.flatMap((item) => [
-    { relPath: `vo/id/${item.id}.mp3`, voice: VOICE_ID, text: item.idText },
-    { relPath: `vo/en/${item.id}.mp3`, voice: VOICE_EN, text: item.enText },
-  ]),
-];
+interface GeminiResponse {
+  candidates?: Array<{
+    content?: {
+      parts?: Array<{
+        inlineData?: {
+          mimeType?: string;
+          data?: string;
+        };
+      }>;
+    };
+  }>;
+  error?: { message?: string };
+}
 
-function main() {
-  console.log(`[generate-vo-tts] Generating ${jobs.length} spoken VO files via edge-tts...`);
+async function synthesizeToMp3(apiKey: string, job: VoJob, outPath: string): Promise<void> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: job.prompt }] }],
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: {
+              voiceName: GEMINI_VOICE,
+            },
+          },
+        },
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`HTTP ${response.status}: ${errText.slice(0, 300)}`);
+  }
+
+  const data = (await response.json()) as GeminiResponse;
+  const inlineData = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+  if (!inlineData?.data) {
+    throw new Error(data.error?.message || 'No inline audio data returned by Gemini TTS');
+  }
+
+  const pcmBuffer = Buffer.from(inlineData.data, 'base64');
+  const mimeType = inlineData.mimeType || 'audio/pcm;rate=24000';
+  const rateMatch = mimeType.match(/rate=(\d+)/);
+  const sampleRate = rateMatch ? rateMatch[1]! : '24000';
+
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const tmpPcm = `${outPath}.pcm`;
+  fs.writeFileSync(tmpPcm, pcmBuffer);
+  try {
+    execFileSync(
+      'ffmpeg',
+      [
+        '-y',
+        '-v',
+        'error',
+        '-f',
+        's16le',
+        '-ar',
+        sampleRate,
+        '-ac',
+        '1',
+        '-i',
+        tmpPcm,
+        '-codec:a',
+        'libmp3lame',
+        '-b:a',
+        '96k',
+        '-ar',
+        '44100',
+        outPath,
+      ],
+      { stdio: 'pipe' },
+    );
+  } finally {
+    if (fs.existsSync(tmpPcm)) fs.unlinkSync(tmpPcm);
+  }
+}
+
+async function main() {
+  const force = process.argv.includes('--force');
+  const apiKey = loadApiKey();
+
+  if (!apiKey) {
+    console.error('[generate-vo-tts] Missing GEMINI_API_KEY.');
+    console.error('  Add GEMINI_API_KEY=... to .env.local or pass it in the environment:');
+    console.error('  GEMINI_API_KEY=your_key pnpm run generate:vo -- --force');
+    process.exit(1);
+  }
+
+  console.log(
+    `[generate-vo-tts] Generating ${JOBS.length} system VO clips via Gemini TTS (${GEMINI_MODEL}, voice=${GEMINI_VOICE})...`,
+  );
+
   let ok = 0;
   let failed = 0;
 
-  for (const job of jobs) {
+  for (const job of JOBS) {
     const outPath = path.join(RAW_DIR, job.relPath);
-    if (fs.existsSync(outPath) && fs.statSync(outPath).size > 2000) {
+    if (!force && fs.existsSync(outPath) && fs.statSync(outPath).size > 2000) {
       ok += 1;
-      console.log(`[SKIP] ${job.relPath} (already exists)`);
+      console.log(`[SKIP] ${job.relPath} (already exists; use --force to overwrite)`);
       continue;
     }
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    let success = false;
+
     let lastErr = '';
+    let success = false;
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       try {
-        execFileSync(
-          EDGE_TTS_BIN,
-          [
-            '--voice',
-            job.voice,
-            '--rate=-6%',
-            '--text',
-            job.text,
-            '--write-media',
-            outPath,
-          ],
-          { stdio: 'pipe' },
-        );
+        await synthesizeToMp3(apiKey, job, outPath);
         success = true;
         break;
       } catch (err) {
         lastErr = (err as Error).message;
       }
     }
+
     if (success) {
       ok += 1;
       console.log(`[OK] ${job.relPath} ("${job.text}")`);
@@ -117,8 +225,9 @@ function main() {
     }
   }
 
-  console.log(`[generate-vo-tts] Done — ${ok}/${jobs.length} generated, ${failed} failed.`);
+  console.log(`[generate-vo-tts] Done — ${ok}/${JOBS.length} generated, ${failed} failed.`);
   if (failed > 0) process.exit(1);
+  console.log('[generate-vo-tts] Next step: pnpm run process:audio');
 }
 
-main();
+void main();
