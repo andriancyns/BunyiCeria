@@ -1,26 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Kucing">
-  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Ears -->
-        <path d="M58 112 L52 46 L108 76 Z" fill="#FB923C"/>
-        <path d="M198 112 L204 46 L148 76 Z" fill="#FB923C"/>
-        <path d="M68 98 L65 62 L94 79 Z" fill="#FBCFE8" stroke="none"/>
-        <path d="M188 98 L191 62 L162 79 Z" fill="#FBCFE8" stroke="none"/>
-        <!-- Face -->
-        <ellipse cx="128" cy="142" rx="80" ry="70" fill="#FDBA74"/>
-        <!-- Stripes -->
-        <path d="M116 74 L128 96 L140 74" fill="none" stroke="#EA580C" stroke-width="8"/>
-        <!-- Eyes -->
-        <circle cx="96" cy="134" r="11" fill="#1E293B" stroke="none"/>
-        <circle cx="92" cy="130" r="3.5" fill="#FFFFFF" stroke="none"/>
-        <circle cx="160" cy="134" r="11" fill="#1E293B" stroke="none"/>
-        <circle cx="156" cy="130" r="3.5" fill="#FFFFFF" stroke="none"/>
-        <!-- Nose & Mouth -->
-        <path d="M117 154 Q128 148 139 154 Q128 168 117 154 Z" fill="#F472B6" stroke-width="5"/>
-        <path d="M128 163 Q116 178 104 170 M128 163 Q140 178 152 170" fill="none" stroke-width="6"/>
-        <!-- Whiskers -->
-        <path d="M40 144 L76 150 M38 164 L76 162 M216 144 L180 150 M218 164 L180 162" fill="none" stroke-width="6"/>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="74" ry="13" fill="#D97706" fill-opacity="0.2" stroke="none"/>
+        <path d="M54 114 L46 38 L112 76 Z" fill="#F97316"/>
+        <path d="M202 114 L210 38 L144 76 Z" fill="#F97316"/>
+        <path d="M66 99 L62 56 L95 77 Z" fill="#FBCFE8" stroke="none"/>
+        <path d="M190 99 L194 56 L161 77 Z" fill="#FBCFE8" stroke="none"/>
+        <ellipse cx="128" cy="144" rx="88" ry="74" fill="url(#g1)"/>
+        <ellipse cx="128" cy="172" rx="58" ry="38" fill="#FFF7ED" fill-opacity="0.6" stroke="none"/>
+        <path d="M114 72 L128 96 L142 72" fill="none" stroke="#C2410C" stroke-width="7.5"/>
+        <circle cx="94" cy="136" r="13" fill="#3B2314" stroke="none"/>
+        <circle cx="89" cy="131" r="4.5" fill="#FFFFFF" stroke="none"/>
+        <circle cx="162" cy="136" r="13" fill="#3B2314" stroke="none"/>
+        <circle cx="157" cy="131" r="4.5" fill="#FFFFFF" stroke="none"/>
+        <ellipse cx="72" cy="158" rx="15" ry="9" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <ellipse cx="184" cy="158" rx="15" ry="9" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <path d="M115 154 Q128 148 141 154 Q128 168 115 154 Z" fill="#FB7185" stroke-width="5"/>
+        <path d="M128 163 Q114 180 100 170 M128 163 Q142 180 156 170" fill="none" stroke-width="6"/>
+        <path d="M28 146 L70 152 M26 168 L70 164 M228 146 L186 152 M230 168 L186 164" fill="none" stroke-width="6"/>
+        <path d="M84 92 Q108 78 130 82" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="6"/>
         
   </g>
 </svg>

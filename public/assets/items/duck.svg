@@ -1,20 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Bebek">
-  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Body -->
-        <path d="M46 154 C48 118 88 122 116 122 L176 126 C204 128 212 162 192 186 C168 212 82 212 58 186 C48 176 46 164 46 154 Z" fill="#FDE047"/>
-        <!-- Head -->
-        <circle cx="148" cy="92" r="46" fill="#FDE047"/>
-        <!-- Beak -->
-        <path d="M188 86 Q226 88 222 104 Q218 118 184 110 Z" fill="#F97316"/>
-        <!-- Eye -->
-        <circle cx="160" cy="84" r="8" fill="#1E293B" stroke="none"/>
-        <circle cx="158" cy="81" r="2.8" fill="#FFFFFF" stroke="none"/>
-        <!-- Wing -->
-        <path d="M84 148 Q128 192 160 156 Q128 138 84 148 Z" fill="#FACC15"/>
-        <!-- Water ripple -->
-        <path d="M36 206 Q72 194 108 206 T180 206 T220 206" fill="none" stroke="#38BDF8" stroke-width="8"/>
+  <defs>
+    <linearGradient id="duckGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="80" ry="13" fill="#0284C7" fill-opacity="0.22" stroke="none"/>
+        <path d="M38 158 C40 118 86 122 116 122 L182 126 C214 128 220 166 198 192 C172 220 78 220 52 192 C40 180 38 168 38 158 Z" fill="url(#duckGrad)"/>
+        <circle cx="150" cy="90" r="50" fill="url(#duckGrad)"/>
+        <path d="M192 84 Q236 86 232 104 Q226 120 188 112 Z" fill="#F97316"/>
+        <ellipse cx="150" cy="106" rx="11" ry="7" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <circle cx="164" cy="82" r="10" fill="#3B2314" stroke="none"/>
+        <circle cx="161" cy="78" r="3.5" fill="#FFFFFF" stroke="none"/>
+        <path d="M78 150 Q128 200 166 158 Q130 138 78 150 Z" fill="#FACC15"/>
+        <path d="M126 56 Q146 46 168 54" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="6"/>
+        <path d="M26 214 Q64 200 102 214 T178 214 T230 214" fill="none" stroke="#38BDF8" stroke-width="9"/>
         
   </g>
 </svg>

@@ -1,16 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ombak Pantai">
-  <circle cx="128" cy="128" r="110" fill="#D1FAE5"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Warm sun -->
-        <circle cx="176" cy="76" r="26" fill="#FDE047"/>
+  <defs>
+    <linearGradient id="owSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Warm sun & rays -->
+        <circle cx="178" cy="72" r="30" fill="url(#owSun)"/>
+        <path d="M178 28 L178 18 M222 72 L232 72 M210 40 L218 32" stroke="#F59E0B" stroke-width="6"/>
+        <!-- Seagull -->
+        <path d="M52 72 Q66 56 80 72 Q94 56 108 72" fill="none" stroke="#475569" stroke-width="6"/>
         <!-- Back wave -->
-        <path d="M28 144 Q64 112 100 144 T172 144 T228 144 L228 200 L28 200 Z" fill="#38BDF8"/>
+        <path d="M22 140 Q62 102 102 140 T182 140 T234 140 L234 202 L22 202 Z" fill="url(#wave1)"/>
         <!-- Front wave -->
-        <path d="M28 172 Q72 140 116 172 T204 172 L228 164 L228 204 Q128 228 28 204 Z" fill="#0284C7"/>
-        <!-- Foam highlights -->
-        <path d="M52 142 Q76 128 100 142 M138 142 Q162 128 186 142" fill="none" stroke="#FFFFFF" stroke-width="7"/>
-        <path d="M48 174 Q80 158 112 174" fill="none" stroke="#E0F2FE" stroke-width="7"/>
+        <path d="M22 172 Q70 136 118 172 T210 172 L234 162 L234 208 Q128 236 22 208 Z" fill="url(#wave2)"/>
+        <!-- Foam -->
+        <path d="M46 138 Q72 122 98 138 M140 138 Q166 122 192 138" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+        <path d="M44 174 Q78 156 112 174" fill="none" stroke="#E0F2FE" stroke-width="8"/>
         
   </g>
 </svg>

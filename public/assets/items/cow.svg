@@ -1,27 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Sapi">
-  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Horns -->
-        <path d="M78 76 Q64 46 88 58 Z" fill="#FDE68A"/>
-        <path d="M178 76 Q192 46 168 58 Z" fill="#FDE68A"/>
-        <!-- Ears -->
-        <ellipse cx="52" cy="112" rx="28" ry="16" transform="rotate(-15 52 112)" fill="#FFFFFF"/>
-        <ellipse cx="204" cy="112" rx="28" ry="16" transform="rotate(15 204 112)" fill="#FFFFFF"/>
-        <!-- Head -->
-        <rect x="64" y="68" width="128" height="128" rx="52" fill="#FFFFFF"/>
-        <!-- Black spots -->
-        <ellipse cx="92" cy="98" rx="26" ry="22" fill="#334155" stroke="none"/>
-        <ellipse cx="166" cy="106" rx="18" ry="20" fill="#334155" stroke="none"/>
-        <!-- Eyes -->
-        <circle cx="98" cy="126" r="9" fill="#1E293B" stroke="none"/>
-        <circle cx="95" cy="123" r="3" fill="#FFFFFF" stroke="none"/>
-        <circle cx="158" cy="126" r="9" fill="#1E293B" stroke="none"/>
-        <circle cx="155" cy="123" r="3" fill="#FFFFFF" stroke="none"/>
-        <!-- Pink snout -->
-        <ellipse cx="128" cy="168" rx="54" ry="34" fill="#FBCFE8"/>
-        <ellipse cx="106" cy="164" rx="7" ry="10" fill="#9D174D" stroke="none"/>
-        <ellipse cx="150" cy="164" rx="7" ry="10" fill="#9D174D" stroke="none"/>
+  <defs>
+    <linearGradient id="snout" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#F9A8D4"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="74" ry="13" fill="#B45309" fill-opacity="0.2" stroke="none"/>
+        <path d="M74 74 Q56 38 88 52 Z" fill="#FDE68A"/>
+        <path d="M182 74 Q200 38 168 52 Z" fill="#FDE68A"/>
+        <ellipse cx="46" cy="112" rx="30" ry="17" transform="rotate(-16 46 112)" fill="#FFFFFF"/>
+        <ellipse cx="210" cy="112" rx="30" ry="17" transform="rotate(16 210 112)" fill="#FFFFFF"/>
+        <rect x="58" y="62" width="140" height="142" rx="58" fill="#FFFDF9"/>
+        <ellipse cx="96" cy="96" rx="22" ry="18" fill="#57534E" stroke="none"/>
+        <ellipse cx="164" cy="106" rx="16" ry="17" fill="#57534E" stroke="none"/>
+        <circle cx="96" cy="128" r="11" fill="#3B2314" stroke="none"/>
+        <circle cx="92" cy="124" r="3.8" fill="#FFFFFF" stroke="none"/>
+        <circle cx="160" cy="128" r="11" fill="#3B2314" stroke="none"/>
+        <circle cx="156" cy="124" r="3.8" fill="#FFFFFF" stroke="none"/>
+        <ellipse cx="128" cy="174" rx="60" ry="38" fill="url(#snout)"/>
+        <ellipse cx="104" cy="168" rx="8" ry="12" fill="#9D174D" stroke="none"/>
+        <ellipse cx="152" cy="168" rx="8" ry="12" fill="#9D174D" stroke="none"/>
+        <path d="M112 192 Q128 202 144 192" fill="none" stroke="#9D174D" stroke-width="5"/>
         
   </g>
 </svg>

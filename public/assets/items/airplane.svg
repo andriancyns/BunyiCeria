@@ -1,21 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Pesawat">
-  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Tail -->
-        <path d="M52 132 L40 82 L76 112 Z" fill="#F97316"/>
-        <!-- Back wing -->
-        <path d="M126 118 L158 66 L186 72 L156 122 Z" fill="#38BDF8"/>
-        <!-- Fuselage -->
-        <path d="M40 132 Q112 104 206 112 Q226 116 226 128 Q226 142 204 148 Q112 162 44 148 Z" fill="#FFFFFF"/>
-        <!-- Windows -->
-        <circle cx="118" cy="126" r="7" fill="#38BDF8" stroke-width="4"/>
-        <circle cx="144" cy="124" r="7" fill="#38BDF8" stroke-width="4"/>
-        <circle cx="170" cy="124" r="7" fill="#38BDF8" stroke-width="4"/>
-        <!-- Front wing -->
-        <path d="M108 140 L152 198 L182 194 L144 138 Z" fill="#0EA5E9"/>
-        <!-- Stripe -->
-        <path d="M196 116 L218 122 L214 138 L196 138 Z" fill="#F97316" stroke="none"/>
+  <defs>
+    <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Puffy clouds -->
+        <circle cx="64" cy="196" r="20" fill="#FFFFFF" stroke="none" fill-opacity="0.8"/>
+        <circle cx="88" cy="192" r="24" fill="#FFFFFF" stroke="none" fill-opacity="0.8"/>
+        <circle cx="114" cy="198" r="18" fill="#FFFFFF" stroke="none" fill-opacity="0.8"/>
+        <!-- Plane -->
+        <path d="M46 130 L34 72 L76 108 Z" fill="#F97316"/>
+        <path d="M124 114 L162 56 L194 64 L160 120 Z" fill="#38BDF8"/>
+        <path d="M34 130 Q112 96 212 108 Q234 114 234 128 Q234 146 210 154 Q112 170 38 152 Z" fill="url(#planeBody)"/>
+        <circle cx="114" cy="126" r="8" fill="#38BDF8" stroke-width="4.5"/>
+        <circle cx="142" cy="123" r="8" fill="#38BDF8" stroke-width="4.5"/>
+        <circle cx="170" cy="123" r="8" fill="#38BDF8" stroke-width="4.5"/>
+        <path d="M104 142 L152 208 L186 202 L144 138 Z" fill="url(#wing)"/>
+        <path d="M200 112 L226 120 L220 140 L198 140 Z" fill="#FB923C" stroke="none"/>
+        <path d="M72 122 Q132 108 188 112" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.7"/>
         
   </g>
 </svg>

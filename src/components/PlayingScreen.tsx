@@ -12,6 +12,7 @@ import {
   SpeakerIcon,
   StarIcon,
 } from './Icons.tsx';
+import { StorybookBackdrop } from './StorybookBackdrop.tsx';
 
 interface PlayingScreenProps {
   catalog: Catalog;
@@ -24,6 +25,12 @@ interface PlayingScreenProps {
   onReplaySpeaker: () => void;
   onTapCard: (cardId: string) => void;
 }
+
+const CAT_BG_CLASS: Record<string, string> = {
+  animals: 'cat-bg-animals',
+  vehicles: 'cat-bg-vehicles',
+  home_nature: 'cat-bg-home_nature',
+};
 
 export const PlayingScreen: React.FC<PlayingScreenProps> = ({
   catalog,
@@ -63,30 +70,26 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     if (!pointerGuardRef.current.claim(e.pointerId)) return;
     if (inputLocked || question.dimmedCardIds.includes(cardId)) return;
-    // Trigger immediately on pointerdown isn't ideal for keyboard, keep click handler unified
-    void cardId;
   };
 
   const handleCardPointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
     pointerGuardRef.current.release(e.pointerId);
   };
 
-  const handleCardPointerLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
-    pointerGuardRef.current.release(e.pointerId);
-  };
-
   const gridClass = question.optionIds.length === 3 ? 'cards-grid-3' : 'cards-grid-2';
 
   return (
-    <main className="game-surface relative flex min-h-dvh w-full flex-col items-center px-3 py-2 sm:px-6 sm:py-4">
-      {/* Header: Home, 5 Progress Stars, Spacer */}
-      <header className="flex w-full max-w-5xl items-center justify-between gap-2">
+    <main className="game-surface relative flex min-h-dvh w-full flex-col items-center px-4 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-4">
+      <StorybookBackdrop variant="play" />
+
+      {/* Header: Home pill, sculpted Star Tray, balanced spacer */}
+      <header className="relative z-10 flex w-full max-w-5xl items-center justify-between gap-2">
         <button
           type="button"
           data-testid="btn-home"
           aria-label={language === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
           onClick={onHome}
-          className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl border-4 border-slate-800 bg-white shadow-[0_6px_0_#CBD5E1] transition-transform active:translate-y-1 active:shadow-[0_2px_0_#CBD5E1]"
+          className="toy-pill-nav flex h-24 w-24 shrink-0 items-center justify-center rounded-[2rem]"
         >
           <HomeIcon className="h-12 w-12" />
         </button>
@@ -94,7 +97,7 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
         <div
           data-testid="progress-stars"
           aria-label={`${completedStars} / ${GAME_CONFIG.ROUND_LENGTH}`}
-          className="flex items-center justify-center gap-1 rounded-full border-4 border-amber-200 bg-white/90 px-3 py-2 shadow-sm sm:gap-2 sm:px-5"
+          className="star-tray flex items-center justify-center gap-1 rounded-full px-3.5 py-2.5 sm:gap-2.5 sm:px-6"
         >
           {Array.from({ length: GAME_CONFIG.ROUND_LENGTH }, (_, idx) => (
             <StarIcon
@@ -108,25 +111,47 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
         <div className="hidden h-24 w-24 shrink-0 sm:block" aria-hidden="true" />
       </header>
 
-      {/* Big Speaker Replay Button */}
-      <section className="flex w-full flex-col items-center justify-center py-3 sm:py-5 landscape:py-2">
-        <button
-          type="button"
-          data-testid="btn-speaker"
-          aria-label={language === 'id' ? 'Putar ulang suara' : 'Replay sound'}
-          onClick={handleSpeakerClick}
-          className={`flex h-28 w-28 items-center justify-center rounded-full border-4 border-slate-800 bg-amber-400 shadow-[0_8px_0_#D97706] transition-transform active:translate-y-1 sm:h-32 sm:w-32 ${
-            isWaiting ? 'anim-speaker-pulse' : ''
-          }`}
-        >
-          <SpeakerIcon className="h-16 w-16 sm:h-20 sm:w-20" playing={isPlayingAudio} />
-        </button>
+      {/* Big Living Speaker Orb with sound ripple rings */}
+      <section className="relative z-10 flex w-full flex-col items-center justify-center py-4 sm:py-5 landscape:py-2">
+        <div className="relative flex items-center justify-center">
+          {(isPlayingAudio || isWaiting) && (
+            <>
+              <span
+                className={`pointer-events-none absolute h-28 w-28 rounded-full border-4 sm:h-32 sm:w-32 ${
+                  isPlayingAudio
+                    ? 'anim-ripple border-amber-400/70'
+                    : 'anim-ripple border-amber-300/45'
+                }`}
+                aria-hidden="true"
+              />
+              {isPlayingAudio && (
+                <span
+                  className="anim-ripple pointer-events-none absolute h-28 w-28 rounded-full border-4 border-orange-300/60 sm:h-32 sm:w-32"
+                  style={{ animationDelay: '0.55s' }}
+                  aria-hidden="true"
+                />
+              )}
+            </>
+          )}
+
+          <button
+            type="button"
+            data-testid="btn-speaker"
+            aria-label={language === 'id' ? 'Putar ulang suara' : 'Replay sound'}
+            onClick={handleSpeakerClick}
+            className={`toy-speaker relative z-10 flex h-28 w-28 items-center justify-center rounded-full sm:h-32 sm:w-32 ${
+              isWaiting ? 'anim-speaker-breathe' : ''
+            }`}
+          >
+            <SpeakerIcon className="h-16 w-16 translate-x-0.5 sm:h-20 sm:w-20" playing={isPlayingAudio} />
+          </button>
+        </div>
       </section>
 
-      {/* Answer Cards Grid */}
-      <section className="flex w-full flex-1 flex-col items-center justify-center pb-4">
+      {/* Die-Cut Illustrated Answer Cards */}
+      <section className="relative z-10 flex w-full flex-1 flex-col items-center justify-center pb-4">
         <div className={gridClass}>
-          {question.optionIds.map((itemId) => {
+          {question.optionIds.map((itemId, idx) => {
             const item = itemMap.get(itemId);
             if (!item) return null;
             const category = categoryMap.get(item.categoryId);
@@ -143,6 +168,15 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                   : 'active';
 
             const disabled = isDimmed || inputLocked;
+            const bgClass = CAT_BG_CLASS[item.categoryId] ?? 'cat-bg-default';
+
+            const stateClass = isCorrect
+              ? 'toy-card-correct anim-bounce-celebrate z-10 bg-gradient-to-b from-emerald-50 to-emerald-100'
+              : isDimmed
+                ? 'toy-card-dimmed'
+                : isWiggling
+                  ? 'toy-card-wrong anim-wiggle'
+                  : 'toy-card';
 
             return (
               <button
@@ -156,7 +190,7 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                 onPointerDown={(e) => handleCardPointerDown(e, itemId)}
                 onPointerUp={handleCardPointerUp}
                 onPointerCancel={handleCardPointerUp}
-                onPointerLeave={handleCardPointerLeave}
+                onPointerLeave={handleCardPointerUp}
                 onClick={() => {
                   if (disabled) return;
                   onTapCard(itemId);
@@ -164,30 +198,29 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                 style={{
                   opacity: isDimmed ? GAME_CONFIG.DIMMED_OPACITY : 1,
                   transform: isDimmed ? `scale(${GAME_CONFIG.DIMMED_SCALE})` : undefined,
-                  borderColor: isCorrect ? '#16A34A' : '#1E293B',
-                  boxShadow: isCorrect
-                    ? '0 10px 0 #15803D'
-                    : isDimmed
-                      ? '0 3px 0 #CBD5E1'
-                      : `0 9px 0 ${category?.accentColor ?? '#CBD5E1'}`,
+                  animationDelay: !isCorrect && !isWiggling ? `${idx * 65}ms` : undefined,
                 }}
-                className={`relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[2rem] border-4 bg-white p-3 transition-[opacity,transform,border-color] duration-200 sm:p-5 ${
-                  isCorrect ? 'anim-bounce-celebrate z-10 bg-emerald-50' : ''
-                } ${isWiggling ? 'anim-wiggle' : ''} ${
-                  !disabled ? 'hover:scale-[1.02] active:translate-y-1' : 'cursor-default'
-                }`}
+                className={`relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[2.25rem] p-4 sm:p-6 ${bgClass} ${stateClass} ${
+                  !isCorrect && !isWiggling && !isDimmed ? 'anim-card-enter' : ''
+                } ${disabled ? 'cursor-default' : 'cursor-pointer'}`}
               >
+                {/* Soft inner halo behind illustration */}
+                <span
+                  className="pointer-events-none absolute inset-4 rounded-full bg-white/45 blur-xl"
+                  aria-hidden="true"
+                />
+
                 {isCorrect && <SparkleBurst />}
                 {isCorrect && (
-                  <span className="absolute right-3 top-3 z-20">
-                    <CheckBadgeIcon className="h-9 w-9 sm:h-10 sm:w-10" />
+                  <span className="absolute right-3.5 top-3.5 z-20 drop-shadow-md">
+                    <CheckBadgeIcon className="h-10 w-10 sm:h-11 sm:w-11" />
                   </span>
                 )}
 
                 {failedImages[item.image] ? (
                   <FallbackItemIcon
                     accentColor={category?.accentColor}
-                    className="h-3/4 w-3/4"
+                    className="relative z-10 h-3/4 w-3/4"
                   />
                 ) : (
                   <img
@@ -197,8 +230,8 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [item.image]: true }))
                     }
-                    className={`w-full object-contain ${
-                      isCorrect ? 'max-h-[76%]' : 'max-h-[90%]'
+                    className={`relative z-10 w-full object-contain drop-shadow-[0_10px_14px_rgba(74,46,27,0.16)] ${
+                      isCorrect ? 'max-h-[76%]' : 'max-h-[88%]'
                     }`}
                   />
                 )}
@@ -206,7 +239,7 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                 {isCorrect && (
                   <span
                     data-testid="correct-card-label"
-                    className="mt-1 rounded-full bg-white/90 px-3 py-0.5 text-base font-extrabold text-emerald-900 shadow-sm sm:text-lg"
+                    className="relative z-20 mt-2 rounded-full border-2 border-emerald-200 bg-white/95 px-4 py-0.5 text-base font-extrabold text-emerald-900 shadow-sm sm:text-lg"
                   >
                     {item.label[language]}
                   </span>

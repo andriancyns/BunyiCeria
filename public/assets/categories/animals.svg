@@ -1,14 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Hewan">
-  <circle cx="128" cy="128" r="110" fill="#FEF3C7"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Cute paw print -->
-        <ellipse cx="128" cy="154" rx="52" ry="42" fill="#FBBF24"/>
-        <ellipse cx="74" cy="106" rx="20" ry="25" transform="rotate(-18 74 106)" fill="#FBBF24"/>
-        <ellipse cx="110" cy="76" rx="19" ry="25" transform="rotate(-6 110 76)" fill="#FBBF24"/>
-        <ellipse cx="148" cy="76" rx="19" ry="25" transform="rotate(6 148 76)" fill="#FBBF24"/>
-        <ellipse cx="184" cy="106" rx="20" ry="25" transform="rotate(18 184 106)" fill="#FBBF24"/>
-        <ellipse cx="128" cy="156" rx="24" ry="18" fill="#FEF3C7" stroke="none"/>
+  <defs>
+    <linearGradient id="catFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="catEar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Soft shadow -->
+        <ellipse cx="128" cy="216" rx="68" ry="14" fill="#D97706" fill-opacity="0.22" stroke="none"/>
+        <!-- Cute kitty face emblem representing Animals -->
+        <path d="M58 112 L52 44 L112 78 Z" fill="url(#catEar)"/>
+        <path d="M198 112 L204 44 L144 78 Z" fill="url(#catEar)"/>
+        <path d="M69 98 L66 60 L96 79 Z" fill="#FBCFE8" stroke="none"/>
+        <path d="M187 98 L190 60 L160 79 Z" fill="#FBCFE8" stroke="none"/>
+        <ellipse cx="128" cy="142" rx="82" ry="70" fill="url(#catFace)"/>
+        <ellipse cx="128" cy="166" rx="54" ry="38" fill="#FFF7ED" stroke="none" fill-opacity="0.55"/>
+        <!-- Forehead stripes -->
+        <path d="M114 76 L128 96 L142 76" fill="none" stroke="#C2410C" stroke-width="7"/>
+        <!-- Glossy eyes -->
+        <circle cx="96" cy="134" r="12" fill="#3B2314" stroke="none"/>
+        <circle cx="92" cy="129" r="4.2" fill="#FFFFFF" stroke="none"/>
+        <circle cx="160" cy="134" r="12" fill="#3B2314" stroke="none"/>
+        <circle cx="156" cy="129" r="4.2" fill="#FFFFFF" stroke="none"/>
+        <!-- Rosy cheeks -->
+        <ellipse cx="76" cy="154" rx="14" ry="9" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <ellipse cx="180" cy="154" rx="14" ry="9" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <!-- Nose & Smile -->
+        <path d="M117 151 Q128 145 139 151 Q128 164 117 151 Z" fill="#FB7185" stroke-width="5"/>
+        <path d="M128 159 Q116 174 104 166 M128 159 Q140 174 152 166" fill="none" stroke-width="5.5"/>
+        <!-- Whiskers -->
+        <path d="M36 142 L74 148 M34 162 L74 160 M220 142 L182 148 M222 162 L182 160" fill="none" stroke-width="5.5"/>
+        <!-- Top highlight -->
+        <path d="M88 92 Q112 78 134 82" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="6"/>
         
   </g>
 </svg>

@@ -1,17 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mobil">
-  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <path d="M52 134 L72 80 Q78 66 96 66 L160 66 Q178 66 184 80 L204 134 Z" fill="#F87171"/>
-        <rect x="34" y="122" width="188" height="58" rx="22" fill="#EF4444"/>
-        <path d="M76 120 L88 86 Q92 80 102 80 L154 80 Q164 80 168 86 L180 120 Z" fill="#DBEAFE"/>
-        <line x1="128" y1="80" x2="128" y2="120" stroke-width="6"/>
-        <circle cx="82" cy="180" r="26" fill="#334155"/>
-        <circle cx="82" cy="180" r="11" fill="#F8FAFC" stroke="none"/>
-        <circle cx="174" cy="180" r="26" fill="#334155"/>
-        <circle cx="174" cy="180" r="11" fill="#F8FAFC" stroke="none"/>
-        <circle cx="52" cy="148" r="10" fill="#FDE047" stroke-width="5"/>
-        <circle cx="204" cy="148" r="10" fill="#FDE047" stroke-width="5"/>
+  <defs>
+    <linearGradient id="carTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="214" rx="92" ry="14" fill="#0369A1" fill-opacity="0.2" stroke="none"/>
+        <path d="M46 132 L68 74 Q76 58 98 58 L158 58 Q180 58 188 74 L210 132 Z" fill="url(#carTop)"/>
+        <path d="M72 124 L86 82 Q90 74 102 74 L154 74 Q166 74 170 82 L184 124 Z" fill="#E0F2FE"/>
+        <line x1="128" y1="74" x2="128" y2="124" stroke-width="6"/>
+        <path d="M98 82 L88 114" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="6"/>
+        <rect x="26" y="120" width="204" height="64" rx="28" fill="url(#carBody)"/>
+        <rect x="42" y="128" width="172" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.3" stroke="none"/>
+        <path d="M104 162 Q128 176 152 162" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>
+        <circle cx="52" cy="150" r="12" fill="#FEF08A" stroke-width="5"/>
+        <circle cx="204" cy="150" r="12" fill="#FEF08A" stroke-width="5"/>
+        <circle cx="78" cy="184" r="28" fill="#475569"/>
+        <circle cx="78" cy="184" r="13" fill="#F8FAFC" stroke="none"/>
+        <circle cx="178" cy="184" r="28" fill="#475569"/>
+        <circle cx="178" cy="184" r="13" fill="#F8FAFC" stroke="none"/>
         
   </g>
 </svg>

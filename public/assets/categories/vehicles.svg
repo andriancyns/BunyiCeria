@@ -1,17 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Kendaraan">
-  <circle cx="128" cy="128" r="110" fill="#E0F2FE"/>
-  <g stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    
-        <!-- Cheerful car icon -->
-        <path d="M52 142 L68 92 Q74 78 92 78 L164 78 Q182 78 188 92 L204 142 Z" fill="#38BDF8"/>
-        <rect x="38" y="128" width="180" height="50" rx="20" fill="#0EA5E9"/>
-        <path d="M76 126 L86 96 Q90 90 100 90 L156 90 Q166 90 170 96 L180 126 Z" fill="#E0F2FE"/>
-        <circle cx="84" cy="178" r="24" fill="#334155"/>
-        <circle cx="84" cy="178" r="10" fill="#F8FAFC" stroke="none"/>
-        <circle cx="172" cy="178" r="24" fill="#334155"/>
-        <circle cx="172" cy="178" r="10" fill="#F8FAFC" stroke="none"/>
-        <circle cx="58" cy="148" r="8" fill="#FDE047" stroke="none"/>
-        <circle cx="198" cy="148" r="8" fill="#FDE047" stroke="none"/>
+  <defs>
+    <linearGradient id="vehTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="vehBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="vehGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="212" rx="88" ry="15" fill="#0284C7" fill-opacity="0.22" stroke="none"/>
+        <!-- Roof -->
+        <path d="M52 132 L72 78 Q80 62 102 62 L154 62 Q176 62 184 78 L204 132 Z" fill="url(#vehTop)"/>
+        <!-- Windows -->
+        <path d="M74 126 L88 86 Q92 78 104 78 L152 78 Q164 78 168 86 L182 126 Z" fill="url(#vehGlass)"/>
+        <line x1="128" y1="78" x2="128" y2="126" stroke-width="6"/>
+        <path d="M96 86 L86 116" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="6"/>
+        <!-- Body -->
+        <rect x="28" y="122" width="200" height="62" rx="28" fill="url(#vehBody)"/>
+        <rect x="44" y="130" width="168" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.28" stroke="none"/>
+        <!-- Cute smile bumper -->
+        <path d="M104 162 Q128 176 152 162" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>
+        <!-- Headlights -->
+        <circle cx="54" cy="152" r="12" fill="#FEF08A" stroke-width="5"/>
+        <circle cx="202" cy="152" r="12" fill="#FEF08A" stroke-width="5"/>
+        <!-- Wheels -->
+        <circle cx="80" cy="184" r="28" fill="#475569"/>
+        <circle cx="80" cy="184" r="13" fill="#F8FAFC" stroke="none"/>
+        <circle cx="80" cy="184" r="6" fill="#94A3B8" stroke="none"/>
+        <circle cx="176" cy="184" r="28" fill="#475569"/>
+        <circle cx="176" cy="184" r="13" fill="#F8FAFC" stroke="none"/>
+        <circle cx="176" cy="184" r="6" fill="#94A3B8" stroke="none"/>
+        <!-- Motion sparkles -->
+        <path d="M22 104 L38 104 M16 118 L30 118" stroke="#38BDF8" stroke-width="6"/>
         
   </g>
 </svg>
