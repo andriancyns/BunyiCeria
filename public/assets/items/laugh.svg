@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Tertawa">
+  <defs>
+    <linearGradient id="happyFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="70" ry="12" fill="#E11D48" fill-opacity="0.16" stroke="none"/>
+        <circle cx="128" cy="128" r="82" fill="url(#happyFace)"/>
+        <!-- Happy squinted eyes -->
+        <path d="M78 112 Q94 94 110 112" fill="none" stroke-width="8"/>
+        <path d="M146 112 Q162 94 178 112" fill="none" stroke-width="8"/>
+        <!-- Rosy cheeks -->
+        <ellipse cx="74" cy="136" rx="15" ry="9" fill="#FB7185" fill-opacity="0.5" stroke="none"/>
+        <ellipse cx="182" cy="136" rx="15" ry="9" fill="#FB7185" fill-opacity="0.5" stroke="none"/>
+        <!-- Big laughing mouth -->
+        <path d="M84 140 Q128 202 172 140 Z" fill="#E11D48"/>
+        <path d="M98 144 L158 144" stroke="#FFFFFF" stroke-width="8"/>
+        <!-- Joy tears -->
+        <path d="M46 122 Q30 140 46 146 Q62 140 46 122 Z" fill="#38BDF8" stroke-width="4.5"/>
+        <path d="M210 122 Q194 140 210 146 Q226 140 210 122 Z" fill="#38BDF8" stroke-width="4.5"/>
+        
+  </g>
+</svg>

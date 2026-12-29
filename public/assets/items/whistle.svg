@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Siul">
+  <defs>
+    <linearGradient id="whisFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="70" ry="12" fill="#E11D48" fill-opacity="0.16" stroke="none"/>
+        <circle cx="118" cy="132" r="78" fill="url(#whisFace)"/>
+        <!-- Happy closed eyes -->
+        <path d="M76 114 Q92 102 108 114" fill="none" stroke-width="7"/>
+        <path d="M128 114 Q144 102 160 114" fill="none" stroke-width="7"/>
+        <!-- Cheeks -->
+        <ellipse cx="74" cy="142" rx="13" ry="8" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <ellipse cx="164" cy="142" rx="13" ry="8" fill="#FB7185" fill-opacity="0.45" stroke="none"/>
+        <!-- Puckered whistle mouth -->
+        <circle cx="136" cy="162" r="12" fill="#FB7185"/>
+        <!-- Floating musical notes -->
+        <path d="M200 100 L200 66 L226 58 L226 92" fill="none" stroke="#0EA5E9" stroke-width="6"/>
+        <circle cx="192" cy="100" r="8" fill="#0EA5E9" stroke="none"/>
+        <circle cx="218" cy="92" r="8" fill="#0EA5E9" stroke="none"/>
+        <circle cx="214" cy="140" r="6" fill="#F43F5E" stroke="none"/>
+        <path d="M220 140 L220 118" stroke="#F43F5E" stroke-width="5"/>
+        
+  </g>
+</svg>

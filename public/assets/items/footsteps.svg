@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Langkah Kaki">
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Trail dots -->
+        <circle cx="62" cy="212" r="7" fill="#FB7185" stroke="none" fill-opacity="0.5"/>
+        <circle cx="194" cy="176" r="7" fill="#38BDF8" stroke="none" fill-opacity="0.5"/>
+        <!-- Left shoe print -->
+        <g transform="rotate(-14 86 122)">
+          <ellipse cx="86" cy="106" rx="34" ry="48" fill="#FB7185"/>
+          <ellipse cx="86" cy="178" rx="26" ry="28" fill="#FB7185"/>
+          <ellipse cx="86" cy="106" rx="18" ry="26" fill="#FFFFFF" fill-opacity="0.35" stroke="none"/>
+        </g>
+        <!-- Right shoe print -->
+        <g transform="rotate(14 170 96)">
+          <ellipse cx="170" cy="80" rx="34" ry="48" fill="#38BDF8"/>
+          <ellipse cx="170" cy="152" rx="26" ry="28" fill="#38BDF8"/>
+          <ellipse cx="170" cy="80" rx="18" ry="26" fill="#FFFFFF" fill-opacity="0.35" stroke="none"/>
+        </g>
+        
+  </g>
+</svg>

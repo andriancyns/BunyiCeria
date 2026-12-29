@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Bersin">
+  <defs>
+    <linearGradient id="sneezeFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="222" rx="70" ry="12" fill="#E11D48" fill-opacity="0.16" stroke="none"/>
+        <circle cx="128" cy="128" r="82" fill="url(#sneezeFace)"/>
+        <!-- Squinted eyes -->
+        <path d="M78 102 L106 116 L78 126" fill="none" stroke-width="7.5"/>
+        <path d="M178 102 L150 116 L178 126" fill="none" stroke-width="7.5"/>
+        <!-- Rosy nose -->
+        <ellipse cx="128" cy="134" rx="14" ry="10" fill="#FB7185" stroke-width="5"/>
+        <!-- Cute tissue puff -->
+        <path d="M84 158 Q128 142 172 158 L184 206 Q128 218 72 206 Z" fill="#FFFFFF"/>
+        <!-- Little puff clouds -->
+        <circle cx="204" cy="164" r="10" fill="#E0F2FE" stroke-width="4.5"/>
+        <circle cx="226" cy="148" r="8" fill="#E0F2FE" stroke-width="4.5"/>
+        
+  </g>
+</svg>

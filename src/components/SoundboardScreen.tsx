@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { pickItemSfx, type AudioClip, type Catalog, type Language } from '../core/catalogSchema.ts';
+import { getCategoryBgClass } from '../config/categoryTheme.ts';
 import { audioController } from '../services/audioController.ts';
 import { FallbackItemIcon, HomeIcon } from './Icons.tsx';
 import { StorybookBackdrop } from './StorybookBackdrop.tsx';
@@ -10,12 +11,6 @@ interface SoundboardScreenProps {
   voEnabled: boolean;
   onBackHome: () => void;
 }
-
-const CAT_BG_CLASS: Record<string, string> = {
-  animals: 'cat-bg-animals',
-  vehicles: 'cat-bg-vehicles',
-  home_nature: 'cat-bg-home_nature',
-};
 
 export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
   catalog,
@@ -72,14 +67,14 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
           <HomeIcon className="h-10 w-10 sm:h-12 sm:w-12" />
         </button>
 
-        {/* Category icon filter pills */}
-        <div className="star-tray flex items-center gap-1.5 rounded-full p-1.5 sm:gap-2.5 sm:p-2">
+        {/* Scrollable category icon filter pills */}
+        <div className="star-tray flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1.5 sm:gap-2 sm:p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             aria-label={language === 'id' ? 'Semua' : 'All'}
             aria-pressed={filterCat === 'all'}
             onClick={() => setFilterCat('all')}
-            className={`flex h-12 w-12 items-center justify-center rounded-full border-2 text-lg font-extrabold transition sm:h-14 sm:w-14 ${
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-lg font-extrabold transition sm:h-13 sm:w-13 ${
               filterCat === 'all'
                 ? 'border-amber-500 bg-amber-100 text-[#92400E] shadow-xs'
                 : 'border-transparent bg-transparent text-[#7C5840]'
@@ -94,7 +89,7 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
               aria-label={cat.label[language]}
               aria-pressed={filterCat === cat.id}
               onClick={() => setFilterCat(cat.id)}
-              className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 transition sm:h-14 sm:w-14 ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition sm:h-13 sm:w-13 ${
                 cat.icon.endsWith('.webp') ? 'p-0' : 'p-1.5'
               } ${
                 filterCat === cat.id
@@ -113,10 +108,10 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
         </div>
       </header>
 
-      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-5">
+      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6">
         {items.map((item) => {
           const isActive = activeId === item.id;
-          const bgClass = CAT_BG_CLASS[item.categoryId] ?? 'cat-bg-default';
+          const bgClass = getCategoryBgClass(item.categoryId);
           return (
             <button
               key={item.id}

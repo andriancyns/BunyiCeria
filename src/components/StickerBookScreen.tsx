@@ -85,7 +85,7 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
         <div className="hidden h-24 w-24 shrink-0 sm:block" aria-hidden="true" />
       </header>
 
-      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-5">
+      <section className="relative z-10 grid w-full max-w-5xl grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6">
         {catalog.items.map((item) => {
           const unlocked = unlockedSet.has(item.id);
           const popping = popId === item.id;

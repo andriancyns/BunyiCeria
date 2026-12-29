@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Gajah">
+  <defs>
+    <linearGradient id="eleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4A2E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+        <ellipse cx="128" cy="224" rx="78" ry="12" fill="#475569" fill-opacity="0.18" stroke="none"/>
+        <!-- Big ears -->
+        <ellipse cx="52" cy="126" rx="38" ry="48" fill="url(#eleGrad)"/>
+        <ellipse cx="204" cy="126" rx="38" ry="48" fill="url(#eleGrad)"/>
+        <ellipse cx="56" cy="126" rx="22" ry="30" fill="#FBCFE8" stroke="none" fill-opacity="0.8"/>
+        <ellipse cx="200" cy="126" rx="22" ry="30" fill="#FBCFE8" stroke="none" fill-opacity="0.8"/>
+        <!-- Head -->
+        <circle cx="128" cy="126" r="68" fill="url(#eleGrad)"/>
+        <!-- Eyes -->
+        <circle cx="98" cy="116" r="10" fill="#3B2314" stroke="none"/>
+        <circle cx="95" cy="112" r="3.5" fill="#FFFFFF" stroke="none"/>
+        <circle cx="158" cy="116" r="10" fill="#3B2314" stroke="none"/>
+        <circle cx="155" cy="112" r="3.5" fill="#FFFFFF" stroke="none"/>
+        <!-- Cheeks -->
+        <ellipse cx="82" cy="138" rx="11" ry="7" fill="#FB7185" fill-opacity="0.38" stroke="none"/>
+        <ellipse cx="174" cy="138" rx="11" ry="7" fill="#FB7185" fill-opacity="0.38" stroke="none"/>
+        <!-- Happy Trunk -->
+        <path d="M110 144 Q110 206 144 212 Q170 214 170 194 Q170 180 156 184 Q146 186 146 144 Z" fill="url(#eleGrad)"/>
+        <path d="M118 164 L138 164 M118 180 L138 180" fill="none" stroke="#64748B" stroke-width="4.5"/>
+        <!-- Little tusks -->
+        <path d="M106 148 Q92 162 94 170 Q108 166 112 154 Z" fill="#FFFDF8" stroke-width="5"/>
+        <path d="M150 148 Q164 162 162 170 Q148 166 144 154 Z" fill="#FFFDF8" stroke-width="5"/>
+        
+  </g>
+</svg>

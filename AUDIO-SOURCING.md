@@ -1,16 +1,19 @@
 # Panduan Pengadaan & Normalisasi Audio Asli — BunyiCeria (M5)
 
 > [!TIP]
-> **Status Saat Ini:** **Seluruh 15 SFX item + 4 SFX sistem (`correct`, `wrong_soft`, `round_complete`, `ui_tap`) sudah diganti dengan rekaman asli** (`96 kbps`, `44100 Hz`, mono, `-16 LUFS`) menggunakan `pnpm run process:audio`.
+> **Status Saat Ini:** **Seluruh 36 SFX item + 4 SFX sistem (`correct`, `wrong_soft`, `round_complete`, `ui_tap`) sudah diganti dengan rekaman asli** (`64–96 kbps`, mono, `-16 LUFS`) menggunakan `pnpm run process:audio`.
 >
-> **36 slot VO** (`vo/id/*`, `vo/en/*`, `system/{id,en}/*`) masih berupa chime placeholder dan siap diganti rekaman suara manusia / neural TTS dengan menaruh file di `raw-audio/vo/{id,en}/` atau `raw-audio/system/{id,en}/`.
+> **78 slot VO** (`vo/id/*`, `vo/en/*`, `system/{id,en}/*`) sudah digenerate menggunakan neural TTS (`edge-tts`: `id-ID-GadisNeural` & `en-US-AnaNeural`).
 
-### Sumber SFX yang Terpasang (19/19)
-- **14 SFX item + 4 SFX sistem** dari [Mixkit](https://mixkit.co/free-sound-effects/) — *Mixkit Sound Effects Free License* (diizinkan gratis untuk aplikasi & game komersial/non-komersial tanpa atribusi wajib; tidak didistribusikan ulang sebagai pack mentah):
-  - `cat` (`93`, digandakan 2×), `dog` (`1`), `rooster` (`2470`), `cow` (`1747`)
-  - `car` (`719`), `train` (`1630`, `4.0–6.9s`), `airplane` (`1588`, `18.0–20.9s`), `motorcycle` (`2732`, `2.0–4.8s`), `ambulance` (`1644`, `6.0–8.8s`)
-  - `rain` (`2393`, `7.0–9.8s`), `doorbell` (`333`), `alarm_clock` (`1003`, `3.0–5.6s`), `telephone` (`1356`, `0.0–2.8s`), `ocean_waves` (`1195`, `21.0–23.9s`)
-  - `system/correct` (`952`), `system/wrong_soft` (`2876`), `system/round_complete` (`600`), `system/ui_tap` (`2357`)
+### Sumber SFX yang Terpasang (40/40)
+- **35 SFX item + 4 SFX sistem** dari [Mixkit](https://mixkit.co/free-sound-effects/) — *Mixkit Sound Effects Free License* (diizinkan gratis untuk aplikasi & game komersial/non-komersial tanpa atribusi wajib; tidak didistribusikan ulang sebagai pack mentah):
+  - **Hewan (`animals`)**: `cat` (`93`, digandakan 2×), `dog` (`1`), `rooster` (`2470`), `cow` (`1747`), `goat` (`1763`)
+  - **Hewan Liar (`wild_animals`)**: `lion` (`6`), `elephant` (`224`), `frog` (`1241`), `monkey` (`108`), `owl` (`2466`), `bird` (`17`)
+  - **Kendaraan (`vehicles`)**: `car` (`719`), `train` (`1630`, `4.0–6.9s`), `airplane` (`1588`, `18.0–20.9s`), `motorcycle` (`2732`, `2.0–4.8s`), `ambulance` (`1644`, `6.0–8.8s`), `ship` (`715`)
+  - **Rumah & Alam (`home_nature`)**: `rain` (`2393`, `7.0–9.8s`), `doorbell` (`333`), `alarm_clock` (`1003`, `3.0–5.6s`), `telephone` (`1356`, `0.0–2.8s`), `ocean_waves` (`1195`, `21.0–23.9s`), `thunder` (`2390`)
+  - **Alat Musik (`instruments`)**: `drum` (`488`), `guitar` (`2320`), `piano` (`473`), `trumpet` (`2293`), `bell` (`933`), `maracas` (`599`)
+  - **Tubuh & Ekspresi (`body_actions`)**: `laugh` (`2882`), `clap` (`478`), `sneeze` (`2209`), `whistle` (`616`), `footsteps` (`542`), `yawn` (`2268`)
+  - **Sistem**: `system/correct` (`952`), `system/wrong_soft` (`2876`), `system/round_complete` (`600`), `system/ui_tap` (`2357`)
 - **1 SFX item (`duck`)** dari [BigSoundBank](https://bigsoundbank.com/) (`#0276 Ducks`, `0.0–2.8s`) — lisensi **CC0 (Public Domain)**.
 
 ---

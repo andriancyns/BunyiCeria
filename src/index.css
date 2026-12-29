@@ -215,6 +215,11 @@ body,
   --card-lip: #e6a83a;
 }
 
+.cat-bg-wild_animals {
+  background: radial-gradient(circle at 50% 35%, #f7fee7 0%, #d9f99d 100%);
+  --card-lip: #65a30d;
+}
+
 .cat-bg-vehicles {
   background: radial-gradient(circle at 50% 35%, #f0faff 0%, #c8ecff 100%);
   --card-lip: #48a7dc;
@@ -223,6 +228,16 @@ body,
 .cat-bg-home_nature {
   background: radial-gradient(circle at 50% 35%, #f0fdf7 0%, #c2f5de 100%);
   --card-lip: #3eb98a;
+}
+
+.cat-bg-instruments {
+  background: radial-gradient(circle at 50% 35%, #faf5ff 0%, #e9d5ff 100%);
+  --card-lip: #a855f7;
+}
+
+.cat-bg-body_actions {
+  background: radial-gradient(circle at 50% 35%, #fff1f2 0%, #fecdd3 100%);
+  --card-lip: #fb7185;
 }
 
 .cat-bg-default {
