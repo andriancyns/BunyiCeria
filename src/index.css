@@ -26,6 +26,13 @@ body,
   overscroll-behavior: none;
 }
 
+.safe-screen {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+}
+
 .game-surface {
   user-select: none;
   -webkit-user-select: none;
@@ -204,8 +211,41 @@ body,
 
 @media (max-width: 380px) and (orientation: portrait) {
   .cards-grid-2 {
-    grid-template-columns: 1fr;
-    max-width: 18rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 24rem;
+  }
+
+  .cards-grid-3 {
+    gap: 0.75rem;
+    max-width: 24rem;
+  }
+
+  .cards-grid-3 > *:nth-child(3) {
+    width: calc(50% - 0.375rem);
+  }
+
+  .toy-card,
+  .toy-card-correct,
+  .toy-btn-hero,
+  .toy-speaker {
+    border-width: 4px;
+  }
+}
+
+@media (max-height: 680px) and (orientation: portrait) {
+  .cards-grid-2 {
+    gap: 0.75rem;
+    max-width: 22rem;
+  }
+
+  .cards-grid-3 {
+    gap: 0.65rem;
+    max-width: 19rem;
+  }
+
+  .cards-grid-3 > *:nth-child(3) {
+    width: calc(50% - 0.325rem);
   }
 }
 
