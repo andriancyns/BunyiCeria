@@ -57,6 +57,16 @@ class AudioController {
     }
   }
 
+  public nextSeqId(): number {
+    this.currentSeqId += 1;
+    this.stopActivePlayback();
+    return this.currentSeqId;
+  }
+
+  public getActiveSeqId(): number {
+    return this.currentSeqId;
+  }
+
   public stopAll(): void {
     this.currentSeqId += 1;
     this.stopActivePlayback();

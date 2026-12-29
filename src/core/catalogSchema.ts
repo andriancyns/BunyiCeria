@@ -56,10 +56,22 @@ export const CatalogItemSchema = z.object({
   label: LocalizedTextSchema,
   image: z.string().min(1).startsWith('/'),
   sfx: AudioClipSchema,
+  sfxVariants: z.array(AudioClipSchema).optional().default([]),
   vo: LocalizedAudioSchema,
   confusableWith: z.array(z.string().min(1)),
 });
 export type CatalogItem = z.infer<typeof CatalogItemSchema>;
+
+export function pickItemSfx(
+  item: CatalogItem,
+  rng: () => number = Math.random,
+): AudioClip {
+  const variants = item.sfxVariants;
+  if (!variants || variants.length === 0) return item.sfx;
+  const pool = [item.sfx, ...variants];
+  const idx = Math.floor(rng() * pool.length);
+  return pool[Math.min(Math.max(idx, 0), pool.length - 1)]!;
+}
 
 export const CatalogSchema = z.object({
   schemaVersion: z.string().min(1),
@@ -118,7 +130,10 @@ export function collectCatalogAssetPaths(catalog: Catalog): {
 } {
   const categories = catalog.categories.map((c) => c.icon);
   const items = catalog.items.map((i) => i.image);
-  const sfx = catalog.items.map((i) => i.sfx.src);
+  const sfx = catalog.items.flatMap((i) => [
+    i.sfx.src,
+    ...(i.sfxVariants?.map((v) => v.src) ?? []),
+  ]);
   const vo = catalog.items.flatMap((i) => [i.vo.id.src, i.vo.en.src]);
   const sys = catalog.systemAudio;
   const system = [

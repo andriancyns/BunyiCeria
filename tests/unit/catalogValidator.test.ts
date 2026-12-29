@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { validateCatalogOnDisk } from '../../scripts/validate-catalog.ts';
+import { pickItemSfx, type CatalogItem } from '../../src/core/catalogSchema.ts';
 
 const tempDirs: string[] = [];
 
@@ -118,5 +119,25 @@ describe('catalogValidator', () => {
     c.items[0]!.sfx.gain = 2.0;
     const res = validateCatalogOnDisk(makeTempCatalogFixture(c));
     expect(res.valid).toBe(false);
+  });
+
+  it('picks base sfx or variants via pickItemSfx', () => {
+    const item: CatalogItem = {
+      id: 'dog',
+      categoryId: 'animals',
+      label: { id: 'Anjing', en: 'Dog' },
+      image: '/assets/items/dog.webp',
+      sfx: { src: '/assets/audio/sfx/dog.mp3', gain: 1 },
+      sfxVariants: [
+        { src: '/assets/audio/sfx/dog_2.mp3', gain: 0.9 },
+      ],
+      vo: {
+        id: { src: '/assets/audio/vo/id/dog.mp3', gain: 1 },
+        en: { src: '/assets/audio/vo/en/dog.mp3', gain: 1 },
+      },
+      confusableWith: [],
+    };
+    expect(pickItemSfx(item, () => 0.1).src).toBe('/assets/audio/sfx/dog.mp3');
+    expect(pickItemSfx(item, () => 0.9).src).toBe('/assets/audio/sfx/dog_2.mp3');
   });
 });

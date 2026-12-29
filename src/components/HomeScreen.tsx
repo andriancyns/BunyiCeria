@@ -14,6 +14,7 @@ interface HomeScreenProps {
   onApplyUpdate: () => void;
   onSelectCategory: (categoryId: CategorySelection) => void;
   onOpenSoundboard: () => void;
+  onOpenSequenceMode: () => void;
   onOpenStickerBook: () => void;
   onParentGateStart: () => void;
   onParentGateCancel: () => void;
@@ -36,6 +37,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onApplyUpdate,
   onSelectCategory,
   onOpenSoundboard,
+  onOpenSequenceMode,
   onOpenStickerBook,
   onParentGateStart,
   onParentGateCancel,
@@ -149,8 +151,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           ))}
         </div>
 
-        {/* v1.1 Secondary Mode Pills: Soundboard & Sticker Book */}
-        <div className="mt-2 flex items-center justify-center gap-4">
+        {/* Secondary Mode Pills: Soundboard, Sequence Mode & Sticker Book */}
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <button
             type="button"
             data-testid="btn-soundboard"
@@ -162,6 +164,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <path d="M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm11-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM9 15V5l11-2v10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
             </svg>
             <span>{language === 'id' ? 'Suara Bebas' : 'Explore'}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="btn-sequence-mode"
+            aria-label={language === 'id' ? 'Tebak Urutan 2 Suara' : 'Two-Sound Sequence'}
+            onClick={onOpenSequenceMode}
+            className="toy-pill-nav flex items-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold text-[#4A2E1B] sm:text-base"
+          >
+            <span className="text-base font-extrabold text-emerald-600" aria-hidden="true">1→2</span>
+            <span>{language === 'id' ? 'Urutan' : 'Sequence'}</span>
           </button>
 
           <button

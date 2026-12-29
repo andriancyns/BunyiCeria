@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import type { AudioClip, Catalog, Language } from '../core/catalogSchema.ts';
+import { pickItemSfx, type AudioClip, type Catalog, type Language } from '../core/catalogSchema.ts';
 import { audioController } from '../services/audioController.ts';
 import { FallbackItemIcon, HomeIcon } from './Icons.tsx';
 import { StorybookBackdrop } from './StorybookBackdrop.tsx';
@@ -26,7 +26,7 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
   const [filterCat, setFilterCat] = useState<string>('all');
   const [activeId, setActiveId] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const seqRef = useRef(1000);
+  const seqRef = useRef<number>(0);
 
   const items =
     filterCat === 'all'
@@ -37,11 +37,11 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
     const item = catalog.items.find((i) => i.id === itemId);
     if (!item) return;
     audioController.unlock();
-    const seq = ++seqRef.current;
-    audioController.setActiveSeqId(seq);
+    const seq = audioController.nextSeqId();
+    seqRef.current = seq;
     setActiveId(itemId);
 
-    const clips: AudioClip[] = [item.sfx];
+    const clips: AudioClip[] = [pickItemSfx(item)];
     if (voEnabled) clips.push(item.vo[language]);
 
     void audioController.playSequence(clips, seq).then(() => {
@@ -50,8 +50,7 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
   };
 
   const handleHome = () => {
-    seqRef.current += 1;
-    audioController.stopAll();
+    seqRef.current = audioController.nextSeqId();
     onBackHome();
   };
 
@@ -95,13 +94,20 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
               aria-label={cat.label[language]}
               aria-pressed={filterCat === cat.id}
               onClick={() => setFilterCat(cat.id)}
-              className={`flex h-12 w-12 items-center justify-center rounded-full border-2 p-1.5 transition sm:h-14 sm:w-14 ${
+              className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 transition sm:h-14 sm:w-14 ${
+                cat.icon.endsWith('.webp') ? 'p-0' : 'p-1.5'
+              } ${
                 filterCat === cat.id
                   ? 'border-sky-500 bg-white shadow-xs scale-105'
                   : 'border-transparent opacity-75 hover:opacity-100'
               }`}
             >
-              <img src={cat.icon} alt="" className="h-full w-full object-contain" draggable={false} />
+              <img
+                src={cat.icon}
+                alt=""
+                className={`h-full w-full ${cat.icon.endsWith('.webp') ? 'object-cover' : 'object-contain'}`}
+                draggable={false}
+              />
             </button>
           ))}
         </div>
@@ -139,6 +145,13 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
                       ? 'h-full w-full object-cover'
                       : 'h-4/5 w-4/5 object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.14)]'
                   }
+                />
+              )}
+              {isActive && (
+                <span
+                  data-testid="soundboard-ripple"
+                  className="anim-ripple pointer-events-none absolute inset-2 rounded-[1.5rem] border-4 border-emerald-400/80"
+                  aria-hidden="true"
                 />
               )}
               {isActive && (

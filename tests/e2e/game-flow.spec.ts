@@ -190,4 +190,60 @@ test.describe('BunyiCeria E2E', () => {
     await page.getByTestId('btn-sticker-home').click();
     await expect(page.getByTestId('btn-play-mix')).toBeVisible();
   });
+
+  test('opens two-sound sequence mode, soundboard filter, and persists auto-replay + sticker reset', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'bunyiceria.stickers',
+        JSON.stringify({ version: 1, unlockedIds: ['cat', 'dog'] }),
+      );
+    });
+    await page.reload();
+    await expect(page.getByTestId('btn-sticker-book')).toContainText('2/15');
+
+    // Open two-sound sequence mode and return home
+    await page.getByTestId('btn-sequence-mode').click();
+    await expect(page.getByTestId('screen-sequence-mode')).toBeVisible();
+    await expect(page.locator('[data-testid^="sequence-card-"]')).toHaveCount(3);
+    await page.getByTestId('btn-sequence-home').click();
+    await expect(page.getByTestId('btn-play-mix')).toBeVisible();
+
+    // Soundboard filter & tap item
+    await page.getByTestId('btn-soundboard').click();
+    await page.getByTestId('soundboard-item-cat').click();
+    await page.getByTestId('btn-soundboard-home').click();
+
+    // Open Parent Area: toggle auto-replay & 2-step reset stickers
+    const gate = page.getByTestId('btn-parent-gate');
+    const box = (await gate.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(3250);
+    await page.mouse.up();
+
+    await expect(page.getByTestId('select-auto-replay-12s')).toBeVisible();
+    await page.getByTestId('select-auto-replay-12s').click();
+    await page.getByTestId('toggle-auto-replay').click();
+
+    await page.getByTestId('btn-reset-stickers').click();
+    await expect(page.getByTestId('btn-confirm-reset-stickers')).toBeVisible();
+    await page.getByTestId('btn-confirm-reset-stickers').click();
+    await page.getByTestId('btn-parent-close').click();
+
+    await expect(page.getByTestId('btn-sticker-book')).toContainText('0/15');
+    await page.reload();
+    await expect(page.getByTestId('btn-sticker-book')).toContainText('0/15');
+
+    // Verify auto-replay setting persisted
+    const gate2 = page.getByTestId('btn-parent-gate');
+    const box2 = (await gate2.boundingBox())!;
+    await page.mouse.move(box2.x + box2.width / 2, box2.y + box2.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(3250);
+    await page.mouse.up();
+    await expect(page.getByTestId('toggle-auto-replay')).toHaveAttribute('aria-checked', 'false');
+  });
 });
