@@ -1,9 +1,24 @@
 # Panduan Pengadaan & Normalisasi Audio Asli — BunyiCeria (M5)
 
-Saat ini `public/assets/audio/**` berisi file MP3 placeholder sintetis agar aplikasi, validasi katalog, dan PWA dapat diuji penuh. Untuk menggantinya dengan **suara asli ramah balita**, unduh file berlisensi **CC0 (Public Domain)** ke folder `raw-audio/` (di-gitignore agar file sumber mentah tidak memenuhi repo), lalu jalankan script normalisasi otomatis `ffmpeg`.
+> [!TIP]
+> **Status Saat Ini:** **Seluruh 15 SFX item + 4 SFX sistem (`correct`, `wrong_soft`, `round_complete`, `ui_tap`) sudah diganti dengan rekaman asli** (`96 kbps`, `44100 Hz`, mono, `-16 LUFS`) menggunakan `pnpm run process:audio`.
+>
+> **36 slot VO** (`vo/id/*`, `vo/en/*`, `system/{id,en}/*`) masih berupa chime placeholder dan siap diganti rekaman suara manusia / neural TTS dengan menaruh file di `raw-audio/vo/{id,en}/` atau `raw-audio/system/{id,en}/`.
+
+### Sumber SFX yang Terpasang (19/19)
+- **14 SFX item + 4 SFX sistem** dari [Mixkit](https://mixkit.co/free-sound-effects/) — *Mixkit Sound Effects Free License* (diizinkan gratis untuk aplikasi & game komersial/non-komersial tanpa atribusi wajib; tidak didistribusikan ulang sebagai pack mentah):
+  - `cat` (`93`, digandakan 2×), `dog` (`1`), `rooster` (`2470`), `cow` (`1747`)
+  - `car` (`719`), `train` (`1630`, `4.0–6.9s`), `airplane` (`1588`, `18.0–20.9s`), `motorcycle` (`2732`, `2.0–4.8s`), `ambulance` (`1644`, `6.0–8.8s`)
+  - `rain` (`2393`, `7.0–9.8s`), `doorbell` (`333`), `alarm_clock` (`1003`, `3.0–5.6s`), `telephone` (`1356`, `0.0–2.8s`), `ocean_waves` (`1195`, `21.0–23.9s`)
+  - `system/correct` (`952`), `system/wrong_soft` (`2876`), `system/round_complete` (`600`), `system/ui_tap` (`2357`)
+- **1 SFX item (`duck`)** dari [BigSoundBank](https://bigsoundbank.com/) (`#0276 Ducks`, `0.0–2.8s`) — lisensi **CC0 (Public Domain)**.
+
+---
+
+## Alternatif Sumber CC0 (Freesound & Kenney.nl)
 
 > [!NOTE]
-> Verifikasi ulang badge lisensi **Creative Commons 0 (CC0)** di setiap halaman Freesound sebelum mengunduh. Untuk mengunduh file asli di Freesound, diperlukan akun gratis Freesound.
+> Jika ingin mengganti salah satu SFX dengan pilihan lain dari Freesound, verifikasi ulang badge lisensi **Creative Commons 0 (CC0)** di setiap halaman. Untuk mengunduh file asli di Freesound, diperlukan akun gratis Freesound.
 
 ---
 
