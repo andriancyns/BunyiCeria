@@ -200,15 +200,19 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                   transform: isDimmed ? `scale(${GAME_CONFIG.DIMMED_SCALE})` : undefined,
                   animationDelay: !isCorrect && !isWiggling ? `${idx * 65}ms` : undefined,
                 }}
-                className={`relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[2.25rem] p-4 sm:p-6 ${bgClass} ${stateClass} ${
+                className={`relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[2.25rem] ${
+                  item.image.endsWith('.webp') ? 'p-0' : 'p-4 sm:p-6'
+                } ${bgClass} ${stateClass} ${
                   !isCorrect && !isWiggling && !isDimmed ? 'anim-card-enter' : ''
                 } ${disabled ? 'cursor-default' : 'cursor-pointer'}`}
               >
-                {/* Soft inner halo behind illustration */}
-                <span
-                  className="pointer-events-none absolute inset-4 rounded-full bg-white/45 blur-xl"
-                  aria-hidden="true"
-                />
+                {/* Soft inner halo behind SVG illustration */}
+                {!item.image.endsWith('.webp') && (
+                  <span
+                    className="pointer-events-none absolute inset-4 rounded-full bg-white/45 blur-xl"
+                    aria-hidden="true"
+                  />
+                )}
 
                 {isCorrect && <SparkleBurst />}
                 {isCorrect && (
@@ -230,16 +234,22 @@ export const PlayingScreen: React.FC<PlayingScreenProps> = ({
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [item.image]: true }))
                     }
-                    className={`relative z-10 w-full object-contain drop-shadow-[0_10px_14px_rgba(74,46,27,0.16)] ${
-                      isCorrect ? 'max-h-[76%]' : 'max-h-[88%]'
-                    }`}
+                    className={
+                      item.image.endsWith('.webp')
+                        ? 'relative z-10 h-full w-full object-cover'
+                        : `relative z-10 w-full object-contain drop-shadow-[0_10px_14px_rgba(74,46,27,0.16)] ${
+                            isCorrect ? 'max-h-[76%]' : 'max-h-[88%]'
+                          }`
+                    }
                   />
                 )}
 
                 {isCorrect && (
                   <span
                     data-testid="correct-card-label"
-                    className="relative z-20 mt-2 rounded-full border-2 border-emerald-200 bg-white/95 px-4 py-0.5 text-base font-extrabold text-emerald-900 shadow-sm sm:text-lg"
+                    className={`${
+                      item.image.endsWith('.webp') ? 'absolute bottom-3.5' : 'relative mt-2'
+                    } z-20 rounded-full border-2 border-emerald-200 bg-white/95 px-4 py-0.5 text-base font-extrabold text-emerald-900 shadow-sm sm:text-lg`}
                   >
                     {item.label[language]}
                   </span>

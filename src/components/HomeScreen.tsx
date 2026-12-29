@@ -106,11 +106,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             {categories.map((cat) => (
               <span
                 key={cat.id}
-                className={`flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white p-1 shadow-sm sm:h-14 sm:w-14 ${
-                  CAT_BG_CLASS[cat.id] ?? 'cat-bg-default'
-                }`}
+                className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-[3px] border-white shadow-sm sm:h-14 sm:w-14 ${
+                  cat.icon.endsWith('.webp') ? 'p-0' : 'p-1'
+                } ${CAT_BG_CLASS[cat.id] ?? 'cat-bg-default'}`}
               >
-                <img src={cat.icon} alt="" className="h-full w-full object-contain" draggable={false} />
+                <img
+                  src={cat.icon}
+                  alt=""
+                  className={`h-full w-full ${cat.icon.endsWith('.webp') ? 'object-cover' : 'object-contain'}`}
+                  draggable={false}
+                />
               </span>
             ))}
           </span>
@@ -126,15 +131,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               aria-label={cat.label[language]}
               onClick={() => onSelectCategory(cat.id)}
               style={{ animationDelay: `${idx * 70}ms` }}
-              className={`toy-card anim-card-enter flex aspect-square min-h-[100px] w-full items-center justify-center rounded-[2rem] p-3 sm:rounded-[2.5rem] sm:p-5 ${
-                CAT_BG_CLASS[cat.id] ?? 'cat-bg-default'
-              }`}
+              className={`toy-card anim-card-enter flex aspect-square min-h-[100px] w-full items-center justify-center overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] ${
+                cat.icon.endsWith('.webp') ? 'p-0' : 'p-3 sm:p-5'
+              } ${CAT_BG_CLASS[cat.id] ?? 'cat-bg-default'}`}
             >
               <img
                 src={cat.icon}
                 alt=""
                 draggable={false}
-                className="h-full w-full object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.14)]"
+                className={`h-full w-full ${
+                  cat.icon.endsWith('.webp')
+                    ? 'object-cover'
+                    : 'object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.14)]'
+                }`}
               />
             </button>
           ))}

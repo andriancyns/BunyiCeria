@@ -22,19 +22,19 @@
     {
       "id": "animals",
       "label": { "id": "Hewan", "en": "Animals" },
-      "icon": "/assets/categories/animals.svg",
+      "icon": "/assets/items/cat.webp",
       "accentColor": "#F59E0B"
     },
     {
       "id": "vehicles",
       "label": { "id": "Kendaraan", "en": "Vehicles" },
-      "icon": "/assets/categories/vehicles.svg",
+      "icon": "/assets/items/car.webp",
       "accentColor": "#0EA5E9"
     },
     {
       "id": "home_nature",
       "label": { "id": "Rumah & Alam", "en": "Home & Nature" },
-      "icon": "/assets/categories/home_nature.svg",
+      "icon": "/assets/items/rain.webp",
       "accentColor": "#10B981"
     }
   ],
@@ -43,7 +43,7 @@
       "id": "cat",
       "categoryId": "animals",
       "label": { "id": "Kucing", "en": "Cat" },
-      "image": "/assets/items/cat.svg",
+      "image": "/assets/items/cat.webp",
       "sfx": { "src": "/assets/audio/sfx/cat.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/cat.mp3", "gain": 1.0 },
@@ -55,7 +55,7 @@
       "id": "dog",
       "categoryId": "animals",
       "label": { "id": "Anjing", "en": "Dog" },
-      "image": "/assets/items/dog.svg",
+      "image": "/assets/items/dog.webp",
       "sfx": { "src": "/assets/audio/sfx/dog.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/dog.mp3", "gain": 1.0 },
@@ -67,7 +67,7 @@
       "id": "rooster",
       "categoryId": "animals",
       "label": { "id": "Ayam", "en": "Rooster" },
-      "image": "/assets/items/rooster.svg",
+      "image": "/assets/items/rooster.webp",
       "sfx": { "src": "/assets/audio/sfx/rooster.mp3", "gain": 0.88 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/rooster.mp3", "gain": 1.0 },
@@ -79,7 +79,7 @@
       "id": "cow",
       "categoryId": "animals",
       "label": { "id": "Sapi", "en": "Cow" },
-      "image": "/assets/items/cow.svg",
+      "image": "/assets/items/cow.webp",
       "sfx": { "src": "/assets/audio/sfx/cow.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/cow.mp3", "gain": 1.0 },
@@ -91,7 +91,7 @@
       "id": "duck",
       "categoryId": "animals",
       "label": { "id": "Bebek", "en": "Duck" },
-      "image": "/assets/items/duck.svg",
+      "image": "/assets/items/duck.webp",
       "sfx": { "src": "/assets/audio/sfx/duck.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/duck.mp3", "gain": 1.0 },
@@ -103,7 +103,7 @@
       "id": "car",
       "categoryId": "vehicles",
       "label": { "id": "Mobil", "en": "Car" },
-      "image": "/assets/items/car.svg",
+      "image": "/assets/items/car.webp",
       "sfx": { "src": "/assets/audio/sfx/car.mp3", "gain": 0.85 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/car.mp3", "gain": 1.0 },
@@ -115,7 +115,7 @@
       "id": "train",
       "categoryId": "vehicles",
       "label": { "id": "Kereta Api", "en": "Train" },
-      "image": "/assets/items/train.svg",
+      "image": "/assets/items/train.webp",
       "sfx": { "src": "/assets/audio/sfx/train.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/train.mp3", "gain": 1.0 },
@@ -163,7 +163,7 @@
       "id": "rain",
       "categoryId": "home_nature",
       "label": { "id": "Hujan", "en": "Rain" },
-      "image": "/assets/items/rain.svg",
+      "image": "/assets/items/rain.webp",
       "sfx": { "src": "/assets/audio/sfx/rain.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/rain.mp3", "gain": 1.0 },
@@ -175,7 +175,7 @@
       "id": "doorbell",
       "categoryId": "home_nature",
       "label": { "id": "Bel Pintu", "en": "Doorbell" },
-      "image": "/assets/items/doorbell.svg",
+      "image": "/assets/items/doorbell.webp",
       "sfx": { "src": "/assets/audio/sfx/doorbell.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/doorbell.mp3", "gain": 1.0 },
@@ -187,7 +187,7 @@
       "id": "alarm_clock",
       "categoryId": "home_nature",
       "label": { "id": "Jam Beker", "en": "Alarm Clock" },
-      "image": "/assets/items/alarm_clock.svg",
+      "image": "/assets/items/alarm_clock.webp",
       "sfx": { "src": "/assets/audio/sfx/alarm_clock.mp3", "gain": 0.75 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/alarm_clock.mp3", "gain": 1.0 },
@@ -199,7 +199,7 @@
       "id": "telephone",
       "categoryId": "home_nature",
       "label": { "id": "Telepon", "en": "Telephone" },
-      "image": "/assets/items/telephone.svg",
+      "image": "/assets/items/telephone.webp",
       "sfx": { "src": "/assets/audio/sfx/telephone.mp3", "gain": 0.8 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/telephone.mp3", "gain": 1.0 },
@@ -211,7 +211,7 @@
       "id": "ocean_waves",
       "categoryId": "home_nature",
       "label": { "id": "Ombak Pantai", "en": "Ocean Waves" },
-      "image": "/assets/items/ocean_waves.svg",
+      "image": "/assets/items/ocean_waves.webp",
       "sfx": { "src": "/assets/audio/sfx/ocean_waves.mp3", "gain": 1.0 },
       "vo": {
         "id": { "src": "/assets/audio/vo/id/ocean_waves.mp3", "gain": 1.0 },

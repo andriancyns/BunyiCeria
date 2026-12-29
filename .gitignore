@@ -20,6 +20,9 @@ coverage/
 # Local raw audio downloads (normalized output goes to public/assets/audio/)
 raw-audio/
 
+# Local raw generated PNG images (WebP output goes to public/assets/)
+raw-images/
+
 # Vercel
 .vercel/
 

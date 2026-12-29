@@ -118,7 +118,9 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
               data-testid={`soundboard-item-${item.id}`}
               aria-label={item.label[language]}
               onClick={() => handleTapItem(item.id)}
-              className={`relative flex aspect-square flex-col items-center justify-center rounded-[1.75rem] p-3 sm:rounded-[2rem] sm:p-4 ${bgClass} ${
+              className={`relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] ${
+                item.image.endsWith('.webp') ? 'p-0' : 'p-3 sm:p-4'
+              } ${bgClass} ${
                 isActive ? 'toy-card-correct anim-bounce-celebrate z-10' : 'toy-card'
               }`}
             >
@@ -132,11 +134,15 @@ export const SoundboardScreen: React.FC<SoundboardScreenProps> = ({
                   onError={() =>
                     setFailedImages((prev) => ({ ...prev, [item.image]: true }))
                   }
-                  className="h-4/5 w-4/5 object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.14)]"
+                  className={
+                    item.image.endsWith('.webp')
+                      ? 'h-full w-full object-cover'
+                      : 'h-4/5 w-4/5 object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.14)]'
+                  }
                 />
               )}
               {isActive && (
-                <span className="mt-1 truncate rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-extrabold text-emerald-900 shadow-xs sm:text-xs">
+                <span className="absolute bottom-2 truncate rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900 shadow-xs sm:text-xs">
                   {item.label[language]}
                 </span>
               )}

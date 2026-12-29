@@ -83,7 +83,9 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
               disabled={!unlocked}
               aria-label={unlocked ? item.label[language] : '?'}
               onClick={() => handleTapUnlocked(item.id)}
-              className={`relative flex aspect-square flex-col items-center justify-center rounded-[2rem] border-[5px] border-white p-3 transition sm:p-4 ${
+              className={`relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[2rem] border-[5px] border-white transition ${
+                unlocked && item.image.endsWith('.webp') ? 'p-0' : 'p-3 sm:p-4'
+              } ${
                 unlocked
                   ? `bg-[#FFFDF8] shadow-[0_8px_0_#E6C57A,0_14px_26px_-8px_rgba(74,46,27,0.2)] hover:scale-105 active:translate-y-1 ${
                       popping ? 'anim-bounce-celebrate' : ''
@@ -95,11 +97,13 @@ export const StickerBookScreen: React.FC<StickerBookScreenProps> = ({
                 src={item.image}
                 alt=""
                 draggable={false}
-                className={`h-4/5 w-4/5 object-contain ${
+                className={
                   unlocked
-                    ? 'drop-shadow-[0_6px_8px_rgba(74,46,27,0.16)]'
-                    : 'opacity-20 brightness-0'
-                }`}
+                    ? item.image.endsWith('.webp')
+                      ? 'h-full w-full object-cover'
+                      : 'h-4/5 w-4/5 object-contain drop-shadow-[0_6px_8px_rgba(74,46,27,0.16)]'
+                    : 'h-4/5 w-4/5 object-contain opacity-20 brightness-0'
+                }
               />
               {!unlocked && (
                 <span className="absolute text-3xl font-extrabold text-[#9A7A5F]/60" aria-hidden="true">
