@@ -12,6 +12,10 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  VERCEL_CLI_VERSION: '61.0.0'
+  VERCEL_CLI_PREFIX: /tmp/vercel-cli
+
 jobs:
   release:
     name: Verify, Deploy & Release
@@ -34,20 +38,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate catalog & asset budget
-        run: pnpm run validate:catalog
-
-      - name: Typecheck
-        run: pnpm run typecheck
-
       - name: Unit tests (Vitest)
         run: pnpm run test:unit
 
-      - name: Production build (PWA)
-        run: pnpm run build
+      - name: Cache Vercel CLI
+        id: cache-vercel
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.VERCEL_CLI_PREFIX }}
+          key: vercel-cli-${{ runner.os }}-${{ env.VERCEL_CLI_VERSION }}
 
       - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+        if: steps.cache-vercel.outputs.cache-hit != 'true'
+        run: npm install --prefix "${{ env.VERCEL_CLI_PREFIX }}" --no-save "vercel@${{ env.VERCEL_CLI_VERSION }}"
+
+      - name: Add Vercel CLI to PATH
+        run: echo "${{ env.VERCEL_CLI_PREFIX }}/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Pull Vercel production environment
         env:
@@ -55,6 +61,7 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
 
+      # Runs vercel.json buildCommand (validate:catalog && typecheck && vite build) once
       - name: Build production artifact for Vercel
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
