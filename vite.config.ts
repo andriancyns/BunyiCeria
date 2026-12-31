@@ -11,6 +11,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: [
         'catalog.json',
+        'favicon.svg',
+        'icons/bunyiceria-logo.svg',
+        'icons/bunyiceria-maskable.svg',
         'icons/icon-192.png',
         'icons/icon-512.png',
         'icons/icon-maskable-512.png',

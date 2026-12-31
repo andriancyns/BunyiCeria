@@ -1,75 +1,242 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface IconProps {
   className?: string;
 }
 
-/** Friendly mascot: cheerful smiling sound-buddy wearing soft headphones */
+/** Friendly mascot: cheerful chubby flat-vector Sound Buddy wearing headphones with music notes */
 export const SoundBuddyMascot: React.FC<{ className?: string; happy?: boolean }> = ({
   className = 'w-28 h-28',
   happy = false,
-}) => (
-  <svg viewBox="0 0 180 160" className={className} aria-hidden="true">
-    {/* Headphone band */}
-    <path
-      d="M36 86 C36 32 144 32 144 86"
-      fill="none"
-      stroke="#0EA5E9"
-      strokeWidth="12"
-      strokeLinecap="round"
+}) => {
+  const rawId = useId();
+  const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
+  const bodyGradId = `bc-body-${uid}`;
+  const cupGradId = `bc-cup-${uid}`;
+  const bodyClipId = `bc-body-clip-${uid}`;
+  const mouthClipId = `bc-mouth-clip-${uid}`;
+  const mouthPath = happy
+    ? 'M 99 130 Q 118 134 137 130 C 137 147 128.5 156 118 156 C 107.5 156 99 147 99 130 Z'
+    : 'M 103 132 Q 118 135 133 132 C 133 145 126.5 152 118 152 C 109.5 152 103 145 103 132 Z';
+
+  return (
+    <svg viewBox="6 14 226 176" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={bodyGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFF07A" />
+          <stop offset="60%" stopColor="#FFD43B" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+        <linearGradient id={cupGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#56CCF2" />
+          <stop offset="100%" stopColor="#0284C7" />
+        </linearGradient>
+        <clipPath id={bodyClipId}>
+          <path d="M 118 68 C 154 68 178 92 179 125 C 180 158 156 177 118 177 C 80 177 56 158 57 125 C 58 92 82 68 118 68 Z" />
+        </clipPath>
+        <clipPath id={mouthClipId}>
+          <path d={mouthPath} />
+        </clipPath>
+      </defs>
+
+      {/* Die-cut white sticker backing */}
+      <g stroke="#FFFFFF" strokeLinejoin="round" strokeLinecap="round" fill="#FFFFFF">
+        <path d="M 48 118 C 48 26 188 26 188 118" fill="none" strokeWidth="34" />
+        <rect x="28" y="99" width="32" height="50" rx="16" strokeWidth="16" />
+        <rect x="176" y="99" width="32" height="50" rx="16" strokeWidth="16" />
+        <rect x="21" y="111" width="11" height="26" rx="5.5" strokeWidth="14" />
+        <rect x="204" y="111" width="11" height="26" rx="5.5" strokeWidth="14" />
+        <path
+          d="M 118 68 C 154 68 178 92 179 125 C 180 158 156 177 118 177 C 80 177 56 158 57 125 C 58 92 82 68 118 68 Z"
+          strokeWidth="20"
+        />
+        <g transform="translate(174, 24) rotate(8)">
+          <path d="M 12 30 L 12 8 L 36 2 L 36 24" fill="none" strokeWidth="17" />
+          <circle cx="6.5" cy="31" r="7" strokeWidth="13" />
+          <circle cx="30.5" cy="25" r="7" strokeWidth="13" />
+        </g>
+        <circle cx="42" cy="54" r="7" strokeWidth="10" />
+      </g>
+
+      {/* Playful sparkle dot & sound-wave arc */}
+      <circle cx="42" cy="54" r="7" fill="#FEF08A" stroke="#4A2E1B" strokeWidth="3.8" />
+      <path
+        d="M 27 72 Q 20 60 27 48"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+      />
+
+      {/* Headphone Band */}
+      <path
+        d="M 48 118 C 48 26 188 26 188 118"
+        fill="none"
+        stroke="#4A2E1B"
+        strokeWidth="24"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 48 118 C 48 26 188 26 188 118"
+        fill="none"
+        stroke="#0EA5E9"
+        strokeWidth="14.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 60 72 C 70 57 81 51 91 49"
+        fill="none"
+        stroke="#7DD3FC"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      {/* Top cushion accent */}
+      <path
+        d="M 98 48.5 Q 118 44.5 138 48.5"
+        fill="none"
+        stroke="#4A2E1B"
+        strokeWidth="13"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 98 48.5 Q 118 44.5 138 48.5"
+        fill="none"
+        stroke="#34D399"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+      />
+
+      {/* Headphone Ear Cups */}
+      <rect x="21" y="111" width="11" height="26" rx="5.5" fill="#FF7A29" stroke="#4A2E1B" strokeWidth="4.5" />
+      <rect x="28" y="99" width="32" height="50" rx="16" fill={`url(#${cupGradId})`} stroke="#4A2E1B" strokeWidth="5.5" />
+      <rect x="33" y="106" width="8" height="19" rx="4" fill="#BAE6FD" fillOpacity="0.8" />
+      <rect x="50" y="103" width="11" height="42" rx="5.5" fill="#FFFDF8" stroke="#4A2E1B" strokeWidth="4.5" />
+
+      <rect x="204" y="111" width="11" height="26" rx="5.5" fill="#FF7A29" stroke="#4A2E1B" strokeWidth="4.5" />
+      <rect x="176" y="99" width="32" height="50" rx="16" fill={`url(#${cupGradId})`} stroke="#4A2E1B" strokeWidth="5.5" />
+      <rect x="181" y="106" width="8" height="19" rx="4" fill="#BAE6FD" fillOpacity="0.8" />
+      <rect x="175" y="103" width="11" height="42" rx="5.5" fill="#FFFDF8" stroke="#4A2E1B" strokeWidth="4.5" />
+
+      {/* Mascot Chubby Mochi Body */}
+      <g clipPath={`url(#${bodyClipId})`}>
+        <rect x="50" y="64" width="136" height="118" fill={`url(#${bodyGradId})`} />
+        <path
+          d="M 50 142 C 74 164 152 168 184 128 L 184 185 L 50 185 Z"
+          fill="#F59E0B"
+          fillOpacity="0.55"
+        />
+        <ellipse cx="90" cy="87" rx="15" ry="7" transform="rotate(-22 90 87)" fill="#FFFFFF" fillOpacity="0.65" />
+        <circle cx="71" cy="98" r="4" fill="#FFFFFF" fillOpacity="0.55" />
+      </g>
+      <path
+        d="M 118 68 C 154 68 178 92 179 125 C 180 158 156 177 118 177 C 80 177 56 158 57 125 C 58 92 82 68 118 68 Z"
+        fill="none"
+        stroke="#4A2E1B"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+
+      {/* Rosy Cheeks */}
+      <ellipse cx="77" cy="132" rx="9.5" ry="6" fill="#FB7185" fillOpacity="0.58" />
+      <ellipse cx="159" cy="132" rx="9.5" ry="6" fill="#FB7185" fillOpacity="0.58" />
+
+      {/* Eyes */}
+      {happy ? (
+        <>
+          <path d="M 83 122 Q 93 108 103 122" fill="none" stroke="#4A2E1B" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M 133 122 Q 143 108 153 122" fill="none" stroke="#4A2E1B" strokeWidth="6.5" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <ellipse cx="93" cy="120" rx="8.5" ry="10" fill="#4A2E1B" />
+          <circle cx="90" cy="116.5" r="3.4" fill="#FFFFFF" />
+          <circle cx="95.5" cy="123.5" r="1.6" fill="#FFFFFF" />
+
+          <ellipse cx="143" cy="120" rx="8.5" ry="10" fill="#4A2E1B" />
+          <circle cx="140" cy="116.5" r="3.4" fill="#FFFFFF" />
+          <circle cx="145.5" cy="123.5" r="1.6" fill="#FFFFFF" />
+        </>
+      )}
+
+      {/* Joyful Singing Smile */}
+      <g clipPath={`url(#${mouthClipId})`}>
+        <path d={mouthPath} fill="#4A2E1B" />
+        <ellipse cx="118" cy={happy ? 153 : 150} rx={happy ? 12 : 10} ry={happy ? 8 : 7} fill="#FB7185" />
+      </g>
+      <path d={mouthPath} fill="none" stroke="#4A2E1B" strokeWidth="4" strokeLinejoin="round" />
+
+      {/* Floating Double Music Note (♫) */}
+      <g transform="translate(174, 24) rotate(8)">
+        <path
+          d="M 12 30 L 12 8 L 36 2 L 36 24"
+          fill="none"
+          stroke="#4A2E1B"
+          strokeWidth="11"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="6.5" cy="31" r="7" fill="#34D399" stroke="#4A2E1B" strokeWidth="4.5" />
+        <circle cx="30.5" cy="25" r="7" fill="#34D399" stroke="#4A2E1B" strokeWidth="4.5" />
+        <path
+          d="M 12 30 L 12 8 L 36 2 L 36 24"
+          fill="none"
+          stroke="#34D399"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M 11 9.5 L 36 3.5" fill="none" stroke="#A7F3D0" strokeWidth="2.2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+};
+
+/** Playful die-cut sticker wordmark matching the Sound Buddy mascot */
+export const BrandWordmark: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div
+    className={`relative mt-1 inline-flex items-center gap-0.5 rounded-full border-[4px] border-white bg-gradient-to-b from-[#FFFDF8] to-[#FFF2DC] px-4 py-1 shadow-[0_6px_0_#E2C7A6,0_12px_20px_-6px_rgba(74,46,27,0.22)] sm:border-[5px] sm:px-6 sm:py-1.5 ${className}`}
+  >
+    <svg
+      viewBox="0 0 24 24"
+      className="mr-1 h-4 w-4 -rotate-12 text-[#34D399] sm:h-5 sm:w-5"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 17V6l11-2.5V15"
+        fill="none"
+        stroke="#4A2E1B"
+        strokeWidth="3.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 17V6l11-2.5V15"
+        fill="none"
+        stroke="#34D399"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="6.5" cy="17.5" r="3.2" fill="#34D399" stroke="#4A2E1B" strokeWidth="2" />
+      <circle cx="17.5" cy="15" r="3.2" fill="#34D399" stroke="#4A2E1B" strokeWidth="2" />
+    </svg>
+    <span
+      className="text-xl font-extrabold tracking-tight text-[#EA580C] sm:text-3xl"
+      style={{ textShadow: '0 2px 0 rgba(255, 255, 255, 0.9)' }}
+    >
+      Bunyi
+    </span>
+    <span
+      className="text-xl font-extrabold tracking-tight text-[#0284C7] sm:text-3xl"
+      style={{ textShadow: '0 2px 0 rgba(255, 255, 255, 0.9)' }}
+    >
+      Ceria
+    </span>
+    <span
+      className="ml-1 inline-block h-2.5 w-2.5 rounded-full border-2 border-[#4A2E1B] bg-[#FFD43B] sm:h-3 sm:w-3"
+      aria-hidden="true"
     />
-    {/* Left & right ear cups */}
-    <rect x="20" y="72" width="24" height="44" rx="12" fill="#38BDF8" stroke="#FFFFFF" strokeWidth="5" />
-    <rect x="136" y="72" width="24" height="44" rx="12" fill="#38BDF8" stroke="#FFFFFF" strokeWidth="5" />
-    {/* Soft chubby round body */}
-    <ellipse cx="90" cy="96" rx="54" ry="50" fill="url(#buddyGrad)" stroke="#FFFFFF" strokeWidth="6" />
-    {/* Glossy forehead highlight */}
-    <ellipse cx="72" cy="64" rx="16" ry="7" transform="rotate(-18 72 64)" fill="#FFFFFF" fillOpacity="0.45" />
-    {/* Rosy cheeks */}
-    <ellipse cx="62" cy="102" rx="10" ry="6.5" fill="#FB7185" fillOpacity="0.5" />
-    <ellipse cx="118" cy="102" rx="10" ry="6.5" fill="#FB7185" fillOpacity="0.5" />
-    {/* Eyes */}
-    {happy ? (
-      <>
-        <path d="M64 88 Q72 78 80 88" fill="none" stroke="#4A2E1B" strokeWidth="6" strokeLinecap="round" />
-        <path d="M100 88 Q108 78 116 88" fill="none" stroke="#4A2E1B" strokeWidth="6" strokeLinecap="round" />
-      </>
-    ) : (
-      <>
-        <circle cx="72" cy="88" r="8" fill="#4A2E1B" />
-        <circle cx="69" cy="85" r="2.8" fill="#FFFFFF" />
-        <circle cx="108" cy="88" r="8" fill="#4A2E1B" />
-        <circle cx="105" cy="85" r="2.8" fill="#FFFFFF" />
-      </>
-    )}
-    {/* Big cheerful smile */}
-    <path
-      d="M74 106 Q90 124 106 106"
-      fill={happy ? '#FB7185' : 'none'}
-      stroke="#4A2E1B"
-      strokeWidth="5.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* Tiny musical note pop */}
-    <path
-      d="M148 34V18L162 14V30"
-      fill="none"
-      stroke="#F59E0B"
-      strokeWidth="4.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="144.5" cy="34" r="4.5" fill="#F59E0B" />
-    <circle cx="158.5" cy="30" r="4.5" fill="#F59E0B" />
-    <defs>
-      <linearGradient id="buddyGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#FEF08A" />
-        <stop offset="55%" stopColor="#FCD34D" />
-        <stop offset="100%" stopColor="#F59E0B" />
-      </linearGradient>
-    </defs>
-  </svg>
+  </div>
 );
 
 export const PlayIcon: React.FC<IconProps> = ({ className = 'w-12 h-12' }) => (

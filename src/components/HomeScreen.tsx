@@ -2,7 +2,7 @@ import React from 'react';
 import type { Category, Language } from '../core/catalogSchema.ts';
 import type { CategorySelection } from '../core/roundGenerator.ts';
 import { getCategoryBgClass } from '../config/categoryTheme.ts';
-import { PlayIcon, SoundBuddyMascot } from './Icons.tsx';
+import { BrandWordmark, PlayIcon, SoundBuddyMascot } from './Icons.tsx';
 import { ParentGateButton } from './ParentGateButton.tsx';
 import { StorybookBackdrop } from './StorybookBackdrop.tsx';
 
@@ -79,15 +79,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <section className="relative z-10 flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-3 pb-3 sm:gap-5 sm:pb-6 landscape:gap-4 landscape:pb-2">
         {/* Playful brand mascot + emblem */}
         <div className="flex flex-col items-center">
-          <SoundBuddyMascot className="anim-mascot-bob h-20 w-24 drop-shadow-[0_10px_14px_rgba(74,46,27,0.18)] sm:h-36 sm:w-40 landscape:h-24 landscape:w-28" />
-          <div className="mt-1 inline-flex items-center gap-1 rounded-full border-4 border-white bg-[#FFFDF8]/90 px-4 py-0.5 shadow-[0_5px_0_rgba(214,195,173,0.65)] sm:px-5 sm:py-1">
-            <span className="text-xl font-extrabold tracking-tight text-[#EA580C] sm:text-3xl">
-              Bunyi
-            </span>
-            <span className="text-xl font-extrabold tracking-tight text-[#0284C7] sm:text-3xl">
-              Ceria
-            </span>
-          </div>
+          <SoundBuddyMascot className="anim-mascot-bob h-20 w-24 drop-shadow-[0_10px_14px_rgba(74,46,27,0.18)] sm:h-36 sm:w-44 landscape:h-24 landscape:w-28" />
+          <BrandWordmark />
         </div>
 
         {/* Hero Play Mix Button with overlapping mini category avatars */}
