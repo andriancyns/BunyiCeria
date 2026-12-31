@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { GAME_CONFIG } from './config/constants.ts';
 import {
@@ -22,12 +22,22 @@ import { stickerStore } from './services/stickerStore.ts';
 import { ErrorFallback } from './components/ErrorFallback.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { LoadingScreen } from './components/LoadingScreen.tsx';
-import { ParentSettingsModal } from './components/ParentSettingsModal.tsx';
+const ParentSettingsModal = lazy(() =>
+  import('./components/ParentSettingsModal.tsx').then((m) => ({ default: m.ParentSettingsModal })),
+);
 import { PlayingScreen } from './components/PlayingScreen.tsx';
-import { RoundCompleteScreen } from './components/RoundCompleteScreen.tsx';
-import { SequenceModeScreen } from './components/SequenceModeScreen.tsx';
-import { SoundboardScreen } from './components/SoundboardScreen.tsx';
-import { StickerBookScreen } from './components/StickerBookScreen.tsx';
+const RoundCompleteScreen = lazy(() =>
+  import('./components/RoundCompleteScreen.tsx').then((m) => ({ default: m.RoundCompleteScreen })),
+);
+const SequenceModeScreen = lazy(() =>
+  import('./components/SequenceModeScreen.tsx').then((m) => ({ default: m.SequenceModeScreen })),
+);
+const SoundboardScreen = lazy(() =>
+  import('./components/SoundboardScreen.tsx').then((m) => ({ default: m.SoundboardScreen })),
+);
+const StickerBookScreen = lazy(() =>
+  import('./components/StickerBookScreen.tsx').then((m) => ({ default: m.StickerBookScreen })),
+);
 
 export const App: React.FC = () => {
   const [state, dispatch] = useReducer(gameReducer, INITIAL_GAME_STATE);
@@ -303,31 +313,37 @@ export const App: React.FC = () => {
   ) {
     if (subView === 'soundboard') {
       return (
+        <Suspense fallback={<LoadingScreen />}>
         <SoundboardScreen
           catalog={catalog}
           language={prefs.language}
           onBackHome={() => setSubView('none')}
         />
+        </Suspense>
       );
     }
     if (subView === 'sequence') {
       return (
+        <Suspense fallback={<LoadingScreen />}>
         <SequenceModeScreen
           catalog={catalog}
           language={prefs.language}
           feedbackSfxEnabled={prefs.feedbackSfxEnabled}
           onBackHome={() => setSubView('none')}
         />
+        </Suspense>
       );
     }
     if (subView === 'stickers') {
       return (
+        <Suspense fallback={<LoadingScreen />}>
         <StickerBookScreen
           catalog={catalog}
           unlockedIds={unlockedStickers}
           language={prefs.language}
           onBackHome={() => setSubView('none')}
         />
+        </Suspense>
       );
     }
     return (
@@ -358,6 +374,7 @@ export const App: React.FC = () => {
           onUserUnlock={() => audioController.unlock()}
         />
         {state.screen === 'ParentSettings' && (
+          <Suspense fallback={<LoadingScreen />}>
           <ParentSettingsModal
             prefs={prefs}
             stickerCount={unlockedStickers.length}
@@ -366,6 +383,7 @@ export const App: React.FC = () => {
             onResetStickers={handleResetStickers}
             onClose={() => dispatch({ type: 'PARENT_SETTINGS_CLOSE' })}
           />
+          </Suspense>
         )}
       </>
     );
@@ -376,6 +394,7 @@ export const App: React.FC = () => {
       ? catalog.items.find((i) => i.id === newStickerId) ?? null
       : null;
     return (
+      <Suspense fallback={<LoadingScreen />}>
       <RoundCompleteScreen
         language={prefs.language}
         newSticker={newStickerItem}
@@ -383,6 +402,7 @@ export const App: React.FC = () => {
         onPlayAgain={handlePlayAgain}
         onBackHome={handleHome}
       />
+      </Suspense>
     );
   }
 
