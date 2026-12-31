@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB946"/>
+      <stop offset="52%" stop-color="#FF7F2A"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF07A"/>
+      <stop offset="60%" stop-color="#FFD43B"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#56CCF2"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <clipPath id="tileClip">
+      <rect x="0" y="0" width="240" height="240" rx="54"/>
+    </clipPath>
+    <clipPath id="bodyClip">
+      <path d="M 118 68 C 154 68 178 92 179 125 C 180 158 156 177 118 177 C 80 177 56 158 57 125 C 58 92 82 68 118 68 Z"/>
+    </clipPath>
+    <clipPath id="mouthClip">
+      <path d="M 103 132 Q 118 135 133 132 C 133 145 126.5 152 118 152 C 109.5 152 103 145 103 132 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded app icon tile -->
+  <g clip-path="url(#tileClip)">
+    <rect x="0" y="0" width="240" height="240" fill="url(#bgGrad)"/>
+    <!-- Soft radial sound-wave ripples -->
+    <circle cx="118" cy="126" r="68" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.16"/>
+    <circle cx="118" cy="126" r="92" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.12"/>
+    <circle cx="118" cy="126" r="118" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.08"/>
+    <!-- Subtle top gloss rim -->
+    <ellipse cx="120" cy="8" rx="115" ry="26" fill="#FFFFFF" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Ground shadow under mascot -->
+  <g transform="translate(120, 124) scale(0.90) translate(-118, -114)">
+  <ellipse cx="118" cy="186" rx="46" ry="8.5" fill="#9A3412" fill-opacity="0.28"/>
+
+  <!-- Die-cut white sticker backing for crisp pop -->
+  <g stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+    <path d="M 48 118 C 48 26 188 26 188 118" fill="none" stroke-width="34"/>
+    <rect x="28" y="99" width="32" height="50" rx="16" stroke-width="16"/>
+    <rect x="176" y="99" width="32" height="50" rx="16" stroke-width="16"/>
+    <rect x="21" y="111" width="11" height="26" rx="5.5" stroke-width="14"/>
+    <rect x="204" y="111" width="11" height="26" rx="5.5" stroke-width="14"/>
+    <path d="M 118 68 C 154 68 178 92 179 125 C 180 158 156 177 118 177 C 80 177 56 158 57 125 C 58 92 82 68 118 68 Z" stroke-width="20"/>
+    <!-- Floating double note backing -->
+    <g transform="translate(174, 24) rotate(8)">
+      <path d="M 12 30 L 12 8 L 36 2 L 36 24" fill="none" stroke-width="17"/>
+      <circle cx="6.5" cy="31" r="7" stroke-width="13"/>
+      <circle cx="30.5" cy="25" r="7" stroke-width="13"/>
+    </g>
+    <!-- Left playful sound dot / sparkle backing -->
+    <circle cx="42" cy="54" r="7" stroke-width="10"/>
+  </g>
+
+  <!-- Playful floating left sparkle dot & thick rounded sound-wave arc -->
+  <circle cx="42" cy="54" r="7" fill="#FEF08A" stroke="#4A2E1B" stroke-width="3.8"/>
+  <path d="M 27 72 Q 20 60 27 48" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Headphone Band -->
+  <path d="M 48 118 C 48 26 188 26 188 118" fill="none" stroke="#4A2E1B" stroke-width="24" stroke-linecap="round"/>
+  <path d="M 48 118 C 48 26 188 26 188 118" fill="none" stroke="#0EA5E9" stroke-width="14.5" stroke-linecap="round"/>
+  <path d="M 60 72 C 70 57 81 51 91 49" fill="none" stroke="#7DD3FC" stroke-width="5" stroke-linecap="round"/>
+  <!-- Top cushion accent -->
+  <path d="M 98 48.5 Q 118 44.5 138 48.5" fill="none" stroke="#4A2E1B" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 98 48.5 Q 118 44.5 138 48.5" fill="none" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Headphone Ear Cups -->
+  <!-- Left -->
+  <rect x="21" y="111" width="11" height="26" rx="5.5" fill="#FF7A29" stroke="#4A2E1B" stroke-width="4.5"/>
+  <rect x="28" y="99" width="32" height="50" rx="16" fill="url(#cupGrad)" stroke="#4A2E1B" stroke-width="5.5"/>
+  <rect x="33" y="106" width="8" height="19" rx="4" fill="#BAE6FD" fill-opacity="0.8"/>
+  <rect x="50" y="103" width="11" height="42" rx="5.5" fill="#FFFDF8" stroke="#4A2E1B" stroke-width="4.5"/>
+  <!-- Right -->
+  <rect x="204" y="111" width="11" height="26" rx="5.5" fill="#FF7A29" stroke="#4A2E1B" stroke-width="4.5"/>
+  <rect x="176" y="99" width="32" height="50" rx="16" fill="url(#cupGrad)" stroke="#4A2E1B" stroke-width="5.5"/>
+  <rect x="181" y="106" width="8" height="19" rx="4" fill="#BAE6FD" fill-opacity="0.8"/>
+  <rect x="175" y="103" width="11" height="42" rx="5.5" fill="#FFFDF8" stroke="#4A2E1B" stroke-width="4.5"/>
+
+  <!-- Mascot Chubby Mochi Body -->
+  <g clip-path="url(#bodyClip)">
+    <rect x="50" y="64" width="136" height="118" fill="url(#bodyGrad)"/>
+    <!-- Flat cel-shade bottom crescent -->
+    <path d="M 50 142 C 74 164 152 168 184 128 L 184 185 L 50 185 Z" fill="#F59E0B" fill-opacity="0.55"/>
+    <!-- Glossy forehead highlights -->
+    <ellipse cx="90" cy="87" rx="15" ry="7" transform="rotate(-22 90 87)" fill="#FFFFFF" fill-opacity="0.65"/>
+    <circle cx="71" cy="98" r="4" fill="#FFFFFF" fill-opacity="0.55"/>
+  </g>
+  <path d="M 118 68 C 154 68 178 92 179 125 C 180 158 156 177 118 177 C 80 177 56 158 57 125 C 58 92 82 68 118 68 Z" fill="none" stroke="#4A2E1B" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="77" cy="132" rx="9.5" ry="6" fill="#FB7185" fill-opacity="0.58"/>
+  <ellipse cx="159" cy="132" rx="9.5" ry="6" fill="#FB7185" fill-opacity="0.58"/>
+
+  <!-- Cute Glossy Eyes -->
+  <ellipse cx="93" cy="120" rx="8.5" ry="10" fill="#4A2E1B"/>
+  <circle cx="90" cy="116.5" r="3.4" fill="#FFFFFF"/>
+  <circle cx="95.5" cy="123.5" r="1.6" fill="#FFFFFF"/>
+
+  <ellipse cx="143" cy="120" rx="8.5" ry="10" fill="#4A2E1B"/>
+  <circle cx="140" cy="116.5" r="3.4" fill="#FFFFFF"/>
+  <circle cx="145.5" cy="123.5" r="1.6" fill="#FFFFFF"/>
+
+  <!-- Joyful Singing Smile -->
+  <g clip-path="url(#mouthClip)">
+    <path d="M 103 132 Q 118 135 133 132 C 133 145 126.5 152 118 152 C 109.5 152 103 145 103 132 Z" fill="#4A2E1B"/>
+    <ellipse cx="118" cy="150" rx="10" ry="7" fill="#FB7185"/>
+  </g>
+  <path d="M 103 132 Q 118 135 133 132 C 133 145 126.5 152 118 152 C 109.5 152 103 145 103 132 Z" fill="none" stroke="#4A2E1B" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Floating Double Music Note (♫) -->
+  <g transform="translate(174, 24) rotate(8)">
+    <path d="M 12 30 L 12 8 L 36 2 L 36 24" fill="none" stroke="#4A2E1B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="6.5" cy="31" r="7" fill="#34D399" stroke="#4A2E1B" stroke-width="4.5"/>
+    <circle cx="30.5" cy="25" r="7" fill="#34D399" stroke="#4A2E1B" stroke-width="4.5"/>
+    <path d="M 12 30 L 12 8 L 36 2 L 36 24" fill="none" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 11 9.5 L 36 3.5" fill="none" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
